@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="121.498" height="88.4984" viewBox="0 0 121.498 88.4984" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Tunisia" filter="url(#filter0_dd_0_4)">
+<g clip-path="url(#clip0_0_4)">
+<rect x="12.2492" y="4.24921" width="97" height="64" rx="8" fill="white"/>
+<g id="Tunisia_2">
+<path d="M12.2492 4.24921H109.249V68.2492H12.2492V4.24921Z" fill="#E70013"/>
+<path d="M76.9158 36.2492C76.9158 45.0858 69.6777 52.2492 60.7491 52.2492C51.8205 52.2492 44.5825 45.0858 44.5825 36.2492C44.5825 27.4127 51.8205 20.2492 60.7491 20.2492C69.6777 20.2492 76.9158 27.4127 76.9158 36.2492ZM63.9825 45.8493C66.5174 45.8493 68.8251 44.887 70.5531 43.3114C68.3483 46.3043 64.7782 48.2492 60.7492 48.2492C54.0528 48.2492 48.6242 42.8766 48.6242 36.2492C48.6242 29.6218 54.0528 24.2492 60.7492 24.2492C64.7785 24.2492 68.3487 26.1943 70.5535 29.1875C68.8255 27.6117 66.5175 26.6493 63.9825 26.6493C58.6254 26.6493 54.2825 30.9474 54.2825 36.2493C54.2825 41.5512 58.6254 45.8493 63.9825 45.8493ZM64.8704 33.5208L61.6811 29.1862L61.6927 34.5525L56.5512 36.2217L61.6999 37.869L61.7116 43.2353L64.882 38.8871L70.0307 40.5344L66.8415 36.1997L70.0119 31.8516L64.8704 33.5208Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</g>
+<rect x="12.2492" y="4.24921" width="97" height="64" rx="8" stroke="#A8B7D4" stroke-width="0.498424" stroke-linejoin="round"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_4" x="2.23517e-07" y="2.23517e-07" width="121.498" height="88.4984" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.258824 0 0 0 0 0.278431 0 0 0 0 0.298039 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.258824 0 0 0 0 0.278431 0 0 0 0 0.298039 0 0 0 0.32 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_4" result="effect2_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_4" result="shape"/>
+</filter>
+<clipPath id="clip0_0_4">
+<rect x="12.2492" y="4.24921" width="97" height="64" rx="8" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,295 @@
+{
+  "Metadata": {
+    "title": "Razan Recruitment Office",
+    "description": "Razan Recruitment Office provides reliable domestic and professional labor recruitment services with fast procedures and clear contracts in line with official regulations."
+  },
+  "Nav": {
+    "contact": "Contact us",
+    "home": "Home",
+    "services": "Our services",
+    "countries": "Available countries",
+    "about": "About the office",
+    "faq": "FAQ",
+    "blog": "Blog",
+    "menuTitle": "Where do you want to go?",
+    "menuSubtitle": "Choose from the list below",
+    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Office",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "countriesList": {
+      "morocco": "Morocco",
+      "tunisia": "Tunisia",
+      "egypt": "Egypt",
+      "philippines": "Philippines",
+      "pakistan": "Pakistan",
+      "sudan": "Sudan"
+    }
+  },
+  "HomePage": {
+    "eyebrow": "Razan Recruitment Office",
+    "title": "Reliable Labor Recruitment Services",
+    "description": "We provide domestic and professional labor recruitment solutions with fast procedures and clear contracts in line with official regulations.",
+    "switchLanguage": "العربية",
+    "faqDescription": "For any questions, please contact us using the form below.",
+    "blogEmpty": "We are working on adding helpful articles soon.",
+    "contactName": "Name",
+    "contactEmail": "Email address",
+    "contactPhone": "Phone number",
+    "contactMessage": "Your message",
+    "contactSubmit": "Send message",
+    "contactDesignOnly": "This form is for display only. Your information will not be sent.",
+    "contactNotSent": "Your message was not sent; the contact form is not connected to a recipient yet."
+  },
+  "ServicesIntro": {
+    "title": "Our integrated services",
+    "description": "At Razan Office, we provide complete workforce solutions for your needs. Whether you are looking for staff for your home or specialized professionals for your business, we offer flexible, reliable options tailored to your requirements.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us",
+    "imageAlt": "A group of professionals from different fields"
+  },
+  "Hero": {
+    "titleStart": "Your trusted partner for recruiting",
+    "titleAccent": "the world's best talent",
+    "description": "Razan Abdul Fattah Sharaf Office is a leader in recruitment in Saudi Arabia. We bring you the best talent from around the world with quality and integrity.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Browse our services",
+    "switchLanguage": "Change language to Arabic",
+    "openMenu": "Open menu",
+    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Office",
+    "galleryAlt": "Recruitment service photos",
+    "photo1Alt": "Professional domestic worker",
+    "photo2Alt": "Two professional domestic workers",
+    "photo3Alt": "Professional driver"
+  },
+  "Features": {
+    "title": "Distinctive advantages",
+    "description": "We combine extensive experience with integrity and professionalism to give you a reliable recruitment experience. We work to meet your needs and provide everything required for your complete satisfaction.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us",
+    "licenseTitle": "Official, approved license",
+    "licenseDescription": "Fully licensed by the Ministry of Human Resources and Social Development in the Kingdom.",
+    "licenseNumber": "License no.: 733-01-40",
+    "qualityTitle": "High quality and efficiency",
+    "qualityDescription": "We provide carefully trained and qualified workers to meet your needs with high standards of quality and professional efficiency.",
+    "experienceTitle": "Experienced leadership",
+    "experienceDescription": "Led by engineer Razan Abdulfattah Sharaf, a Saudi engineer and CCIE holder, with extensive experience in cybersecurity and strategic management."
+  },
+  "Solutions": {
+    "title": "Complete solutions for your needs",
+    "description": "We are proud to offer an exceptional range of qualified professionals across diverse fields. Carefully selected from the best available talent, our team delivers high quality and reliable service to help you meet your goals efficiently and confidently.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us",
+    "learnMore": "Ask now",
+    "cardsLabel": "Available recruitment solutions",
+    "domesticTitle": "Domestic workers",
+    "domesticDescription": "Housekeepers, cooks, and drivers to make your home more comfortable.",
+    "careTitle": "Medical care",
+    "careDescription": "Qualified nurses providing dependable care.",
+    "professionalTitle": "Skilled professionals",
+    "professionalDescription": "Experienced technicians, electricians, and plumbers.",
+    "drivingTitle": "Driving services",
+    "drivingDescription": "Trained drivers focused on safety and reliability."
+  },
+  "ServicesList": {
+    "sectionLabel": "Our services",
+    "featuresTitle": "Service benefits",
+    "cta": "Browse profiles now",
+    "domestic": {
+      "title": "Domestic workers",
+      "description": "We help you choose domestic workers for your family's needs, with varied options and experience in recruitment procedures.",
+      "features": ["Carefully trained staff", "Options for your needs", "Reliable recruitment process"]
+    },
+    "professional": {
+      "title": "Professional workers",
+      "description": "We provide qualified professionals across multiple specialties to support your business, with attention to experience and required skills.",
+      "features": ["Experience across sectors", "Skills matched to the role", "Streamlined recruitment"]
+    },
+    "transport": {
+      "title": "Transport and rental",
+      "description": "Flexible transport and rental solutions help meet your operational needs efficiently and reliably.",
+      "features": ["Flexible options", "Reliable, organized service", "Support throughout service"]
+    },
+    "business": {
+      "title": "Business sector",
+      "description": "We support businesses with suitable talent across sectors through recruitment options tailored to each organization's needs.",
+      "features": ["Talent across sectors", "Solutions for your organization", "Ongoing support"]
+    }
+  },
+  "Stats": {
+    "sectionLabel": "Razan office statistics",
+    "support": "Fast support",
+    "countries": "Trusted countries",
+    "license": "Licensed and compliant"
+  },
+  "Countries": {
+    "title": "Recruitment from 8 countries",
+    "description": "A broad network of international partners to bring you the best talent.",
+    "browse": "Browse profiles now!",
+    "paginationLabel": "Country pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us",
+    "egypt": "Egypt",
+    "egyptType": "Skilled workers",
+    "tunisia": "Tunisia",
+    "tunisiaType": "Qualified workers",
+    "morocco": "Morocco",
+    "moroccoType": "Technicians and engineers",
+    "sudan": "Sudan",
+    "sudanType": "Qualified workers",
+    "pakistan": "Pakistan",
+    "pakistanType": "Skilled workers",
+    "philippines": "Philippines",
+    "philippinesType": "Domestic and medical staff"
+  },
+  "Comments": {
+    "title": "Client reviews",
+    "description": "What our happy clients say about their experience with us",
+    "author": "Mohammed Al-Qahtani",
+    "role": "Director, Al Rukn Charity Company",
+    "quote": "My experience was excellent. The team arrived on time and the service quality was high. I am proud of Razan's professional team and satisfied with the whole experience. They were helpful and professional, which gave me confidence and peace of mind.",
+    "paginationLabel": "Client review pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page"
+  },
+  "Customers": {
+    "title": "Customer support",
+    "description": "Our specialist team is here to help you choose the right talent for your needs and follow up on your requests with care and professionalism.",
+    "contact": "Contact us!",
+    "whatsapp": "WhatsApp",
+    "amal": {
+      "name": "Amal",
+      "role": "Domestic worker recruitment consultant",
+      "description": "Helps families choose domestic staff suited to their needs and advises on the available nationalities that best match each request."
+    },
+    "shahd": {
+      "name": "Shahd",
+      "role": "Professional and medical staffing specialist",
+      "description": "Specializes in providing professional and medical talent for commercial and private sectors, matching candidates to the required skills."
+    },
+    "eman": {
+      "name": "Eman",
+      "role": "Customer relations and technical support",
+      "description": "Makes recruitment smoother by following up on visa issuance, resolving technical issues, and answering questions after contracting."
+    }
+  },
+  "FAQ": {
+    "title": "Frequently asked questions",
+    "description": "Answers to common questions about our recruitment services",
+    "items": [
+      {
+        "question": "How long does recruitment take?",
+        "answer": "Timing varies by country and required procedures. Our team will share the expected timeline before your request proceeds."
+      },
+      {
+        "question": "Is there a guarantee for recruited workers?",
+        "answer": "Guarantee terms and rights are explained in the official contract before signing. Our team can walk you through the details."
+      },
+      {
+        "question": "How much does recruitment cost?",
+        "answer": "Costs vary by profession and country. Contact us for a clear quote before starting the process."
+      },
+      {
+        "question": "Are workers trained and qualified?",
+        "answer": "We take care to select suitable candidates. Experience and qualifications vary by profession and individual profile."
+      },
+      {
+        "question": "Which countries do you recruit from?",
+        "answer": "You can view the available countries and talent we provide in the countries section of the website."
+      },
+      {
+        "question": "How do I start the recruitment process?",
+        "answer": "Contact us and tell us what type of worker you need. Our team will guide you through the steps and requirements."
+      },
+      {
+        "question": "Can I follow my request before arrival?",
+        "answer": "Yes. Our customer support team can help track your request and share updates on the process."
+      },
+      {
+        "question": "What if I need help after the worker arrives?",
+        "answer": "You can contact our customer support team for help and answers to your questions after arrival."
+      }
+    ],
+    "ctaTitle": "Didn't find an answer to your question?",
+    "ctaDescription": "Get in touch and we'll be happy to help.",
+    "ctaButton": "Contact us now"
+  },
+  "Partners": {
+    "title": "Our success partners",
+    "description": "We are proud of the trust of our valued clients and always strive to meet their expectations.",
+    "cta": "Contact us now!",
+    "logosLabel": "Razan partners"
+  },
+  "Blog": {
+    "title": "Latest news",
+    "description": "The latest news and helpful advice about recruitment and staffing services.",
+    "browseMore": "Browse more",
+    "newLabel": "New",
+    "readMore": "Read more",
+    "articles": [
+      {
+        "title": "Modern recruitment methods: technology and human expertise",
+        "description": "See how modern tools and our team's experience make recruitment easier and help you choose suitable candidates.",
+        "imageAlt": "Domestic worker performing daily tasks",
+        "date": "May 20, 2025",
+        "dateTime": "2025-05-20"
+      },
+      {
+        "title": "Legal requirements for domestic worker recruitment: a complete guide",
+        "description": "Learn about the steps and procedures, from submitting a request through contracting and arrival.",
+        "imageAlt": "Worker performing a professional cleaning task",
+        "date": "May 15, 2025",
+        "dateTime": "2025-05-15"
+      },
+      {
+        "title": "The complete guide to domestic worker recruitment",
+        "description": "Key information to help you choose a suitable worker and understand recruitment requirements.",
+        "imageAlt": "Domestic worker cleaning furniture",
+        "date": "May 19, 2025",
+        "dateTime": "2025-05-19"
+      }
+    ]
+  },
+  "Footer": {
+    "title": "Site footer",
+    "servicesTitle": "Our services",
+    "services": {
+      "domestic": "Domestic worker recruitment",
+      "rental": "Worker rental service",
+      "transfer": "Service transfer",
+      "professional": "Professional staffing",
+      "business": "Business sector",
+      "medical": "Medical professionals",
+      "sector": "Service sector",
+      "temporary": "Temporary staffing"
+    },
+    "countriesTitle": "Available countries",
+    "countries": ["Philippines", "Kenya", "Ethiopia", "Bangladesh", "Pakistan", "Sudan", "Morocco", "Tunisia"],
+    "aboutTitle": "About the office",
+    "about": {
+      "about": "About us",
+      "blog": "Blog",
+      "faq": "Frequently asked questions",
+      "office": "Learn more about us",
+      "support": "Customer support",
+      "feedback": "Feedback and suggestions"
+    },
+    "contactTitle": "Contact us",
+    "customerService": "Customer service:",
+    "mainAddressTitle": "Main office:",
+    "mainAddress": "Kingdom of Saudi Arabia",
+    "socialLabel": "Social media accounts",
+    "copyright": "All rights reserved © {year} Razan Abdulfattah Sharaf Recruitment Office.",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions"
+  },
+  "RecruitmentBanner": {
+    "title": "We provide the best qualified talent across a range of fields",
+    "description": "From your request until your worker arrives, we make the process fast and straightforward.",
+    "cta": "Request your worker now",
+    "imageAlt": "Two team members helping a client choose qualified talent"
+  }
+}

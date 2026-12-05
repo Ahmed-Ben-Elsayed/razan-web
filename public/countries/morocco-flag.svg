@@ -1,0 +1,38 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120.498" height="88.4984" viewBox="0 0 120.498 88.4984" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Morocco" filter="url(#filter0_dd_0_4)">
+<g clip-path="url(#clip0_0_4)">
+<rect x="12.2492" y="4.24921" width="96" height="64" rx="8" fill="white"/>
+<g id="Morocco_2">
+<path d="M108.249 4.24921H12.2492V68.2492H108.249V4.24921Z" fill="#C1272D"/>
+<path d="M56.4725 32.4638L44.2491 32.4754L58.1638 43.0982L60.2504 41.5048L51.816 35.0618L55.6708 35.0503L56.4725 32.4638Z" fill="#006233"/>
+<path d="M64.0339 32.468L60.2462 20.2492L54.9368 37.4454L57.023 39.0395L60.2448 28.6147L61.4465 32.4656L64.0339 32.468Z" fill="#006233"/>
+<path d="M66.3667 40.0301L76.2492 32.4669L59.0531 32.4718L58.2558 35.0505L68.6815 35.0506L65.5693 37.4422L66.3667 40.0301Z" fill="#006233"/>
+<path d="M60.2471 44.6994L70.1425 52.2439L64.8241 35.0508L62.2452 35.0504L65.4667 45.4753L62.3417 43.1024L60.2471 44.6994Z" fill="#006233"/>
+<path d="M54.1322 40.0233L50.3654 52.2492L64.2746 41.6183L63.478 39.0395L55.0434 45.4822L56.2241 41.6242L54.1322 40.0233Z" fill="#006233"/>
+<path d="M108.249 4.24921H12.2492V68.2492H108.249V4.24921ZM56.4725 32.4638L44.2491 32.4754L58.1638 43.0982L60.2504 41.5048L51.816 35.0618L55.6708 35.0503L56.4725 32.4638ZM64.0339 32.468L60.2462 20.2492L54.9368 37.4454L57.023 39.0395L60.2448 28.6147L61.4465 32.4656L64.0339 32.468ZM66.3667 40.0301L76.2492 32.4669L59.0531 32.4718L58.2558 35.0505L68.6815 35.0506L65.5693 37.4422L66.3667 40.0301ZM60.2471 44.6994L70.1425 52.2439L64.8241 35.0508L62.2452 35.0504L65.4667 45.4753L62.3417 43.1024L60.2471 44.6994ZM54.1322 40.0233L50.3654 52.2492L64.2746 41.6183L63.478 39.0395L55.0434 45.4822L56.2241 41.6242L54.1322 40.0233Z" stroke-width="1.22778" stroke="#000008"/>
+</g>
+</g>
+<rect x="12.2492" y="4.24921" width="96" height="64" rx="8" stroke="#A8B7D4" stroke-width="0.498424" stroke-linejoin="round"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_4" x="2.23517e-07" y="2.23517e-07" width="120.498" height="88.4984" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.258824 0 0 0 0 0.278431 0 0 0 0 0.298039 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.258824 0 0 0 0 0.278431 0 0 0 0 0.298039 0 0 0 0.32 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_4" result="effect2_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_4" result="shape"/>
+</filter>
+<clipPath id="clip0_0_4">
+<rect x="12.2492" y="4.24921" width="96" height="64" rx="8" fill="white"/>
+</clipPath>
+</defs>
+</svg>
