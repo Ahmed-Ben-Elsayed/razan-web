@@ -22,7 +22,10 @@
       "egypt": "Egypt",
       "philippines": "Philippines",
       "pakistan": "Pakistan",
-      "sudan": "Sudan"
+      "sudan": "Sudan",
+      "bangladesh": "Bangladesh",
+      "ethiopia": "Ethiopia",
+      "kenya": "Kenya"
     }
   },
   "HomePage": {
@@ -40,12 +43,74 @@
     "contactDesignOnly": "This form is for display only. Your information will not be sent.",
     "contactNotSent": "Your message was not sent; the contact form is not connected to a recipient yet."
   },
+  "AboutPage": {
+    "title": "About the Office",
+    "description": "With more than 15 years of experience, Razan is proud to provide integrated and innovative recruitment solutions, connecting outstanding talent with the needs of individuals and businesses across the Kingdom, according to the highest standards of quality and transparency.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us!",
+    "heroImageAlt": "About Razan Recruitment Office",
+    "principlesLabel": "Razan Office mission and vision",
+    "missionTitle": "Our mission",
+    "missionDescription": "We provide professional and timely recruitment services designed to fully meet our clients' expectations. We carefully select and train qualified talent, uphold transparency and efficient procedures, and provide ongoing support to help ensure successful placements. We believe our success depends on our clients' success, and work hard to deliver solutions that meet their needs.",
+    "missionImageAlt": "Workers providing cleaning and household services",
+    "visionTitle": "Our vision",
+    "visionDescription": "We aim to be the Kingdom's first and most trusted choice for recruitment and employment. We strive to improve the quality and innovation of our services, contribute to the development of the labor market, and support growth and employment. We believe in innovation and efficiency while upholding transparency, delivering excellent service, and meeting our clients' evolving needs and aspirations.",
+    "visionImageAlt": "Professionals working across different industries"
+  },
   "ServicesIntro": {
     "title": "Our integrated services",
     "description": "At Razan Office, we provide complete workforce solutions for your needs. Whether you are looking for staff for your home or specialized professionals for your business, we offer flexible, reliable options tailored to your requirements.",
     "primaryCta": "Request your worker now",
     "secondaryCta": "Learn more about us",
     "imageAlt": "A group of professionals from different fields"
+  },
+  "CountriesIntro": {
+    "title": "Available countries",
+    "description": "Choose from a range of trusted nationalities to find qualified talent that fits your needs across different specialties.",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Explore available countries"
+  },
+  "CountryDetails": {
+    "chooseCountry": "Choose a country to explore available talent",
+    "specialtiesTitle": "Available specialties",
+    "primaryCta": "Request your worker now",
+    "secondaryCta": "Learn more about us!",
+    "sudan": {
+      "title": "Qualified Sudanese talent you can rely on",
+      "description": "A range of qualified Sudanese candidates with experience suited to home and business needs.",
+      "specialties": ["Domestic workers", "Hospitality", "Skilled trades", "Support staff"],
+      "imageAlts": ["Qualified Sudanese workers", "Worker completing a professional task"]
+    },
+    "pakistan": {
+      "title": "Trained Pakistani workers across multiple fields",
+      "description": "We offer candidates from Pakistan with practical experience and varied skills to suit each request.",
+      "specialties": ["Private drivers", "Technicians", "Skilled workers", "Domestic workers"],
+      "imageAlts": ["Pakistani worker at a job site", "Qualified professional workers"]
+    },
+    "bangladesh": {
+      "title": "Bangladeshi talent for a range of work needs",
+      "description": "Candidates with practical experience in support and skilled roles, with flexible options for each job.",
+      "specialties": ["Domestic workers", "Cleaning", "Skilled trades", "Support staff"],
+      "imageAlts": ["Worker completing a professional task", "Workers with varied experience"]
+    },
+    "ethiopia": {
+      "title": "Ethiopian domestic workers for your household",
+      "description": "Ethiopian domestic worker options selected to suit your household's needs and preferences.",
+      "specialties": ["Domestic workers", "Care", "Hospitality", "Household support"],
+      "imageAlts": ["Domestic worker at work", "Qualified household staff"]
+    },
+    "kenya": {
+      "title": "Qualified Kenyan candidates with varied skills",
+      "description": "We help you find Kenyan talent suited to domestic and support roles based on your requirements.",
+      "specialties": ["Domestic workers", "Care", "Hospitality", "Support services"],
+      "imageAlts": ["Qualified Kenyan workers", "Worker completing a household task"]
+    },
+    "philippines": {
+      "title": "Filipino workers: global experience and trusted efficiency",
+      "description": "Skilled Filipino domestic workers are known for their professionalism and excellent care. They have strong educational and cultural backgrounds, as well as English language skills, giving families a smooth recruitment experience without barriers to daily communication.",
+      "specialties": ["Childcare", "Home cooks / chefs", "Private drivers", "Home nursing / elderly care", "Domestic workers"],
+      "imageAlts": ["Filipino domestic worker at work", "Qualified Filipino household staff"]
+    }
   },
   "Hero": {
     "titleStart": "Your trusted partner for recruiting",
@@ -176,6 +241,22 @@
       "description": "Makes recruitment smoother by following up on visa issuance, resolving technical issues, and answering questions after contracting."
     }
   },
+  "FAQPage": {
+    "title": "Have a question? Find your answer here",
+    "description": "Browse answers to common questions about our recruitment services and procedures.",
+    "imageAlt": "Razan office and customer service team",
+    "primaryCta": "Contact us now",
+    "secondaryCta": "Browse questions",
+    "questionsLabel": "Questions and answers",
+    "categoriesLabel": "Frequently asked question categories",
+    "categories": {
+      "all": "All",
+      "process": "Recruitment process",
+      "terms": "Guarantees and costs",
+      "workforce": "Workers and countries",
+      "support": "Follow-up and support"
+    }
+  },
   "FAQ": {
     "title": "Frequently asked questions",
     "description": "Answers to common questions about our recruitment services",
@@ -252,6 +333,25 @@
         "dateTime": "2025-05-19"
       }
     ]
+  },
+  "BlogPage": {
+    "title": "Razan Recruitment Blog and Latest News",
+    "description": "Explore the latest news, insights, and advice to guide you through the recruitment process.",
+    "imageAlt": "Razan office and its team",
+    "primaryCta": "Contact us now",
+    "secondaryCta": "Browse articles",
+    "articlesTitle": "Recruitment articles and news",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search articles...",
+    "categoryLabel": "Article category",
+    "allCategories": "All",
+    "categories": {
+      "methods": "Recruitment methods",
+      "requirements": "Regulations and procedures",
+      "guides": "Recruitment guides"
+    },
+    "featuredLabel": "Featured article",
+    "emptyState": "No articles match your search."
   },
   "Footer": {
     "title": "Site footer",

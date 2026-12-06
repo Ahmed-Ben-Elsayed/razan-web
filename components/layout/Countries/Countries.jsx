@@ -45,6 +45,7 @@ export function Countries({ locale, content }) {
           {visibleCountries.map((country) => (
             <ScrollReveal key={country.key} delay={countryAssets.findIndex((item) => item.key === country.key) * 0.06} className="h-full">
             <article
+              id={country.key}
               className="flex h-full min-h-[232px] items-center justify-between gap-3 overflow-hidden rounded-[14px] border border-[#f3f4f6] bg-white px-4 py-5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]"
               dir={locale === "ar" ? "ltr" : "rtl"}
             >

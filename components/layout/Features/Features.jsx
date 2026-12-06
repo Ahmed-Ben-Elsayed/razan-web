@@ -54,7 +54,7 @@ function FeatureCard({ feature, locale, className = "" }) {
   );
 }
 
-export function Features({ locale, translations: t }) {
+export function Features({ locale, translations: t, servicesHref = "#services" }) {
   const features = [
     {
       id: "license",
@@ -102,7 +102,7 @@ export function Features({ locale, translations: t }) {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-start gap-4">
             <Link
-              href="#services"
+              href={servicesHref}
               className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
             >
               {t.primaryCta}

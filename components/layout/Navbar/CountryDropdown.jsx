@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
 
 export default function CountryDropdown({
   label,
+  pageHref,
   countries,
+  isActive = false,
   variant = "desktop",
   onSelect,
 }) {
@@ -40,17 +43,38 @@ export default function CountryDropdown({
       ref={dropdownRef}
       className={isMobile ? "w-full" : "relative"}
     >
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
+      <div
         className={
           isMobile
-            ? "flex min-h-10 w-full items-center justify-between rounded-lg border border-[#eee9e5] px-3 text-sm transition-colors hover:bg-[#faf8f3]"
-            : "flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[13px] font-medium"
+            ? `flex min-h-10 items-center rounded-lg border ps-3 pe-1 text-sm transition-colors hover:bg-[#faf8f3] ${
+                isActive ? "border-[#b38b56] font-semibold" : "border-[#eee9e5]"
+              }`
+            : "flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium"
         }
       >
-        <span>{label}</span>
+        <Link
+          href={pageHref}
+          onClick={onSelect}
+          aria-current={isActive ? "page" : undefined}
+          className={
+            isMobile
+              ? "flex-1"
+              : `relative flex-1 ${
+                  isActive
+                    ? "font-bold after:absolute after:-bottom-3.5 after:inset-s-0 after:h-0.5 after:w-full after:bg-[#d4b06e]"
+                    : ""
+                }`
+          }
+        >
+          {label}
+        </Link>
+        <button
+          type="button"
+          aria-label={label}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((open) => !open)}
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center"
+        >
         <Image
           src="/nav/chevron-up.svg"
           alt=""
@@ -58,7 +82,8 @@ export default function CountryDropdown({
           height={16}
           className={`transition-transform duration-200 ${isOpen ? "" : isMobile ? "rotate-x-180" : "rotate-180"}`}
         />
-      </button>
+        </button>
+      </div>
       {isOpen && (
         <ul
           className={
@@ -69,7 +94,7 @@ export default function CountryDropdown({
         >
           {countries.map(({ id, label: countryLabel, href }) => (
             <li key={id}>
-              <a
+              <Link
                 href={href}
                 onClick={() => {
                   setIsOpen(false);
@@ -82,7 +107,7 @@ export default function CountryDropdown({
                 }
               >
                 {countryLabel}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

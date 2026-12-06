@@ -3,7 +3,10 @@
 @theme inline {
   --font-sans: var(--font-ibm-plex), sans-serif;
 }
-
+html{
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
 body{
   background-color: #FDF9F6;
 }

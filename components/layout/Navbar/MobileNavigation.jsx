@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, X } from "lucide-react";
 import CountryDropdown from "./CountryDropdown";
 import { Link, usePathname } from "@/i18n/navigation";
+import { isPathActive } from "./navigation";
 
 export default function MobileNavigation({
   links,
@@ -87,16 +88,16 @@ export default function MobileNavigation({
                   <CountryDropdown
                     key={key}
                     label={label}
+                    pageHref={href}
                     countries={countries}
+                    isActive={isPathActive(href, pathname)}
                     variant="mobile"
                     onSelect={() => setIsOpen(false)}
                   />
                 );
               }
 
-              const isActive =
-                (key === "home" && pathname === "/") ||
-                (href.startsWith("/") && pathname === href);
+              const isActive = isPathActive(href, pathname);
 
               return (
                 <Link

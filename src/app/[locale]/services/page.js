@@ -6,7 +6,7 @@ import { Customers } from "../../../../components/layout/Customers/Customers";
 import { RecruitmentBanner } from "../../../../components/shared/RecruitmentBanner";
 import { Comments } from "../../../../components/layout/Comments/Comments";
 import { Blog } from "../../../../components/layout/Blog/Blog";
-import { Hero } from "../../../../components/layout/Services/Hero";
+import { Hero } from "../../../../components/shared/Hero";
 import { Services } from "../../../../components/layout/Services/Services";
 
 const services = async ({ params }) => {

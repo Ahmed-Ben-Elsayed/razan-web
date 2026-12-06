@@ -7,19 +7,19 @@ import DesktopNavigation from "./DesktopNavigation";
 const links = [
   { key: "home", href: "/" },
   { key: "services", href: "/services" },
-  { key: "countries", href: "#countries" },
-  { key: "about", href: "#about" },
-  { key: "faq", href: "#faq" },
-  { key: "blog", href: "#blog" },
+  { key: "countries", href: "/countries" },
+  { key: "about", href: "/about" },
+  { key: "faq", href: "/faq" },
+  { key: "blog", href: "/blog" },
 ];
 
 const countries = [
-  "morocco",
-  "tunisia",
-  "egypt",
-  "philippines",
-  "pakistan",
   "sudan",
+  "pakistan",
+  "bangladesh",
+  "ethiopia",
+  "kenya",
+  "philippines",
 ];
 
 export async function Navbar() {
@@ -35,7 +35,7 @@ export async function Navbar() {
   const countryLinks = countries.map((country) => ({
     id: country,
     label: t(`countriesList.${country}`),
-    href: `#${country}`,
+    href: `/countries#${country}`,
   }));
 
   return (

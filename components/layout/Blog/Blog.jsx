@@ -30,7 +30,7 @@ export async function Blog() {
             </p>
           </div>
           <Link
-            href="#blog"
+            href="/blog"
             className="inline-flex  font-semibold shrink-0 items-center gap-0.5 text-sm font-semibold text-[#73583e] transition-colors hover:text-[#4b3828]"
           >
             {t("browseMore")}

@@ -2,6 +2,7 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 import CountryDropdown from "./CountryDropdown";
+import { isPathActive } from "./navigation";
 
 export default function DesktopNavigation({ links, countries, ariaLabel }) {
   const pathname = usePathname();
@@ -13,13 +14,18 @@ export default function DesktopNavigation({ links, countries, ariaLabel }) {
     >
       {links.map(({ key, href, label }) => {
         if (key === "countries") {
-          return <CountryDropdown key={key} label={label} countries={countries} />;
+          return (
+            <CountryDropdown
+              key={key}
+              label={label}
+              pageHref={href}
+              countries={countries}
+              isActive={isPathActive(href, pathname)}
+            />
+          );
         }
 
-        const isActive =
-          (key === "home" && pathname === "/") ||
-          (pathname === href) || pathname.startsWith(href + "/") || (key === "services" && pathname.startsWith("/services/"));
-
+        const isActive = isPathActive(href, pathname);
         return (
           <Link
             key={key}

@@ -8,6 +8,7 @@ import { ScrollReveal } from "../../shared/ScrollMotion";
 const pages = 4;
 
 export function Comments({ locale, content }) {
+  
   const [activePage, setActivePage] = useState(3);
 
   return (

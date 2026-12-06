@@ -11,10 +11,10 @@ import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 
 const aboutLinks = [
-  ["about", "#about"],
-  ["blog", "#blog"],
-  ["faq", "#faq"],
-  ["office", "#about"],
+  ["about", "/about"],
+  ["blog", "/blog"],
+  ["faq", "/faq"],
+  ["office", "/about"],
   ["support", "#customers"],
   ["feedback", "#customers"],
 ];

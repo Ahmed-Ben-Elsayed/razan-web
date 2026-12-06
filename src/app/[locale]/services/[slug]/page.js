@@ -1,5 +1,5 @@
 import React from "react";
-import { Hero } from "../../../../../components/layout/Services/Hero";
+import { Hero } from "../../../../../components/shared/Hero";
 import { StatsBanner } from "../../../../../components/shared/StatsBanner";
 import { ServicesDetails } from "../../../../../components/layout/Services/ServiceDetails";
 import { getTranslations } from "next-intl/server";
