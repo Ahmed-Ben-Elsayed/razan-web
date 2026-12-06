@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { Navbar } from "../../../components/layout/Navbar/Navbar";
 import { Footer } from "../../../components/layout/Footer/Footer";
+import NextTopLoader from "nextjs-toploader";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -37,6 +38,7 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className="flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider messages={messages}>
+                  <NextTopLoader color="#705234" />
           <Navbar/>
           {children}
           <Footer />
