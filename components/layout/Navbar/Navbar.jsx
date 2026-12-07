@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import MobileNavigation from "./MobileNavigation";
 import DesktopNavigation from "./DesktopNavigation";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const links = [
   { key: "home", href: "/" },
@@ -68,27 +69,11 @@ export async function Navbar() {
           <span>{t("contact")}</span>
           <Image src="/nav/send-email.svg" alt="" width={15} height={15} />
         </Link>
-        <Link
-          href="/"
-          locale={nextLocale}
-          aria-label={tHome("switchLanguage")}
-          className="inline-flex h-8 items-center gap-1 rounded-[7px] border border-[#d4b06e] px-3 text-[13px] font-semibold text-[#c39d5b]"
-        >
-          <Image src="/nav/language.svg" alt="" width={16} height={16} />
-          <span>{nextLocale.toUpperCase()}</span>
-        </Link>
+        <LanguageSwitcher locale={locale} label={tHome("switchLanguage")} />
       </div>
 
       <div className="flex items-center gap-3 min-[900px]:hidden">
-        <Link
-          href="/"
-          locale={nextLocale}
-          aria-label={tHome("switchLanguage")}
-          className="inline-flex h-8.75 items-center gap-1 rounded-[7px] border border-[#d4b06e] px-2 text-[12px] font-medium text-[#c39d5b]"
-        >
-          <Image src="/nav/language.svg" alt="" width={16} height={16} />
-          <span>{nextLocale.toUpperCase()}</span>
-        </Link>
+        <LanguageSwitcher locale={locale} label={tHome("switchLanguage")} compact />
         <MobileNavigation
           links={mobileLinks}
           countries={countryLinks}

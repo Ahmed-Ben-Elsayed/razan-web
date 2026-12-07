@@ -46,7 +46,7 @@ export async function Blog() {
               className="flex h-full flex-col rounded-xl border border-[#eee9e5] bg-white p-3 shadow-[0_2px_4px_rgba(30,24,18,0.1)] sm:p-3.5"
               dir={locale === "ar" ? "rtl" : "ltr"}
             >
-              <Link href="#blog" className="group relative block aspect-[1.25] overflow-hidden rounded-lg ">
+              <Link href="/blog/test" className="group relative block aspect-[1.25] overflow-hidden rounded-lg ">
                 <Image
                   src={articleImages[index]}
                   alt={article.imageAlt}
@@ -60,7 +60,7 @@ export async function Blog() {
               </Link>
 
               <div className="flex flex-1 flex-col pt-3">
-                <Link href="#blog" className="text-md font-normal leading-6 text-[#171411] transition-colors hover:text-[#73583e] sm:text-[18px]">
+                <Link href="/blog/test" className="text-md font-normal leading-6 text-[#171411] transition-colors hover:text-[#73583e] sm:text-[18px]">
                   {article.title}
                 </Link>
                 <p className="mt-2 line-clamp-3 text-sm font-medium leading-[1.7] text-[#737373]">

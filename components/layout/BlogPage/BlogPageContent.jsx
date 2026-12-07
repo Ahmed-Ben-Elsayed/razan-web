@@ -243,7 +243,7 @@ export function BlogPageContent({ locale, content, articles }) {
                       {featuredArticle.date}
                     </time>
                     <Link
-                      href="#blog-articles"
+                      href="/blog/test"
                       aria-label={`${content.readMore}: ${featuredArticle.title}`}
                       className="inline-flex shrink-0 items-center gap-1 text-[#73583e] hover:text-[#4b3828]"
                     >
@@ -306,7 +306,7 @@ export function BlogPageContent({ locale, content, articles }) {
                             {article.date}
                           </time>
                           <Link
-                            href="#blog-articles"
+                            href="/blog/test"
                             aria-label={`${content.readMore}: ${article.title}`}
                             className="inline-flex text-[#73583e] shrink-0 items-center gap-1 hover:text-[#4b3828]"
                           >

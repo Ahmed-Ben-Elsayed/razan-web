@@ -310,6 +310,18 @@
     "browseMore": "Browse more",
     "newLabel": "New",
     "readMore": "Read more",
+    "articleUi": {
+      "breadcrumbLabel": "Article breadcrumb",
+      "blogLabel": "Blog",
+      "categoryPrefix": "Category",
+      "shareLabel": "Share this article with your friends",
+      "introduction": "Introduction",
+      "conclusion": "Conclusion",
+      "tocTitle": "In this article",
+      "ctaTitle": "Ready to find the right worker?",
+      "ctaDescription": "Browse available profiles or contact us for help choosing the right candidate.",
+      "ctaButton": "Browse profiles"
+    },
     "articles": [
       {
         "title": "Modern recruitment methods: technology and human expertise",
