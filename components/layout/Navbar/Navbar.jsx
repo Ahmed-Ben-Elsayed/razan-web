@@ -63,7 +63,7 @@ export async function Navbar() {
 
       <div className="hidden shrink-0 items-center gap-3 min-[900px]:flex" dir="ltr">
         <Link
-          href="#contact"
+          href="/contact"
           className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-[#705234] px-5 text-[11px] font-semibold text-white hover:bg-[#5f452b]"
         >
           <span>{t("contact")}</span>

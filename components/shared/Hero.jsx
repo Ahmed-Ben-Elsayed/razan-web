@@ -16,6 +16,7 @@ export async function Hero({
   sectionId = "services-intro",
   imageWidth = 1296,
   imageHeight = 1454,
+  showActions = true,
 }) {
   const locale = await getLocale();
   const t = await getTranslations("ServicesIntro");
@@ -53,7 +54,7 @@ export async function Hero({
             </p>
           </ScrollReveal>
 
-          <ScrollReveal
+          {showActions && <ScrollReveal
             delay={0.24}
             className="flex flex-wrap items-center gap-3"
           >
@@ -79,7 +80,7 @@ export async function Hero({
                 aria-hidden="true"
               />
             </Link>
-          </ScrollReveal>
+          </ScrollReveal>}
         </div>
       </div>
     </section>

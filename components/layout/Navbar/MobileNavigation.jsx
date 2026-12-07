@@ -114,7 +114,7 @@ export default function MobileNavigation({
             })}
           </div>
           <Link 
-            href="#contact"
+            href="/contact"
             onClick={() => setIsOpen(false)}
             className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#705234] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#5f452b]"
           >
