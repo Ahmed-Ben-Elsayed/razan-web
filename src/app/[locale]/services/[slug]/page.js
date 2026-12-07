@@ -38,6 +38,8 @@ const page = async ({ params }) => {
         </div>
       </nav>
       <Hero
+        showBreadcrumb={false}
+        secondaryHref="/countries"
         title={t("title")}
         description={t("description")}
         image={"/services/figma/Frame 2147225815.svg"}

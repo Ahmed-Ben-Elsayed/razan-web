@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MessageCircle, Plus, Send } from "lucide-react";
 import { ScrollReveal } from "../../shared/ScrollMotion";
+import { Link } from "@/i18n/navigation";
 
 export function FAQ({ locale, content }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -91,8 +92,8 @@ export function FAQ({ locale, content }) {
               {content.ctaDescription}
             </p>
           </div>
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md bg-white/10 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/15"
           >
             <svg
@@ -111,7 +112,7 @@ export function FAQ({ locale, content }) {
             </svg>
 
             {content.ctaButton}
-          </a>
+          </Link>
         </aside>
         </ScrollReveal>
       </div>

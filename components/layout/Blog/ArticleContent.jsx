@@ -55,18 +55,18 @@ export function ArticleContent({ article, content, locale }) {
             <ol className="space-y-2  pe-3 text-[12px] leading-5 text-[#665c53]">
               {article.sections.map((section, index) => (
                 <li key={section.title}>
-                  <a
+                  <Link
                     className="hover:text-[#73583e]"
                     href={`#section-${index + 1}`}
                   >
                     {section.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
-                <a className="hover:text-[#73583e]" href="#conclusion">
+                <Link className="hover:text-[#73583e]" href="#conclusion">
                   {content.conclusion}
-                </a>
+                </Link>
               </li>
             </ol>
           </nav>
@@ -76,7 +76,7 @@ export function ArticleContent({ article, content, locale }) {
               {content.ctaDescription}
             </p>
             <Link
-              href="#contact"
+              href="/contact"
               className="mt-4 inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-md bg-white/10 px-3 text-xs font-semibold hover:bg-white/20"
             >
               {content.ctaButton}

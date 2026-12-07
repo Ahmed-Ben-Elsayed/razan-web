@@ -35,11 +35,13 @@ export default async function CountriesPage({ params }) {
   return (
     <main className="flex-1">
       <Hero
+        sectionId="countries-intro"
         image="/services/services-workers.svg"
         title={introT("title")}
         description={introT("description")}
         primaryCta={introT("primaryCta")}
         secondaryCta={introT("secondaryCta")}
+        secondaryHref="#country-details"
       />
       <CountryDetails />
       <StatsBanner />

@@ -72,7 +72,7 @@ export async function Customers() {
 
               <div className="mt-3 flex items-center gap-2">
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="inline-flex min-h-8  flex-1 items-center justify-center gap-1.5 rounded-md bg-[#73583e] px-1 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833] sm:text-xs"
                 >
                   <svg
@@ -92,7 +92,7 @@ export async function Customers() {
                   <span>{t("contact")}</span>
                 </Link>
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="inline-flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-md border border-[#c9a56d] px-2 text-xs font-semibold text-[#a98751] transition-colors hover:bg-[#fbf7f1] sm:text-xs"
                 >
                   <svg

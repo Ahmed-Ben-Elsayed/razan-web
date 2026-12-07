@@ -86,7 +86,7 @@ export async function ServicesDetails() {
               </ul>
 
               <Link
-                href="#countries"
+                href="/countries"
                 className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
               >
                 {t("cta")}

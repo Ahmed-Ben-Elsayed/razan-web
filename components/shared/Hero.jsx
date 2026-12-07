@@ -17,18 +17,38 @@ export async function Hero({
   imageWidth = 1296,
   imageHeight = 1454,
   showActions = true,
+  breadcrumb,
+  showBreadcrumb = true,
 }) {
   const locale = await getLocale();
   const t = await getTranslations("ServicesIntro");
+  const nav = await getTranslations("Nav");
+  const breadcrumbKey = {
+    "contact-intro": "contact",
+    "feedback-intro": "feedback",
+    "customer-service-intro": "customerService",
+    "faq-intro": "faq",
+    "blog-intro": "blog",
+    "about-intro": "about",
+    "countries-intro": "countries",
+    "services-intro": "services",
+  }[sectionId];
 
   return (
     <section
       id={sectionId}
       aria-labelledby={`${sectionId}-title`}
-      className="mb-20 px-4 lg:px-10 sm:px-6 pt-6 sm:mb-24  sm:pt-6 "
+      className="mb-20 px-4 lg:px-10 sm:px-6 pt-6 sm:mb-24  sm:pt-5"
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <div className="mx-auto w-full max-w-7xl sm:px-6 px-4 lg:px-5 ">
+        {showBreadcrumb && (breadcrumb || breadcrumbKey) && (
+          <nav aria-label={breadcrumb?.label || nav("breadcrumbLabel")} className="mb-5 flex items-center font-medium gap-2 px-1 text-sm text-[#69503c]">
+            <Link href="/" className="hover:text-[#73583e]">{breadcrumb?.home || nav("home")}</Link>
+            <span aria-hidden="true">›</span>
+            <span className="font-semibold text-[#211b16]">{breadcrumb?.current || nav(breadcrumbKey)}</span>
+          </nav>
+        )}
         <ScrollReveal className="overflow-hidden rounded-2xl">
           <Image
             src={`${image ? image : '/services/services-workers.svg'}`}
@@ -37,11 +57,11 @@ export async function Hero({
             height={imageHeight}
             priority
             sizes="(min-width: 1280px) 1280px, calc(100vw - 2rem)"
-            className={`block w-full  object-cover  max-h-93!`}
+            className={`block w-full  object-cover  max-h-90!`}
           />
         </ScrollReveal>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-[1.2fr_auto] sm:items-end sm:gap-8">
+        <div className="mt-4 grid gap-4 sm:grid-cols-[1.2fr_auto] sm:items-end sm:gap-8">
           <ScrollReveal delay={0.12} className="text-start">
             <h1
               id={`${sectionId}-title`}
@@ -49,7 +69,7 @@ export async function Hero({
             >
               { title || t("title") }
             </h1>
-            <p className="mt-2 max-w-3xl text-md leading-8 text-[#687386] sm:text-md">
+            <p className="mt-1 max-w-3xl text-md leading-8 text-[#687386] sm:text-md">
               {description || t("description")}
             </p>
           </ScrollReveal>
@@ -59,7 +79,7 @@ export async function Hero({
             className="flex flex-wrap items-center gap-3"
           >
             <Link
-              href="#contact"
+              href="/contact"
               className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
             >
               {primaryCta || t("primaryCta")}

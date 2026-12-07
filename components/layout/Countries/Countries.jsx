@@ -73,11 +73,11 @@ export function Countries({ locale, content }) {
                     {content[`${country.key}Type`]}
                   </p>
                   <Link
-                    href="#contact"
+                    href="/contact"
                     className="mt-1 inline-flex items-center gap-1 text-xs font-bold leading-6 text-[#6c5136] hover:text-[#4b3828]"
                   >
                     {content.browse}
-                    <ChevronLeft size={12} className="rtl:rotate-180" aria-hidden="true" />
+                    <ChevronLeft size={12} className="" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -119,14 +119,14 @@ export function Countries({ locale, content }) {
 
         <ScrollReveal className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="#contact"
+            href="/contact"
             className="inline-flex min-h-11 items-center gap-1 rounded-md bg-[#73583e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#5f4833]"
           >
             {content.primaryCta}
-            <ChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
+            <ChevronLeft size={16} className="" aria-hidden="true" />
           </Link>
           <Link
-            href="#about"
+            href="/about"
             className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#73583e] hover:text-[#4b3828]"
           >
             {content.secondaryCta}

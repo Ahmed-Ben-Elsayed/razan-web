@@ -5,6 +5,9 @@
   },
   "Nav": {
     "contact": "Contact us",
+    "feedback": "Complaints and suggestions",
+    "customerService": "Customer service",
+    "breadcrumbLabel": "Breadcrumb",
     "home": "Home",
     "services": "Our services",
     "countries": "Available countries",
@@ -78,6 +81,31 @@
     "services": ["Domestic worker recruitment", "Professional staffing", "Medical professionals", "Other services"],
     "message": "Details (optional)",
     "messagePlaceholder": "Please enter the details of your message",
+    "submit": "Send message",
+    "privacy": "We respect your privacy. Your information is protected and never shared.",
+    "notSent": "The form is not connected to a message service yet."
+  },
+  "FeedbackPage": {
+    "title": "Your voice matters. Your satisfaction comes first",
+    "description": "At Razan Recruitment, we value our clients' feedback. Your comments help us improve our services and create a better experience that meets your needs.",
+    "imageAlt": "Razan team listening to customer feedback",
+    "directTitle": "Contact us directly",
+    "phoneTitle": "Call us",
+    "emailTitle": "Email us",
+    "locationTitle": "Our location",
+    "location": "Riyadh, Saudi Arabia",
+    "hoursTitle": "Working hours",
+    "hours": "Sunday - Thursday: 8 AM - 4 PM",
+    "name": "Full name",
+    "namePlaceholder": "Enter your first and last name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "phonePlaceholder": "+966 XX XXX XXXX",
+    "service": "Feedback type",
+    "servicePlaceholder": "Select feedback type",
+    "services": ["Complaint", "Suggestion", "Comment", "Appreciation"],
+    "message": "Details (optional)",
+    "messagePlaceholder": "Please describe your complaint or suggestion",
     "submit": "Send message",
     "privacy": "We respect your privacy. Your information is protected and never shared.",
     "notSent": "The form is not connected to a message service yet."
@@ -265,6 +293,17 @@
       "role": "Customer relations and technical support",
       "description": "Makes recruitment smoother by following up on visa issuance, resolving technical issues, and answering questions after contracting."
     }
+  },
+  "CustomerServicePage": {
+    "title": "Customer service. We are here for you",
+    "description": "Our dedicated team is ready to help you choose the right talent and manage your requests with care and professionalism.",
+    "imageAlt": "Customer service team at Razan Recruitment Office",
+    "searchLabel": "Search the customer service team",
+    "searchPlaceholder": "Search by name or job title",
+    "emptyState": "No matching results found.",
+    "paginationLabel": "Customer service team pages",
+    "previous": "Previous page",
+    "next": "Next page"
   },
   "FAQPage": {
     "title": "Have a question? Find your answer here",

@@ -109,7 +109,7 @@ export function Features({ locale, translations: t, servicesHref = "#services" }
               <span  aria-hidden="true" className="ltr:rotate-180 font-normal mt-0.5 text-[19px]">‹</span>
             </Link>
             <Link
-              href="#contact"
+              href="/contact"
               className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#73583e] transition-colors hover:text-[#4b3828]"
             >
               {t.secondaryCta}

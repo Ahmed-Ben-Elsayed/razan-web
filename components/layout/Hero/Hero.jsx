@@ -35,7 +35,7 @@ export const Hero = async () => {
         <ScrollReveal delay={0.3} className="w-full">
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="#contact"
+            href="/contact"
             className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#73583e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#5f4833]"
           >
             {t("primaryCta")}

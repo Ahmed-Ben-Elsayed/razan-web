@@ -57,7 +57,7 @@ export async function Solutions() {
                   {solution.description}
                 </p>
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#73583e] hover:text-[#4b3828] sm:text-xs"
                 >
                   {t("learnMore")}
@@ -80,7 +80,7 @@ export async function Solutions() {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-start gap-4">
             <Link
-              href="#contact"
+              href="/contact"
               className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
             >
               {t("primaryCta")}

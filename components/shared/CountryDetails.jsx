@@ -194,14 +194,14 @@ export function CountryDetails() {
               </ul>
               <div className="mt-6 flex flex-col items-stretch gap-3">
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-md bg-[#73583e] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
                 >
                   {t("primaryCta")}
                   <ChevronLeft size={15} aria-hidden="true" />
                 </Link>
                 <Link
-                  href="#country-details"
+                  href="/about"
                   className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1 text-xs font-semibold text-[#73583e] hover:text-[#4b3828]"
                 >
                   {t("secondaryCta")}

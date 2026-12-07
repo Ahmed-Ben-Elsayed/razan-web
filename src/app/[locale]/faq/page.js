@@ -54,8 +54,8 @@ export default async function FAQRoutePage() {
         secondaryHref="#faq-list"
       />
       <FAQPage locale={locale} content={content} />
-         <Customers />
-         <Blog/>
+      <Customers />
+      <Blog />
     </main>
   );
 }

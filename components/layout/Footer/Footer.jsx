@@ -15,8 +15,8 @@ const aboutLinks = [
   ["blog", "/blog"],
   ["faq", "/faq"],
   ["office", "/about"],
-  ["support", "#customers"],
-  ["feedback", "#customers"],
+  ["support", "/customer-service"],
+  ["feedback", "/feedback"],
 ];
 
 function FooterLink({ href, children }) {
@@ -47,15 +47,15 @@ export async function Footer() {
           <div>
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("servicesTitle")}</h3>
             <div className="flex flex-col items-start gap-1.5">
-              <FooterLink href="#services">{t("services.domestic")}</FooterLink>
-              <FooterLink href="#services">{t("services.rental")}</FooterLink>
-              <FooterLink href="#services">{t("services.transfer")}</FooterLink>
-              <FooterLink href="#services">{t("services.professional")}</FooterLink>
+              <FooterLink href="/services">{t("services.domestic")}</FooterLink>
+              <FooterLink href="/services">{t("services.rental")}</FooterLink>
+              <FooterLink href="/services">{t("services.transfer")}</FooterLink>
+              <FooterLink href="/services">{t("services.professional")}</FooterLink>
               <div className="my-1.5 h-px w-full bg-white/10" />
-              <FooterLink href="#services">{t("services.business")}</FooterLink>
-              <FooterLink href="#services">{t("services.medical")}</FooterLink>
-              <FooterLink href="#services">{t("services.sector")}</FooterLink>
-              <FooterLink href="#services">{t("services.temporary")}</FooterLink>
+              <FooterLink href="/services">{t("services.business")}</FooterLink>
+              <FooterLink href="/services">{t("services.medical")}</FooterLink>
+              <FooterLink href="/services">{t("services.sector")}</FooterLink>
+              <FooterLink href="/services">{t("services.temporary")}</FooterLink>
             </div>
           </div>
 
@@ -63,7 +63,7 @@ export async function Footer() {
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("countriesTitle")}</h3>
             <div className="flex flex-col items-start gap-1.5">
               {countries.map((country) => (
-                <FooterLink href="#countries" key={country}>{country}</FooterLink>
+                <FooterLink href="/countries" key={country}>{country}</FooterLink>
               ))}
             </div>
           </div>
@@ -117,15 +117,15 @@ export async function Footer() {
 
           <div className="flex items-center gap-2.5" dir="ltr" role="group" aria-label={t("socialLabel")}>
             {[Facebook, Twitter, Instagram, Linkedin].map((Icon, index) => (
-              <span key={index} className="flex size-7 items-center justify-center rounded-full bg-white/10 text-white/80">
+              <span key={index} className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white/80">
                 <Icon size={13} aria-hidden="true" />
               </span>
             ))}
           </div>
 
           <div className="flex items-center gap-4">
-            <span>{t("privacy")}</span>
-            <span>{t("terms")}</span>
+            <span className="cursor-pointer">{t("privacy")}</span>
+            <span className="cursor-pointer">{t("terms")}</span>
           </div>
         </div>
         </ScrollReveal>

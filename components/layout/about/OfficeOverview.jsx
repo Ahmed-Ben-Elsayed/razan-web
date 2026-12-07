@@ -40,7 +40,7 @@ function PrincipleCopy({ title, description, buttonLabel, locale }) {
         {description}
       </p>
       <Link
-        href="#contact"
+        href="/contact"
         className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
       >
         {buttonLabel}

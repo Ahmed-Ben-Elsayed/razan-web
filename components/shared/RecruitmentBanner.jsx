@@ -31,7 +31,7 @@ export async function RecruitmentBanner() {
             </p>
           </div>
           <Link
-            href="#contact"
+            href="/contact"
           className={`inline-flex mx-auto lg:mx-0 mt-1 min-h-10 max-w-full items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 px-4 text-xs font-bold text-white transition-colors hover:bg-white/15 sm:min-h-11 sm:text-[13px] lg:pe-6 ${isRtl ? "max-lg:self-start" : "max-lg:self-end"}`}
           >
             {t("cta")}

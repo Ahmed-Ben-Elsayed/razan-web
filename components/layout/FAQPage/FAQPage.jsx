@@ -100,7 +100,7 @@ export function FAQPage({ locale, content }) {
                 {content.ctaDescription}
               </p>
               <Link
-                href="#contact"
+                href="/contact"
                 className="mt-4 inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-md bg-white/10 px-3 text-xs font-semibold transition-colors hover:bg-white/15"
               >
                 <span>{content.ctaButton}</span>
