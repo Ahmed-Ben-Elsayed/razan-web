@@ -14,9 +14,9 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex",
   display: "swap",
 });
-export async function  generateMetadata(){
-  const messages = await getMessages()
-  return messages.Metadata
+export async function generateMetadata() {
+  const messages = await getMessages();
+  return messages.Metadata;
 }
 
 export function generateStaticParams() {
@@ -38,8 +38,8 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className="flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider messages={messages}>
-                  <NextTopLoader color="#705234" />
-          <Navbar/>
+          <NextTopLoader color="#705234" />
+          <Navbar />
           {children}
           <Footer />
         </NextIntlClientProvider>
