@@ -10,6 +10,11 @@ import { RecruitmentBanner } from "../../../../components/shared/RecruitmentBann
 import { Solutions } from "../../../../components/layout/Solutions/Solutions";
 import { FAQ } from "../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../components/layout/Blog/Blog";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata() {
+  return getPageMetadata("about");
+}
 
 export default async function AboutPage() {
   const locale = await getLocale();

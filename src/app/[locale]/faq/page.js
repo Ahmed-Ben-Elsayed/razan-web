@@ -3,14 +3,10 @@ import { Hero } from "../../../../components/shared/Hero";
 import { FAQPage } from "../../../../components/layout/FAQPage/FAQPage";
 import { Customers } from "../../../../components/layout/Customers/Customers";
 import { Blog } from "../../../../components/layout/Blog/Blog";
+import { getPageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata() {
-  const t = await getTranslations("FAQPage");
-
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
+  return getPageMetadata("faq");
 }
 
 export default async function FAQRoutePage() {

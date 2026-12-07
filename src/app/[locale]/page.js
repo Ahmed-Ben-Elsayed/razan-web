@@ -10,6 +10,11 @@ import { FAQ } from "../../../components/layout/FAQ/FAQ";
 import { Partners } from "../../../components/layout/Partners/Partners";
 import { Blog } from "../../../components/layout/Blog/Blog";
 import { RecruitmentBanner } from "../../../components/shared/RecruitmentBanner";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata() {
+  return getPageMetadata("home");
+}
 
 export default async function HomePage({ params }) {
   const { locale } = await params;

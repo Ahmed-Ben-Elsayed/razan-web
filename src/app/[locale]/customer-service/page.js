@@ -3,10 +3,10 @@ import { Hero } from "../../../../components/shared/Hero";
 import { CustomerServiceTeam } from "../../../../components/layout/Customers/CustomerServiceTeam";
 import { FAQ } from "../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../components/layout/Blog/Blog";
+import { getPageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata() {
-  const t = await getTranslations("CustomerServicePage");
-  return { title: t("title"), description: t("description") };
+  return getPageMetadata("customerService");
 }
 
 export default async function CustomerServicePage() {

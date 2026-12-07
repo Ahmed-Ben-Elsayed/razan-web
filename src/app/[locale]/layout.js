@@ -16,7 +16,10 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 });
 export async function generateMetadata() {
   const messages = await getMessages();
-  return messages.Metadata;
+  return {
+    title: messages.Metadata.title,
+    description: messages.Metadata.description,
+  };
 }
 
 export function generateStaticParams() {

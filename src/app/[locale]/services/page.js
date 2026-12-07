@@ -8,6 +8,11 @@ import { Comments } from "../../../../components/layout/Comments/Comments";
 import { Blog } from "../../../../components/layout/Blog/Blog";
 import { Hero } from "../../../../components/shared/Hero";
 import { Services } from "../../../../components/layout/Services/Services";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata() {
+  return getPageMetadata("services");
+}
 
 const services = async ({ params }) => {
   const { locale } = await params;

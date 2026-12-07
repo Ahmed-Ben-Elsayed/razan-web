@@ -3,6 +3,7 @@ import { ArticleHero } from "../../../../../components/layout/Blog/ArticleHero";
 import { getTranslations } from "next-intl/server";
 import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../components/layout/Blog/Blog";
+import { getPageMetadata } from "@/i18n/metadata";
 
 const articles = {
   ar: {
@@ -81,9 +82,7 @@ const content = {
 };
 
 export async function generateMetadata({ params }) {
-  const { locale } = await params;
-  const article = articles[locale] ?? articles.ar;
-  return { title: article.title, description: article.intro };
+  return getPageMetadata("blogArticle");
 }
 
 export default async function BlogArticlePage({ params }) {

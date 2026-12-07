@@ -6,6 +6,11 @@ import { Comments } from "../../../../components/layout/Comments/Comments";
 import { FAQ } from "../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../components/layout/Blog/Blog";
 import { CountryDetails } from "../../../../components/shared/CountryDetails";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata() {
+  return getPageMetadata("countries");
+}
 
 export default async function CountriesPage({ params }) {
   const { locale } = await params;

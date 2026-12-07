@@ -3,6 +3,12 @@ import { Hero } from "../../../../components/shared/Hero";
 import { ContactContent } from "../../../../components/layout/Contact/ContactContent";
 import { RecruitmentBanner } from "../../../../components/shared/RecruitmentBanner";
 import { Customers } from "../../../../components/layout/Customers/Customers";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata() {
+  return getPageMetadata("contact");
+}
+
 export default async function ContactPage() {
   const locale = await getLocale();
   const t = await getTranslations("ContactPage");

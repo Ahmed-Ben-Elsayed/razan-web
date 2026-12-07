@@ -4,14 +4,10 @@ import { RecruitmentBanner } from "../../../../components/shared/RecruitmentBann
 import { BlogPageContent } from "../../../../components/layout/BlogPage/BlogPageContent";
 import { Customers } from "../../../../components/layout/Customers/Customers";
 import { FAQ } from "../../../../components/layout/FAQ/FAQ";
+import { getPageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata() {
-  const t = await getTranslations("BlogPage");
-
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
+  return getPageMetadata("blog");
 }
 
 export default async function BlogRoutePage() {

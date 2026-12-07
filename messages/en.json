@@ -1,7 +1,25 @@
 {
   "Metadata": {
     "title": "Razan Recruitment Office",
-    "description": "Razan Recruitment Office provides reliable domestic and professional labor recruitment services with fast procedures and clear contracts in line with official regulations."
+    "description": "Razan Recruitment Office provides reliable domestic and professional labor recruitment services with fast procedures and clear contracts in line with official regulations.",
+    "pages": {
+      "home": { "title": "Razan Recruitment Office | Trusted Recruitment Solutions", "description": "Explore domestic and professional recruitment services from Razan, with varied options, clear procedures, and ongoing support across Saudi Arabia." },
+      "about": { "title": "About Razan | Recruitment Expertise", "description": "Learn about Razan's vision and experience providing integrated recruitment solutions for individuals and businesses across Saudi Arabia." },
+      "services": { "title": "Recruitment Services | Razan", "description": "Explore Razan's domestic and professional recruitment services and workforce solutions for individuals and businesses." },
+      "countries": { "title": "Available Recruitment Countries | Razan", "description": "Explore available countries, worker options, and specialties at Razan to find talent suited to your needs." },
+      "contact": { "title": "Contact Us | Razan Recruitment Office", "description": "Contact the Razan team with questions about recruitment services or to get help and support." },
+      "feedback": { "title": "Complaints and Suggestions | Razan", "description": "Share a complaint or suggestion with Razan and help us improve our services and your experience." },
+      "customerService": { "title": "Customer Service | Razan", "description": "Contact Razan customer service for help choosing suitable workers and following up on your request." },
+      "faq": { "title": "Frequently Asked Questions | Razan", "description": "Find answers to common questions about recruitment services, procedures, and workers at Razan." },
+      "blog": { "title": "Razan Blog | Recruitment Guides and Advice", "description": "Read Razan articles and guides about worker recruitment, choosing candidates, procedures, and requirements." },
+      "blogArticle": { "title": "The Complete Guide to Hiring Domestic Workers | Razan", "description": "A guide to domestic worker recruitment, from identifying your needs and choosing a candidate to contracts and procedures." },
+      "serviceDetails": {
+        "domestic": { "title": "Domestic Worker Recruitment | Razan", "description": "Explore domestic worker options suited to your family's needs, with clear follow-up throughout the request process." },
+        "professional": { "title": "Professional Staffing | Razan", "description": "Recruit qualified professionals to support your business and meet its specialized skills needs." },
+        "transport": { "title": "Transport and Rental Services | Razan", "description": "Explore flexible transport and rental solutions designed to meet operational needs." },
+        "business": { "title": "Business Recruitment Solutions | Razan", "description": "Razan supports businesses with recruitment options suited to different sectors and workforce needs." }
+      }
+    }
   },
   "Nav": {
     "contact": "Contact us",

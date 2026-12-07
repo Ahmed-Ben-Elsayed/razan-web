@@ -10,6 +10,15 @@ import { Blog } from "../../../../../components/layout/Blog/Blog";
 import Candidates from "../../../../../components/layout/Services/Candidates/Candidates";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft } from "lucide-react";
+import { getPageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const serviceIds = ["domestic", "professional", "transport", "business"];
+  const serviceId = serviceIds.includes(slug) ? slug : "domestic";
+
+  return getPageMetadata(`serviceDetails.${serviceId}`);
+}
 
 const page = async ({ params }) => {
     const { locale, slug } = await params;
