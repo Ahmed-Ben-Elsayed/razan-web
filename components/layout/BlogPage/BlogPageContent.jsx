@@ -13,7 +13,11 @@ import {
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 
-const articleImages = ["/blogs/3.svg", "/blogs/2.svg", "/blogs/1.svg"];
+const articleImages = [
+  "/blogs/photos/recruitment-interview.jpg",
+  "/blogs/photos/recruitment-contract.jpg",
+  "/blogs/photos/domestic-worker.jpg",
+];
 
 export function BlogPageContent({ locale, content, articles }) {
   const [query, setQuery] = useState("");
