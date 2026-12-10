@@ -1,49 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Send } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Send } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 
-const questionCategories = [
-  "process",
-  "terms",
-  "terms",
-  "workforce",
-  "workforce",
-  "process",
-  "support",
-  "support",
-];
-
 export function FAQPage({ locale, content }) {
-  const [activeCategory, setActiveCategory] = useState("all");
   const [openQuestion, setOpenQuestion] = useState(
-    content.items.length > 0 ? 0 : -1,
+    content.items[0]?.id ?? -1,
   );
   const categories = [
-    { id: "all", label: content.categories.all },
-    { id: "process", label: content.categories.process },
-    { id: "terms", label: content.categories.terms },
-    { id: "workforce", label: content.categories.workforce },
-    { id: "support", label: content.categories.support },
+    { id: "all", label: content.allCategoriesLabel },
+    ...content.categories,
   ];
-  const questions = content.items.map((item, index) => ({
-    ...item,
-    id: index,
-    category: questionCategories[index] ?? "workforce",
-  }));
-  const visibleQuestions = questions.filter(
-    (item) => activeCategory === "all" || item.category === activeCategory,
-  );
+  const questions = content.items;
   const numberFormatter = new Intl.NumberFormat(locale);
 
-  function selectCategory(category) {
-    setActiveCategory(category);
-    const firstQuestion = questions.find(
-      (item) => category === "all" || item.category === category,
-    );
-    setOpenQuestion(firstQuestion?.id ?? -1);
+  function getPageHref(page, categoryId = content.activeCategoryId) {
+    const query = new URLSearchParams();
+    if (page > 1) query.set("page", String(page));
+    if (categoryId !== "all") query.set("category", categoryId);
+    const search = query.toString();
+    return search ? `/faq?${search}` : "/faq";
   }
 
   return (
@@ -67,18 +45,14 @@ export function FAQPage({ locale, content }) {
             <div className="space-y-2">
               <h2 className="sr-only">{content.categoriesLabel}</h2>
               {categories.map(({ id, label }) => {
-                const count =
-                  id === "all"
-                    ? questions.length
-                    : questions.filter((item) => item.category === id).length;
-                const isActive = activeCategory === id;
+                const isActive = content.activeCategoryId === id;
 
                 return (
-                  <button
+                  <Link
                     key={id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => selectCategory(id)}
+                    scroll={false}
+                    href={getPageHref(1, id)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 text-start text-xs font-semibold transition-colors ${
                       isActive
                         ? "border-[#d4b06e] bg-[#d4b06e] text-[#171411]"
@@ -86,10 +60,7 @@ export function FAQPage({ locale, content }) {
                     }`}
                   >
                     <span>{label}</span>
-                    <span className="rounded border border-[#e7dfd5] bg-white px-1.5 py-0.5 text-[10px] text-[#73583e]">
-                      {numberFormatter.format(count)}
-                    </span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -111,7 +82,7 @@ export function FAQPage({ locale, content }) {
           </aside>
 
           <div dir={locale === "ar" ? "rtl" : "ltr"} className="space-y-2.5">
-            {visibleQuestions.map(({ id, question, answer }, index) => {
+            {questions.map(({ id, question, answer }, index) => {
               const isOpen = id === openQuestion;
               const answerId = `faq-page-answer-${id}`;
 
@@ -165,8 +136,70 @@ export function FAQPage({ locale, content }) {
                 </ScrollReveal>
               );
             })}
+            {questions.length === 0 && (
+              <p className="py-12 text-center text-sm text-[#8c8279]">
+                {content.emptyState}
+              </p>
+            )}
           </div>
         </div>
+
+        {content.pagination.totalPages > 1 && (
+          <nav
+            aria-label={content.paginationLabel}
+            className="mt-7 flex items-center justify-center gap-2"
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
+            <Link
+              href={getPageHref(content.pagination.page - 1)}
+              aria-label={content.previousPageLabel}
+              aria-disabled={!content.pagination.hasPrevPage}
+              tabIndex={content.pagination.hasPrevPage ? 0 : -1}
+              className={`flex size-8 items-center justify-center rounded-full bg-[#73583e] text-white ${
+                content.pagination.hasPrevPage
+                  ? "cursor-pointer"
+                  : "pointer-events-none opacity-35"
+              }`}
+            >
+              <ChevronLeft size={16} className="rtl:rotate-180" />
+            </Link>
+            {Array.from(
+              { length: content.pagination.totalPages },
+              (_, index) => {
+                const pageNumber = index + 1;
+                return (
+                  <Link
+                    key={pageNumber}
+                    href={getPageHref(pageNumber)}
+                    aria-current={
+                      content.pagination.page === pageNumber ? "page" : undefined
+                    }
+                    className={`flex size-8 items-center justify-center rounded-full text-xs ${
+                      content.pagination.page === pageNumber
+                        ? "bg-[#dcbc7f] font-bold text-[#33271c]"
+                        : "text-[#8c8279] hover:bg-white"
+                    }`}
+                  >
+                    {numberFormatter.format(pageNumber)}
+                  </Link>
+                );
+              },
+            )}
+            <Link
+              href={getPageHref(content.pagination.page + 1)}
+              aria-label={content.nextPageLabel}
+              aria-disabled={!content.pagination.hasNextPage}
+              tabIndex={content.pagination.hasNextPage ? 0 : -1}
+              className={`flex size-8 items-center justify-center rounded-full bg-[#dcbc7f] text-white ${
+                content.pagination.hasNextPage
+                  ? "cursor-pointer"
+                  : "pointer-events-none opacity-35"
+              }`}
+            >
+              <ChevronRight size={16} className="rtl:rotate-180" />
+            </Link>
+          </nav>
+        )}
       </div>
     </section>
   );

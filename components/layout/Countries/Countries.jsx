@@ -123,7 +123,7 @@ export function Countries({ locale, content }) {
             className="inline-flex min-h-11 items-center gap-1 rounded-md bg-[#73583e] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#5f4833]"
           >
             {content.primaryCta}
-            <ChevronLeft size={16} className="" aria-hidden="true" />
+            <ChevronLeft size={16} className="ltr:rotate-180" aria-hidden="true" />
           </Link>
           <Link
             href="/about"

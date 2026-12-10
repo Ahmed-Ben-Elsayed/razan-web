@@ -3,75 +3,13 @@ import { Send } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
+import { getPartners } from "@/apiServices/parteners";
 
-const partners = [
-  { name: "Jinko Solar", type: "jinko" },
-  { name: "Alpha Solar", src: "/partners/alpha-solar.svg", height: 22 },
-  { name: "Tanis Solar Inc.", src: "/partners/tanis-solar.svg", height: 82 },
-  { name: "TrinaSolar", src: "/partners/trina-solar.svg", height: 38 },
-  { name: "Alpha Solar", src: "/partners/alpha-solar-alt.svg", height: 22 },
-  { name: "SolarCity", src: "/partners/solarcity.svg", height: 42 },
-  {
-    name: "German Solar Power",
-    src: "/partners/german-solar.svg",
-    height: 107,
-  },
-  { name: "SunBoost", src: "/partners/sunboost.svg", height: 64 },
-];
-
-function PartnerWordmark({ partner }) {
-  if (partner.type === "jinko") {
-    return (
-      <span
-        className="relative block h-[63px] w-[162px] max-w-full scale-[0.75] sm:scale-90 lg:scale-100"
-        aria-hidden="true"
-      >
-        <Image
-          src="/partners/jinko-mark.svg"
-          alt=""
-          width={129}
-          height={34}
-          className="absolute left-0 top-[28px]"
-        />
-        <Image
-          src="/partners/jinko-solar.svg"
-          alt=""
-          width={59}
-          height={20}
-          className="absolute left-[102px] top-[8px]"
-        />
-      </span>
-    );
-  }
-
-  return (
-    <Image
-      src={partner.src}
-      alt=""
-      aria-hidden="true"
-      width={162}
-      height={partner.height}
-      className="h-auto max-h-[70px] max-w-full object-contain"
-    />
-  );
-}
-
-function PartnerCard({ partner }) {
-  return (
-    <div
-      className="flex h-[100px] w-[140px] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#eee9e5] bg-white/70 px-2 sm:h-[110px] sm:w-[160px] lg:w-[175px]"
-      role="listitem"
-      aria-label={partner.name}
-    >
-      <PartnerWordmark partner={partner} />
-    </div>
-  );
-}
 
 export async function Partners() {
   const locale = await getLocale();
   const t = await getTranslations("Partners");
-
+   const logos =  await getPartners()
   return (
     <section
       className="mb-24 relative  sm:mb-30 "
@@ -179,22 +117,32 @@ export async function Partners() {
                 className={`partners-marquee-track flex w-max ${row === 0 ? "partners-marquee-left" : "partners-marquee-right"}`}
               >
                 <div className="flex shrink-0 gap-3 mt-3 pe-3">
-                  {partners.map((partner, index) => (
-                    <PartnerCard
-                      key={`${row}-primary-${index}`}
-                      partner={partner}
-                    />
+                  {logos.map((partner) => (
+                    <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
+                      <Image
+                        alt={locale === "ar" ? partner.nameAr : partner.nameEn}
+                        src={`${partner.logo.url}`}
+                        height={100}
+                        width={100}
+                        className="size-28 object-contain"
+                      />
+                    </div>
                   ))}
                 </div>
                 <div
                   className="flex shrink-0 gap-3 mt-3 pe-3"
                   aria-hidden="true"
                 >
-                  {partners.map((partner, index) => (
-                    <PartnerCard
-                      key={`${row}-duplicate-${index}`}
-                      partner={partner}
-                    />
+                  {logos.map((partner) => (
+                    <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
+                      <Image
+                        alt={locale === "ar" ? partner.nameAr : partner.nameEn}
+                        src={`${partner.logo.url}`}
+                        height={100}
+                        width={100}
+                        className="size-28 object-contain"
+                      />
+                    </div>
                   ))}
                 </div>
               </div>

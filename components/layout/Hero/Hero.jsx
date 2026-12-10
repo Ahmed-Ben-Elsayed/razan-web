@@ -28,7 +28,7 @@ export const Hero = async () => {
         </h1>
         </ScrollReveal>
         <ScrollReveal delay={0.15} className="w-full">
-        <p className="mt-5 max-w-3xl text-sm leading-7 text-[#655d55] sm:mt-6 sm:text-base lg:text-lg">
+        <p className="mt-5  text-center text-sm leading-7 text-[#655d55] sm:mt-6 sm:text-base lg:text-lg">
           {t("description")}
         </p>
         </ScrollReveal>

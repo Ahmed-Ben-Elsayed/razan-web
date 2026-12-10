@@ -26,6 +26,7 @@ export async function Hero({
   const breadcrumbKey = {
     "contact-intro": "contact",
     "feedback-intro": "feedback",
+    "review-intro": "review",
     "customer-service-intro": "customerService",
     "faq-intro": "faq",
     "blog-intro": "blog",

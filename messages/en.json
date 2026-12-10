@@ -9,6 +9,7 @@
       "countries": { "title": "Available Recruitment Countries | Razan", "description": "Explore available countries, worker options, and specialties at Razan to find talent suited to your needs." },
       "contact": { "title": "Contact Us | Razan Recruitment Office", "description": "Contact the Razan team with questions about recruitment services or to get help and support." },
       "feedback": { "title": "Complaints and Suggestions | Razan", "description": "Share a complaint or suggestion with Razan and help us improve our services and your experience." },
+      "review": { "title": "Leave a Comment | Razan", "description": "Share your experience with Razan and help us improve our services." },
       "customerService": { "title": "Customer Service | Razan", "description": "Contact Razan customer service for help choosing suitable workers and following up on your request." },
       "faq": { "title": "Frequently Asked Questions | Razan", "description": "Find answers to common questions about recruitment services, procedures, and workers at Razan." },
       "blog": { "title": "Razan Blog | Recruitment Guides and Advice", "description": "Read Razan articles and guides about worker recruitment, choosing candidates, procedures, and requirements." },
@@ -24,6 +25,7 @@
   "Nav": {
     "contact": "Contact us",
     "feedback": "Complaints and suggestions",
+    "review": "Ratings and reviews",
     "customerService": "Customer service",
     "breadcrumbLabel": "Breadcrumb",
     "home": "Home",
@@ -283,34 +285,36 @@
   "Comments": {
     "title": "Client reviews",
     "description": "What our happy clients say about their experience with us",
+    "addReview": "Add your comment",
     "author": "Mohammed Al-Qahtani",
     "role": "Director, Al Rukn Charity Company",
     "quote": "My experience was excellent. The team arrived on time and the service quality was high. I am proud of Razan's professional team and satisfied with the whole experience. They were helpful and professional, which gave me confidence and peace of mind.",
     "paginationLabel": "Client review pages",
     "previous": "Previous page",
     "next": "Next page",
-    "page": "Page"
+    "page": "Page",
+    "emptyState": "No reviews have been published yet."
+  },
+  "ReviewPage": {
+    "title": "Share your comment and experience",
+    "description": "Your feedback helps us improve our services and create a better experience for every client.",
+    "name": "Name",
+    "namePlaceholder": "Enter your name",
+    "job": "Job title",
+    "jobPlaceholder": "Enter your role or job title",
+    "image": "Photo (optional)",
+    "comment": "Your review",
+    "commentPlaceholder": "Tell us about your experience and what we did well or could improve...",
+    "submit": "Submit comment",
+    "sending": "Sending...",
+    "success": "Your comment was sent for review. Thank you for sharing your experience.",
+    "error": "Could not send your comment. Check your details and image, then try again."
   },
   "Customers": {
     "title": "Customer support",
     "description": "Our specialist team is here to help you choose the right talent for your needs and follow up on your requests with care and professionalism.",
     "contact": "Contact us!",
-    "whatsapp": "WhatsApp",
-    "amal": {
-      "name": "Amal",
-      "role": "Domestic worker recruitment consultant",
-      "description": "Helps families choose domestic staff suited to their needs and advises on the available nationalities that best match each request."
-    },
-    "shahd": {
-      "name": "Shahd",
-      "role": "Professional and medical staffing specialist",
-      "description": "Specializes in providing professional and medical talent for commercial and private sectors, matching candidates to the required skills."
-    },
-    "eman": {
-      "name": "Eman",
-      "role": "Customer relations and technical support",
-      "description": "Makes recruitment smoother by following up on visa issuance, resolving technical issues, and answering questions after contracting."
-    }
+    "whatsapp": "WhatsApp"
   },
   "CustomerServicePage": {
     "title": "Customer service. We are here for you",
@@ -331,12 +335,12 @@
     "secondaryCta": "Browse questions",
     "questionsLabel": "Questions and answers",
     "categoriesLabel": "Frequently asked question categories",
+    "paginationLabel": "FAQ pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "emptyState": "No FAQs found in this category.",
     "categories": {
-      "all": "All",
-      "process": "Recruitment process",
-      "terms": "Guarantees and costs",
-      "workforce": "Workers and countries",
-      "support": "Follow-up and support"
+      "all": "All"
     }
   },
   "FAQ": {
@@ -378,7 +382,8 @@
     ],
     "ctaTitle": "Didn't find an answer to your question?",
     "ctaDescription": "Get in touch and we'll be happy to help.",
-    "ctaButton": "Contact us now"
+    "ctaButton": "Contact us now",
+    "emptyState": "No FAQs are currently shown on the homepage."
   },
   "Partners": {
     "title": "Our success partners",

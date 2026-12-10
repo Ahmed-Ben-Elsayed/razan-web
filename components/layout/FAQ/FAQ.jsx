@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Plus, Send } from "lucide-react";
+import { Plus, Send } from "lucide-react";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 import { Link } from "@/i18n/navigation";
 
@@ -31,12 +31,12 @@ export function FAQ({ locale, content }) {
         </ScrollReveal>
 
         <div className="space-y-2.5">
-          {content.items.map(({ question, answer }, index) => {
+          {content.items.map(({ id, question, answer }, index) => {
             const isOpen = index === openIndex;
-            const answerId = `faq-answer-${index}`;
+            const answerId = `faq-answer-${id ?? index}`;
 
             return (
-              <ScrollReveal key={question} delay={index * 0.04}>
+              <ScrollReveal key={id ?? question} delay={index * 0.04}>
               <article
                 className={`overflow-hidden rounded-lg border transition-colors ${
                   isOpen
@@ -77,6 +77,11 @@ export function FAQ({ locale, content }) {
               </ScrollReveal>
             );
           })}
+          {content.items.length === 0 && (
+            <p className="py-8 text-center text-sm text-[#8c8279]">
+              {content.emptyState}
+            </p>
+          )}
         </div>
 
         <ScrollReveal className="mt-6 sm:mt-8">
