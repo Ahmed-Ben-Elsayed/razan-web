@@ -14,15 +14,6 @@ const links = [
   { key: "blog", href: "/blog" },
 ];
 
-const countries = [
-  "sudan",
-  "pakistan",
-  "bangladesh",
-  "ethiopia",
-  "kenya",
-  "philippines",
-];
-
 export async function Navbar() {
   const locale = await getLocale();
   const t = await getTranslations("Nav");
@@ -33,12 +24,6 @@ export async function Navbar() {
     href,
     label: t(key),
   }));
-  const countryLinks = countries.map((country) => ({
-    id: country,
-    label: t(`countriesList.${country}`),
-    href: `/countries#${country}`,
-  }));
-
   return (
     <header className="sticky top-0 z-50 flex h-20 items-center justify-between bg-white px-4 text-[#242424] sm:px-8 lg:px-10">
         <div className="flex  items-center gap-15 ">
@@ -56,7 +41,6 @@ export async function Navbar() {
 
       <DesktopNavigation
         links={mobileLinks}
-        countries={countryLinks}
         ariaLabel={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
       />
         </div>
@@ -76,7 +60,6 @@ export async function Navbar() {
         <LanguageSwitcher locale={locale} label={tHome("switchLanguage")} compact />
         <MobileNavigation
           links={mobileLinks}
-          countries={countryLinks}
           contactLabel={t("contact")}
           menuTitle={t("menuTitle")}
           menuSubtitle={t("menuSubtitle")}

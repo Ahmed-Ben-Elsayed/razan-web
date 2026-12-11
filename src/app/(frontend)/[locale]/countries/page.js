@@ -5,16 +5,17 @@ import { Customers } from "../../../../../components/layout/Customers/Customers"
 import { Comments } from "../../../../../components/layout/Comments/Comments";
 import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../components/layout/Blog/Blog";
-import { CountryDetails } from "../../../../../components/shared/CountryDetails";
+import { CountriesData } from "../../../../../components/layout/Countries/CountriesData";
 import { getPageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata() {
   return getPageMetadata("countries");
 }
 
-export default async function CountriesPage({ params }) {
-  const { locale } = await params;
+export default async function CountriesPage({ params, searchParams }) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const introT = await getTranslations("CountriesIntro");
+  const countriesT = await getTranslations("Countries");
   const faqT = await getTranslations("FAQ");
 
   const commentsT = await getTranslations("Comments");
@@ -37,6 +38,24 @@ export default async function CountriesPage({ params }) {
     ctaDescription: faqT("ctaDescription"),
     ctaButton: faqT("ctaButton"),
   };
+  const countriesContent = {
+    title: introT("title"),
+    description: introT("description"),
+    browse: countriesT("browse"),
+    paginationLabel: countriesT("paginationLabel"),
+    previous: countriesT("previous"),
+    next: countriesT("next"),
+    page: countriesT("page"),
+    chooseCountry: countriesT("chooseCountry"),
+    jobsTitle: countriesT("jobsTitle"),
+    galleryTitle: countriesT("galleryTitle"),
+    emptyState: countriesT("emptyState"),
+    primaryCta: introT("primaryCta"),
+    secondaryCta: introT("secondaryCta"),
+  };
+  const selectedCountryId =
+    typeof query.country === "string" ? query.country : undefined;
+
   return (
     <main className="flex-1">
       <Hero
@@ -48,7 +67,12 @@ export default async function CountriesPage({ params }) {
         secondaryCta={introT("secondaryCta")}
         secondaryHref="#country-details"
       />
-      <CountryDetails />
+      <CountriesData
+        locale={locale}
+        content={countriesContent}
+        mode="catalog"
+        selectedCountryId={selectedCountryId}
+      />
       <StatsBanner />
       <Customers />
       <Comments locale={locale} content={commentsContent} />

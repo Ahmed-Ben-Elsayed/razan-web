@@ -28,6 +28,12 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
       where: {
         and: [
           { isPublished: { equals: true } },
+          {
+            or: [
+              { isActive: { equals: true } },
+              { isActive: { exists: false } },
+            ],
+          },
           ...(homeOnly ? [{ showInHome: { equals: true } }] : []),
           ...(categoryId ? [{ category: { equals: categoryId } }] : []),
         ],
@@ -49,6 +55,7 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
       AnswerAr: f?.AnswerAr,
       AnswerEn: f?.AnswerEn,
       isPublished: f?.isPublished,
+      isActive: f?.isActive,
     })),
     categories: categoryRes.docs,
     ...(!homeOnly && {

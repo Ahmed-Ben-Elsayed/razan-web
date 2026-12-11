@@ -3,7 +3,7 @@ import { Hero } from "../../../../components/layout/Hero/Hero";
 import { Features } from "../../../../components/layout/Features/Features";
 import { Solutions } from "../../../../components/layout/Solutions/Solutions";
 import { StatsBanner } from "../../../../components/shared/StatsBanner";
-import { Countries } from "../../../../components/layout/Countries/Countries";
+import { CountriesData } from "../../../../components/layout/Countries/CountriesData";
 import { Comments } from "../../../../components/layout/Comments/Comments";
 import { Customers } from "../../../../components/layout/Customers/Customers";
 import { FAQ } from "../../../../components/layout/FAQ/FAQ";
@@ -42,24 +42,16 @@ export default async function HomePage({ params }) {
     title: countriesT("title"),
     description: countriesT("description"),
     browse: countriesT("browse"),
+    primaryCta: countriesT("primaryCta"),
+    secondaryCta: countriesT("secondaryCta"),
     paginationLabel: countriesT("paginationLabel"),
     previous: countriesT("previous"),
     next: countriesT("next"),
     page: countriesT("page"),
-    primaryCta: countriesT("primaryCta"),
-    secondaryCta: countriesT("secondaryCta"),
-    egypt: countriesT("egypt"),
-    egyptType: countriesT("egyptType"),
-    tunisia: countriesT("tunisia"),
-    tunisiaType: countriesT("tunisiaType"),
-    morocco: countriesT("morocco"),
-    moroccoType: countriesT("moroccoType"),
-    sudan: countriesT("sudan"),
-    sudanType: countriesT("sudanType"),
-    pakistan: countriesT("pakistan"),
-    pakistanType: countriesT("pakistanType"),
-    philippines: countriesT("philippines"),
-    philippinesType: countriesT("philippinesType"),
+    chooseCountry: countriesT("chooseCountry"),
+    jobsTitle: countriesT("jobsTitle"),
+    galleryTitle: countriesT("galleryTitle"),
+    emptyState: countriesT("emptyState"),
   };
   const commentsContent = {
     title: commentsT("title"),
@@ -92,7 +84,7 @@ export default async function HomePage({ params }) {
       <Features locale={locale} translations={translations} />
       <Solutions />
       <StatsBanner />
-      <Countries locale={locale} content={countriesContent} />
+      <CountriesData locale={locale} content={countriesContent} />
       <Comments locale={locale} content={commentsContent} homeOnly />
       <RecruitmentBanner />
       <Customers homeOnly />

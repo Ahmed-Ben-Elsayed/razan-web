@@ -130,6 +130,15 @@ export default buildConfig({
           required: true,
         },
         {
+          name: "avatar",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "صورة الحساب", en: "Profile picture" },
+          admin: {
+            allowCreate: true,
+          },
+        },
+        {
           name: "phone",
           type: "text",
           label: { ar: "رقم الهاتف", en: "Phone" },
@@ -171,9 +180,11 @@ export default buildConfig({
         },
       ],
       access: {
-        read: ({ req }) => req.user?.role === "admin",
+        read: ({ req, id }) =>
+          req.user?.role === "admin" || (Boolean(id) && req.user?.id === id),
         create: ({ req }) => req.user?.role === "admin",
-        update: ({ req }) => req.user?.role === "admin",
+        update: ({ req, id }) =>
+          req.user?.role === "admin" || (Boolean(id) && req.user?.id === id),
         delete: ({ req }) => req.user?.role === "admin",
       },
     },
@@ -449,7 +460,7 @@ export default buildConfig({
       },
       admin: {
         useAsTitle: "QAR",
-        defaultColumns: ["QAR", "QEN", "category", "isPublished", "showInHome"],
+        defaultColumns: ["QAR", "QEN", "category", "isPublished", "isActive", "showInHome"],
       },
       fields: [
         {
@@ -516,11 +527,247 @@ export default buildConfig({
           localized: true,
         },
         {
+          name: "isActive",
+          type: "checkbox",
+          label: { ar: "نشط", en: "Active" },
+          defaultValue: true,
+        },
+        {
           name: "showInHome",
           type: "checkbox",
           label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
           defaultValue: false,
           localized: true,
+        },
+      ],
+    },
+    {
+      slug: "countries",
+      labels: {
+        singular: { ar: "دولة", en: "Country" },
+        plural: { ar: "الدول", en: "Countries" },
+      },
+      admin: {
+        useAsTitle: "nameAr",
+        listSearchableFields: ["nameAr", "nameEn", "TagAr", "TagEn", "titleAr", "titleEn"],
+        defaultColumns: ["nameAr", "nameEn", "flag", "map", "showInHome"],
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        {
+          name: "nameAr",
+          type: "text",
+          label: { ar: "اسم الدولة بالعربية", en: "Country name (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: مصر",
+              en: "Example: Egypt",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "nameEn",
+          type: "text",
+          label: { ar: "اسم الدولة بالإنجليزية", en: "Country name (English)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: Egypt",
+              en: "Example: Egypt",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "TagAr",
+          type: "text",
+          label: { ar: "وصف العمالة المتاحة بالعربية", en: "Available workforce description (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: فنيون ومهنيون",
+              en: "Example: فنيون ومهنيون",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "TagEn",
+          type: "text",
+          label: { ar: "وصف العمالة المتاحة بالإنجليزية", en: "Available workforce description (English)" },
+          admin: {
+            placeholder: {
+              ar: "Example: Skilled and technical workers",
+              en: "Example: Skilled and technical workers",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "flag",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "علم الدولة", en: "Country flag" },
+          admin: {
+            allowCreate: true,
+            description: {
+              ar: "ارفع علم الدولة بصيغة صورة، ويفضل SVG.",
+              en: "Upload the country flag as an image. SVG is preferred.",
+            },
+          },
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+          displayPreview: true,
+          required: true,
+        },
+        {
+          name: "map",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "خريطة الدولة", en: "Country map" },
+          admin: {
+            allowCreate: true,
+            description: {
+              ar: "ارفع خريطة الدولة بصيغة صورة، ويفضل SVG.",
+              en: "Upload the country map as an image. SVG is preferred.",
+            },
+          },
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+          displayPreview: true,
+          required: true,
+        },
+        {
+          name: "showInHome",
+          type: "checkbox",
+          label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
+          defaultValue: true,
+        },
+        {
+          name: "isActive",
+          type: "checkbox",
+          label: { ar: "نشط", en: "is Active" },
+          defaultValue: true,
+        },
+        {
+          name: "titleAr",
+          type: "text",
+          label: { ar: "عنوان قسم الدولة بالعربية", en: "Country section title (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: فرص العمل في مصر",
+              en: "مثال: فرص العمل في مصر",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "titleEn",
+          type: "text",
+          label: { ar: "عنوان قسم الدولة بالإنجليزية", en: "Country section title (English)" },
+          admin: {
+            placeholder: {
+              ar: "Example: Work opportunities in Egypt",
+              en: "Example: Work opportunities in Egypt",
+            },
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "descAr",
+          type: "textarea",
+          label: { ar: "وصف الدولة بالعربية", en: "Country description (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "اكتب وصفًا مختصرًا عن فرص العمل والعمالة في الدولة",
+              en: "اكتب وصفًا مختصرًا عن فرص العمل والعمالة في الدولة",
+            },
+            rows: 5,
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "descEn",
+          type: "textarea",
+          label: { ar: "وصف الدولة بالإنجليزية", en: "Country description (English)" },
+          admin: {
+            placeholder: {
+              ar: "Write a short description of the work and workforce opportunities",
+              en: "Write a short description of the work and workforce opportunities",
+            },
+            rows: 5,
+          },
+          required: true,
+          localized: true,
+        },
+        {
+          name: "jobs",
+          type: "array",
+          label: { ar: "الوظائف المتاحة", en: "Available jobs" },
+          labels: {
+            singular: { ar: "وظيفة", en: "Job" },
+            plural: { ar: "وظائف", en: "Jobs" },
+          },
+          fields: [
+            {
+              name: "titleAr",
+              type: "text",
+              label: { ar: "اسم الوظيفة بالعربية", en: "Job title (Arabic)" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: فني تبريد وتكييف",
+                  en: "مثال: فني تبريد وتكييف",
+                },
+              },
+              required: true,
+            },
+            {
+              name: "titleEn",
+              type: "text",
+              label: { ar: "اسم الوظيفة بالإنجليزية", en: "Job title (English)" },
+              admin: {
+                placeholder: {
+                  ar: "Example: HVAC technician",
+                  en: "Example: HVAC technician",
+                },
+              },
+              required: true,
+            },
+          ],
+        },
+        {
+          name: "Gallery",
+          relationTo: "media",
+          type: "upload",
+          label: { ar: "معرض صور الدولة", en: "Country image gallery" },
+          hasMany: true,
+          minRows: 2,
+          maxRows: 2,
+          required: true,
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+          displayPreview: true,
+          admin: {
+            allowCreate: true,
+            description: {
+              ar: "اختر صورتين فقط للدولة.",
+              en: "Choose exactly two images for the country.",
+            },
+          },
         },
       ],
     },
@@ -554,6 +801,9 @@ export default buildConfig({
           url: "/nav/logo.png",
         },
       ],
+    },
+    avatar: {
+      Component: "./components/admin/AccountAvatar.jsx#AccountAvatar",
     },
     components: {
       graphics: {

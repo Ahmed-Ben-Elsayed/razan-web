@@ -1,10 +1,9 @@
 "use client";
 
 import { Link, usePathname } from "@/i18n/navigation";
-import CountryDropdown from "./CountryDropdown";
 import { isPathActive } from "./navigation";
 
-export default function DesktopNavigation({ links, countries, ariaLabel }) {
+export default function DesktopNavigation({ links, ariaLabel }) {
   const pathname = usePathname();
 
   return (
@@ -13,18 +12,6 @@ export default function DesktopNavigation({ links, countries, ariaLabel }) {
       className="hidden items-center gap-6 min-[900px]:flex xl:gap-9"
     >
       {links.map(({ key, href, label }) => {
-        if (key === "countries") {
-          return (
-            <CountryDropdown
-              key={key}
-              label={label}
-              pageHref={href}
-              countries={countries}
-              isActive={isPathActive(href, pathname)}
-            />
-          );
-        }
-
         const isActive = isPathActive(href, pathname);
         return (
           <Link

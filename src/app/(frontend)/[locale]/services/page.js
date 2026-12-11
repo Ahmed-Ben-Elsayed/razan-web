@@ -1,6 +1,6 @@
 import React from "react";
 import { StatsBanner } from "../../../../../components/shared/StatsBanner";
-import { Countries } from "../../../../../components/layout/Countries/Countries";
+import { CountriesData } from "../../../../../components/layout/Countries/CountriesData";
 import { getTranslations } from "next-intl/server";
 import { Customers } from "../../../../../components/layout/Customers/Customers";
 import { RecruitmentBanner } from "../../../../../components/shared/RecruitmentBanner";
@@ -39,25 +39,21 @@ const services = async ({ params }) => {
     page: countriesT("page"),
     primaryCta: countriesT("primaryCta"),
     secondaryCta: countriesT("secondaryCta"),
-    egypt: countriesT("egypt"),
-    egyptType: countriesT("egyptType"),
-    tunisia: countriesT("tunisia"),
-    tunisiaType: countriesT("tunisiaType"),
-    morocco: countriesT("morocco"),
-    moroccoType: countriesT("moroccoType"),
-    sudan: countriesT("sudan"),
-    sudanType: countriesT("sudanType"),
-    pakistan: countriesT("pakistan"),
-    pakistanType: countriesT("pakistanType"),
-    philippines: countriesT("philippines"),
-    philippinesType: countriesT("philippinesType"),
+    paginationLabel: countriesT("paginationLabel"),
+    previous: countriesT("previous"),
+    next: countriesT("next"),
+    page: countriesT("page"),
+    chooseCountry: countriesT("chooseCountry"),
+    jobsTitle: countriesT("jobsTitle"),
+    galleryTitle: countriesT("galleryTitle"),
+    emptyState: countriesT("emptyState"),
   };
   return (
     <>
       <Hero />
       <StatsBanner />
       <Services />
-      <Countries locale={locale} content={countriesContent} />
+      <CountriesData locale={locale} content={countriesContent} />
       <Customers />
       <RecruitmentBanner />
       <Comments locale={locale} content={commentsContent} />

@@ -3,13 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, X } from "lucide-react";
-import CountryDropdown from "./CountryDropdown";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isPathActive } from "./navigation";
 
 export default function MobileNavigation({
   links,
-  countries,
   contactLabel,
   menuTitle,
   menuSubtitle,
@@ -83,20 +81,6 @@ export default function MobileNavigation({
           </div>
           <div className="flex flex-1 flex-col gap-2">
             {links.map(({ key, href, label }) => {
-              if (key === "countries") {
-                return (
-                  <CountryDropdown
-                    key={key}
-                    label={label}
-                    pageHref={href}
-                    countries={countries}
-                    isActive={isPathActive(href, pathname)}
-                    variant="mobile"
-                    onSelect={() => setIsOpen(false)}
-                  />
-                );
-              }
-
               const isActive = isPathActive(href, pathname);
 
               return (
