@@ -10,7 +10,11 @@ export function FAQPage({ locale, content }) {
     content.items[0]?.id ?? -1,
   );
   const categories = [
-    { id: "all", label: content.allCategoriesLabel },
+    {
+      id: "all",
+      label: content.allCategoriesLabel,
+      count: content.totalQuestionsCount,
+    },
     ...content.categories,
   ];
   const questions = content.items;
@@ -44,7 +48,7 @@ export function FAQPage({ locale, content }) {
             <ScrollReveal className="space-y-4">
             <div className="space-y-2">
               <h2 className="sr-only">{content.categoriesLabel}</h2>
-              {categories.map(({ id, label }) => {
+              {categories.map(({ id, label, count }) => {
                 const isActive = content.activeCategoryId === id;
 
                 return (
@@ -60,6 +64,16 @@ export function FAQPage({ locale, content }) {
                     }`}
                   >
                     <span>{label}</span>
+                    <span
+                      aria-label={numberFormatter.format(count)}
+                      className={`inline-flex min-w-6 items-center justify-center rounded-full px-2 py-1 text-[11px] font-bold ${
+                        isActive
+                          ? "bg-white/35 text-[#171411]"
+                          : "bg-[#f5f1ec] text-[#73583e]"
+                      }`}
+                    >
+                      {numberFormatter.format(count)}
+                    </span>
                   </Link>
                 );
               })}

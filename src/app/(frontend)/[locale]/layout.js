@@ -37,6 +37,7 @@ export default async function LocaleLayout({ children, params }) {
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
       className={`${plexArabic.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen flex-col font-sans">

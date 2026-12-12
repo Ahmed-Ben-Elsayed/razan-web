@@ -5,6 +5,7 @@ import { buildConfig } from "payload";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { en } from "payload/i18n/en";
 import { razanArabic } from "./payload/i18n/ar.js";
+import { createSlug } from "./src/utils/createSlug.js";
 
 export default buildConfig({
   i18n: {
@@ -273,6 +274,77 @@ export default buildConfig({
         update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
         delete: ({ req }) => req.user?.role === "admin",
       },
+    },
+    {
+      slug: "contact-messages",
+      labels: {
+        singular: { ar: "رسالة واردة", en: "Incoming message" },
+        plural: { ar: "الرسائل الواردة", en: "Incoming messages" },
+      },
+      admin: {
+        useAsTitle: "name",
+        defaultColumns: ["name", "email", "phone", "service", "status", "createdAt"],
+        defaultSort: "-createdAt",
+      },
+      access: {
+        read: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        create: () => false,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        {
+          name: "name",
+          type: "text",
+          required: true,
+          maxLength: 120,
+          label: { ar: "الاسم", en: "Name" },
+        },
+        {
+          name: "email",
+          type: "email",
+          required: true,
+          label: { ar: "البريد الإلكتروني", en: "Email" },
+        },
+        {
+          name: "phone",
+          type: "text",
+          required: true,
+          maxLength: 32,
+          label: { ar: "رقم الهاتف", en: "Phone number" },
+        },
+        {
+          name: "phoneCountry",
+          type: "text",
+          maxLength: 2,
+          label: { ar: "رمز الدولة", en: "Country code" },
+        },
+        {
+          name: "service",
+          type: "text",
+          required: true,
+          maxLength: 120,
+          label: { ar: "نوع الطلب أو الملاحظة", en: "Request or feedback type" },
+        },
+        {
+          name: "message",
+          type: "textarea",
+          maxLength: 5000,
+          label: { ar: "تفاصيل الرسالة", en: "Message details" },
+        },
+        {
+          name: "status",
+          type: "select",
+          required: true,
+          defaultValue: "new",
+          options: [
+            { label: { ar: "جديدة", en: "New" }, value: "new" },
+            { label: { ar: "قيد المتابعة", en: "In progress" }, value: "in-progress" },
+            { label: { ar: "مغلقة", en: "Closed" }, value: "closed" },
+          ],
+          label: { ar: "حالة الرسالة", en: "Message status" },
+        },
+      ],
     },
     {
       slug: "customers",
@@ -550,7 +622,7 @@ export default buildConfig({
       admin: {
         useAsTitle: "nameAr",
         listSearchableFields: ["nameAr", "nameEn", "TagAr", "TagEn", "titleAr", "titleEn"],
-        defaultColumns: ["nameAr", "nameEn", "flag", "map", "showInHome"],
+        defaultColumns: ["nameAr", "nameEn", "flag", "map", "showInHome", "showInFooter"],
       },
       access: {
         read: () => true,
@@ -652,6 +724,12 @@ export default buildConfig({
           type: "checkbox",
           label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
           defaultValue: true,
+        },
+        {
+          name: "showInFooter",
+          type: "checkbox",
+          label: { ar: "عرض في الفوتر", en: "Show in footer" },
+          defaultValue: false,
         },
         {
           name: "isActive",
@@ -771,6 +849,462 @@ export default buildConfig({
         },
       ],
     },
+    {
+      slug: "category",
+      labels: {
+        singular: { ar: "تصنيف", en: "Category" },
+        plural: { ar: "تصنيفات المقالات", en: "Blog Categories" },
+      },
+      admin: {
+        useAsTitle: "titleAr",
+        defaultColumns: ["titleAr", "titleEn", "slugEn", "createdAt"],
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      hooks: {
+        beforeValidate: [
+          ({ data, originalDoc }) => {
+            const titleEn = data?.titleEn ?? originalDoc?.titleEn;
+
+            return {
+              ...data,
+              slugEn: titleEn ? createSlug(titleEn) : "",
+            };
+          },
+        ],
+      },
+      fields: [
+        {
+          name: "titleAr",
+          type: "text",
+          unique: true,
+          required: true,
+          label: { ar: "العنوان بالعربية", en: "Title (Arabic)" },
+        },
+        {
+          name: "titleEn",
+          type: "text",
+          unique: true,
+          required: true,
+          label: { ar: "العنوان بالإنجليزية", en: "Title (English)" },
+        },
+        {
+          name: "slugEn",
+          type: "text",
+          unique: true,
+          hidden:true,
+          required: true,
+          label: { ar: "الرابط بالإنجليزية", en: "English slug" },
+          admin: {
+            readOnly: true,
+          },
+        },
+      ],
+    },
+    {
+      slug: "blog",
+      labels: {
+        singular: { ar: "مقال", en: "Blog post" },
+        plural: { ar: "المقالات", en: "Blog posts" },
+      },
+      admin: {
+        useAsTitle: "titleAr",
+        defaultColumns: [
+          "titleAr",
+          "titleEn",
+          "slugEn",
+          "category",
+          "isFeature",
+          "showInHome",
+          "createdAt",
+        ],
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      hooks: {
+        beforeValidate: [
+          ({ data, originalDoc }) => {
+            const titleEn = data?.titleEn ?? originalDoc?.titleEn;
+
+            if (!data) return data;
+
+            if (typeof titleEn === "string") data.slugEn = createSlug(titleEn);
+
+            return data;
+          },
+        ],
+        beforeChange: [
+          async ({ data, originalDoc, req }) => {
+            if (!(data?.isFeature ?? originalDoc?.isFeature)) return data;
+
+            const featuredPosts = await req.payload.find({
+              collection: "blog",
+              depth: 0,
+              overrideAccess: true,
+              pagination: false,
+              req,
+              where: {
+                isFeature: { equals: true },
+              },
+            });
+
+            for (const featuredPost of featuredPosts.docs) {
+              if (featuredPost.id === originalDoc?.id) continue;
+
+              await req.payload.update({
+                collection: "blog",
+                id: featuredPost.id,
+                data: { isFeature: false },
+                overrideAccess: true,
+                req,
+              });
+            }
+
+            return data;
+          },
+        ],
+      },
+      fields: [
+        {
+          name: "category",
+          type: "relationship",
+          relationTo: "category",
+          required: true,
+          label: { ar: "التصنيف", en: "Category" },
+        },
+        {
+          name: "slugEn",
+          type: "text",
+          unique: true,
+          hidden:true,
+          required: true,
+          label: { ar: "الرابط بالإنجليزية", en: "English slug" },
+          admin: {
+            readOnly: true,
+          },
+        },
+        {
+          name: "titleAr",
+          type: "text",
+          unique: true,
+          required: true,
+          label: { ar: "العنوان بالعربية", en: "Title (Arabic)" },
+        },
+        {
+          name: "titleEn",
+          type: "text",
+          unique: true,
+          required: true,
+          label: { ar: "العنوان بالإنجليزية", en: "Title (English)" },
+        },
+        {
+          name: "descAr",
+          type: "textarea",
+          label: { ar: "الوصف بالعربية", en: "Description (Arabic)" },
+        },
+        {
+          name: "descEn",
+          type: "textarea",
+          label: { ar: "الوصف بالإنجليزية", en: "Description (English)" },
+        },
+        {
+          name: "img",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "صورة المقال", en: "Blog image" },
+          admin: {
+            allowCreate: true,
+          },
+        },
+        {
+          name: "isFeature",
+          type: "checkbox",
+          defaultValue: false,
+          label: { ar: "مقال مميز", en: "Featured post" },
+        },
+        {
+          name: "showInHome",
+          type: "checkbox",
+          defaultValue: false,
+          label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
+        },
+        {
+          name: "contentAr",
+          type: "richText",
+          label: { ar: "المحتوى بالعربية", en: "Content (Arabic)" },
+        },
+        {
+          name: "contentEn",
+          type: "richText",
+          label: { ar: "المحتوى بالإنجليزية", en: "Content (English)" },
+        },
+      ],
+    }
+  ],
+
+  globals: [
+    {
+      slug: "contact",
+      label: { ar: "بيانات التواصل", en: "Contact information" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "customerService",
+          type: "group",
+          label: { ar: "خدمة العملاء", en: "Customer service" },
+          fields: [
+            {
+              name: "email",
+              type: "email",
+              label: { ar: "البريد الإلكتروني", en: "Email" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: info@razan.com",
+                  en: "Example: info@razan.com",
+                },
+              },
+            },
+            {
+              name: "phones",
+              type: "array",
+              label: { ar: "أرقام الهاتف", en: "Phone numbers" },
+              labels: {
+                singular: { ar: "رقم", en: "Number" },
+                plural: { ar: "أرقام", en: "Numbers" },
+              },
+              fields: [
+                {
+                  name: "number",
+                  type: "text",
+                  required: true,
+                  label: { ar: "رقم الهاتف", en: "Phone number" },
+                  admin: {
+                    placeholder: { ar: "+966 11 410 7776", en: "+966 11 410 7776" },
+                    rtl: false,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "sales",
+          type: "group",
+          label: { ar: "المبيعات", en: "Sales" },
+          fields: [
+            {
+              name: "email",
+              type: "email",
+              label: { ar: "البريد الإلكتروني", en: "Email" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: sales@razan.com",
+                  en: "Example: sales@razan.com",
+                },
+              },
+            },
+            {
+              name: "phones",
+              type: "array",
+              label: { ar: "أرقام الهاتف", en: "Phone numbers" },
+              labels: {
+                singular: { ar: "رقم", en: "Number" },
+                plural: { ar: "أرقام", en: "Numbers" },
+              },
+              fields: [
+                {
+                  name: "number",
+                  type: "text",
+                  required: true,
+                  label: { ar: "رقم الهاتف", en: "Phone number" },
+                  admin: {
+                    placeholder: { ar: "+966 11 410 7776", en: "+966 11 410 7776" },
+                    rtl: false,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "headquarters",
+          type: "group",
+          label: { ar: "المقر الرئيسي", en: "Headquarters" },
+          fields: [
+            {
+              name: "addressAr",
+              type: "text",
+              label: { ar: "العنوان بالعربية", en: "Address (Arabic)" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: الرياض، المملكة العربية السعودية",
+                  en: "Example: Riyadh, Saudi Arabia",
+                },
+              },
+            },
+            {
+              name: "addressEn",
+              type: "text",
+              label: { ar: "العنوان بالإنجليزية", en: "Address (English)" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: Riyadh, Saudi Arabia",
+                  en: "Example: Riyadh, Saudi Arabia",
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "workingHoursAr",
+          type: "text",
+          label: { ar: "مواعيد العمل بالعربية", en: "Working hours (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "الأحد - الخميس: 8 صباحًا - 4 مساءً",
+              en: "Sunday - Thursday: 8 AM - 4 PM",
+            },
+          },
+        },
+        {
+          name: "workingHoursEn",
+          type: "text",
+          label: { ar: "مواعيد العمل بالإنجليزية", en: "Working hours (English)" },
+          admin: {
+            placeholder: {
+              ar: "Sunday - Thursday: 8 AM - 4 PM",
+              en: "Sunday - Thursday: 8 AM - 4 PM",
+            },
+          },
+        },
+      ],
+    },
+    {
+      slug: "footer",
+      label: { ar: "الفوتر", en: "Footer" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "isPublished",
+          type: "checkbox",
+          label: { ar: "عرض الفوتر", en: "Show footer" },
+          defaultValue: true,
+        },
+        {
+          name: "email",
+          type: "email",
+          admin: { hidden: true },
+        },
+        {
+          name: "addressAr",
+          type: "text",
+          admin: { hidden: true },
+        },
+        {
+          name: "addressEn",
+          type: "text",
+          admin: { hidden: true },
+        },
+        {
+          name: "workingHoursAr",
+          type: "text",
+          admin: { hidden: true },
+        },
+        {
+          name: "workingHoursEn",
+          type: "text",
+          admin: { hidden: true },
+        },
+        {
+          type: "tabs",
+          tabs: [
+            {
+              label: { ar: "التواصل الاجتماعي والسياسات", en: "Social media and policies" },
+              fields: [
+                {
+                  name: "socialLinks",
+                  type: "array",
+                  label: { ar: "روابط التواصل الاجتماعي", en: "Social media links" },
+                  labels: {
+                    singular: { ar: "منصة", en: "Platform" },
+                    plural: { ar: "منصات", en: "Platforms" },
+                  },
+                  fields: [
+                    {
+                      name: "platform",
+                      type: "select",
+                      required: true,
+                      options: [
+                        "facebook",
+                        "twitter",
+                        "instagram",
+                        "linkedin",
+                        "youtube",
+                        "whatsapp",
+                        "tiktok",
+                        "snapchat",
+                      ],
+                      label: { ar: "المنصة", en: "Platform" },
+                    },
+                    { name: "url", type: "text", required: true, label: { ar: "الرابط", en: "URL" }, admin: { placeholder: { ar: "https://...", en: "https://..." } } },
+                  ],
+                },
+                {
+                  name: "privacyPolicyAr",
+                  type: "richText",
+                  label: { ar: "سياسة الخصوصية بالعربية", en: "Privacy policy (Arabic)" },
+                },
+                {
+                  name: "privacyPolicyEn",
+                  type: "richText",
+                  label: { ar: "سياسة الخصوصية بالإنجليزية", en: "Privacy policy (English)" },
+                },
+                {
+                  name: "termsAr",
+                  type: "text",
+                  admin: {
+                    hidden: true,
+                  },
+                },
+                {
+                  name: "termsEn",
+                  type: "text",
+                  admin: {
+                    hidden: true,
+                  },
+                },
+                {
+                  name: "termsContentAr",
+                  type: "richText",
+                  label: { ar: "الشروط والأحكام بالعربية", en: "Terms and conditions (Arabic)" },
+                },
+                {
+                  name: "termsContentEn",
+                  type: "richText",
+                  label: { ar: "الشروط والأحكام بالإنجليزية", en: "Terms and conditions (English)" },
+                },
+                { name: "copyrightAr", type: "text", label: { ar: "نص حقوق النشر بالعربية", en: "Copyright text (Arabic)" }, admin: { placeholder: { ar: "جميع الحقوق محفوظة © مكتب رازان للاستقدام", en: "All rights reserved © Razan Recruitment Office" } } },
+                { name: "copyrightEn", type: "text", label: { ar: "نص حقوق النشر بالإنجليزية", en: "Copyright text (English)" }, admin: { placeholder: { ar: "All rights reserved © Razan Recruitment Office", en: "All rights reserved © Razan Recruitment Office" } } },
+              ],
+            },
+          ],
+        },
+      ],
+    },
   ],
 
   plugins: [
@@ -806,6 +1340,9 @@ export default buildConfig({
       Component: "./components/admin/AccountAvatar.jsx#AccountAvatar",
     },
     components: {
+      afterNavLinks: [
+        "./components/admin/ContactMessagesNotification.jsx#ContactMessagesNotification",
+      ],
       graphics: {
         Logo: "./components/admin/logo.jsx#Logo",
         Icon: "/components/admin/Icon.jsx#Icon",

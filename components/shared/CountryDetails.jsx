@@ -52,8 +52,8 @@ export function CountryDetails({
           <>
             <ScrollReveal className="mb-8">
               <div
-                  dir={locale==='en' ? 'rtl' : 'ltr'}
-                className="flex gap-5 overflow-x-auto overscroll-x-contain pb-2 sm:justify-end"
+                  dir={locale==='ar' ? 'rtl' : 'ltr'}
+                className="flex gap-5 overflow-x-auto overscroll-x-contain pb-2 sm:justify-start"
                 role="group"
                 aria-label={content.chooseCountry}
               >

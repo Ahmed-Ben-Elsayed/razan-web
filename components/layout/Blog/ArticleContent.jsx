@@ -1,44 +1,108 @@
+import { createElement } from "react";
 import { ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import {
+  HeadingJSXConverter,
+  RichText,
+} from "@payloadcms/richtext-lexical/react";
+
+const sectionHeadingTags = new Set(["h2", "h3", "h4", "h5", "h6"]);
+
+const addSectionHeadingIds = (richText, sections, locale) => {
+  let sectionIndex = 0;
+  const addIds = (nodes) =>
+    nodes.map((node) => {
+      const children = Array.isArray(node.children)
+        ? addIds(node.children)
+        : node.children;
+      const format =
+        locale === "ar" && node.format === "start"
+          ? "end"
+          : locale === "ar" && node.format === "end"
+            ? "start"
+            : node.format;
+      const normalizedNode = {
+        ...node,
+        ...(children === node.children ? {} : { children }),
+        ...(format === node.format ? {} : { format }),
+      };
+
+      if (node.type !== "heading" || !sectionHeadingTags.has(node.tag)) {
+        return normalizedNode;
+      }
+
+      const section = sections[sectionIndex];
+      sectionIndex += 1;
+      return {
+        ...normalizedNode,
+        ...(section ? { sectionId: section.id } : {}),
+      };
+    });
+
+  return {
+    ...richText,
+    root: {
+      ...richText.root,
+      children: addIds(richText.root.children),
+    },
+  };
+};
 
 export function ArticleContent({ article, content, locale }) {
+  const direction = locale === "ar" ? "rtl" : "ltr";
+  const richTextWithSectionIds = article.content
+    ? addSectionHeadingIds(article.content, article.sections, locale)
+    : null;
+  const converters = ({ defaultConverters }) => ({
+    ...defaultConverters,
+    heading: (args) => {
+      const { node, nodesToJSX } = args;
+      if (!sectionHeadingTags.has(node.tag)) {
+        return HeadingJSXConverter.heading(args);
+      }
+
+      return createElement(
+        node.tag,
+        node.sectionId ? { id: node.sectionId } : undefined,
+        nodesToJSX({ nodes: node.children }),
+      );
+    },
+  });
+
   return (
     <section className="bg-[#fcf9f7] mb-24 px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-7 lg:grid-cols-[minmax(0,1fr)_850px] lg:gap-12">
-        <article className="min-w-0 max-w-6xl px-2 lg:px-0 order-2 text-start">
-          <h2 className="mb-3 text-lg font-bold text-[#171411]">
-            {content.introduction}
-          </h2>
-          <p className="text-[13px] leading-7 text-[#5f5a55]">
-            {article.intro}
-          </p>
-          <div className="mt-5 space-y-5">
-            {article.sections.map((section, index) => (
-              <section key={section.title} id={`section-${index + 1}`}>
-                <h2 className="mb-2 text-base font-bold leading-7 text-[#171411]">
-                  {index + 1}. {section.title}
-                </h2>
-                <p className="text-sm leading-7 text-[#5f5a55]">
-                  {section.body}
-                </p>
-                {section.points?.length > 0 && (
-                  <ul className="mt-2 list-disc space-y-1 ps-5 text-[13px] leading-6 text-[#5f5a55]">
-                    {section.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
-          </div>
-          <section id="conclusion" className="mt-6">
-            <h2 className="mb-2 text-base font-bold text-[#171411]">
-              {content.conclusion}
-            </h2>
-            <p className="text-[13px] leading-7 text-[#5f5a55]">
-              {article.conclusion}
-            </p>
-          </section>
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_850px] lg:gap-12">
+        <article
+          dir={direction}
+          className="min-w-0 max-w-6xl px-2 lg:px-0 order-2 text-start"
+        >
+          {article.intro ? (
+            <section id="introduction">
+              <h2 className="mb-3 text-lg font-bold text-[#171411]">
+                {content.introduction}
+              </h2>
+              <p className="text-[13px] leading-7 text-[#171411]">
+                {article.intro}
+              </p>
+            </section>
+          ) : null}
+          {article.content ? (
+            <RichText
+              data={richTextWithSectionIds}
+              converters={converters}
+              className="mt-5 space-y-4 text-start text-sm leading-7 text-[#171411] [&_h1]:text-lg [&_h1]:font-bold [&_h1]:text-[#171411] [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-[#171411] [&_h3]:font-semibold [&_h3]:text-[#171411] [&_ol]:list-decimal [&_ol]:ps-5 [&_ul]:list-disc [&_ul]:ps-5"
+            />
+          ) : null}
+          {article.conclusion ? (
+            <section id="conclusion" className="mt-6">
+              <h2 className="mb-2 text-base font-bold text-[#171411]">
+                {content.conclusion}
+              </h2>
+              <p className="text-[13px] leading-7 text-[#171411]">
+                {article.conclusion}
+              </p>
+            </section>
+          ) : null}
         </article>
 
         <aside className="space-y-5 order-1">
@@ -49,25 +113,19 @@ export function ArticleContent({ article, content, locale }) {
             <h2 className="mb-3 text-sm font-bold text-[#171411]">
               {content.tocTitle}
             </h2>
-            <p className="text-[13px] my-2 text-[#AA8D58] border-s-2 ps-2 border-[#AA8D58]">
-              {content.introduction}
-            </p>
-            <ol className="space-y-2  pe-3 text-[12px] leading-5 text-[#665c53]">
-              {article.sections.map((section, index) => (
-                <li key={section.title}>
-                  <Link
-                    className="hover:text-[#73583e]"
-                    href={`#section-${index + 1}`}
-                  >
-                    {section.title}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link className="hover:text-[#73583e]" href="#conclusion">
-                  {content.conclusion}
-                </Link>
-              </li>
+            <ol className="space-y-2  pe-3 text-[12px] leading-5 text-[#171411]">
+              {article.sections
+                .filter((section) => section.title)
+                .map((section) => (
+                  <li key={section.id}>
+                    <Link
+                      className="hover:text-[#73583e]"
+                      href={`#${section.id}`}
+                    >
+                      {section.title}
+                    </Link>
+                  </li>
+                ))}
             </ol>
           </nav>
           <div className="rounded-xl bg-[#33271c] p-5 text-white">

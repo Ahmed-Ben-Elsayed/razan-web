@@ -5,31 +5,53 @@ import { BlogPageContent } from "../../../../../components/layout/BlogPage/BlogP
 import { Customers } from "../../../../../components/layout/Customers/Customers";
 import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { getPageMetadata } from "@/i18n/metadata";
+import {
+  getBlogCategories,
+  getBlogPosts,
+  getFeaturedBlogPost,
+} from "@/apiServices/blogs";
+
+const blogPageSize = 6;
 
 export async function generateMetadata() {
   return getPageMetadata("blog");
 }
 
-export default async function BlogRoutePage() {
+export default async function BlogRoutePage({ searchParams }) {
   const locale = await getLocale();
+  const params = await searchParams;
   const pageT = await getTranslations("BlogPage");
   const blogT = await getTranslations("Blog");
   const faqT = await getTranslations("FAQ");
-  const categories = {
-    methods: pageT("categories.methods"),
-    requirements: pageT("categories.requirements"),
-    guides: pageT("categories.guides"),
-  };
-  const categoryIds = ["methods", "requirements", "guides"];
-  const articles = blogT.raw("articles").map((article, index) => {
-    const category = categoryIds[index] ?? "guides";
-
-    return {
-      ...article,
-      category,
-      categoryLabel: categories[category],
-    };
-  });
+  const categories = await getBlogCategories(locale);
+  const requestedCategory =
+    typeof params.category === "string" ? params.category : "";
+  const categoryId = categories.some(
+    (category) => category.id === requestedCategory,
+  )
+    ? requestedCategory
+    : "";
+  const search = typeof params.q === "string" ? params.q.trim() : "";
+  const requestedPage =
+    typeof params.page === "string" && /^\d+$/.test(params.page)
+      ? Number.parseInt(params.page, 10)
+      : 1;
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const showFeatured = !search && !categoryId;
+  const [{ articles, page: actualPage, totalPages, totalDocs }, featuredArticle] =
+    await Promise.all([
+      getBlogPosts(locale, {
+        limit: blogPageSize,
+        page,
+        search,
+        categoryId,
+        excludeFeatured: showFeatured,
+      }),
+      showFeatured && page === 1
+        ? getFeaturedBlogPost(locale)
+        : Promise.resolve(null),
+    ]);
   const content = {
     title: pageT("title"),
     description: pageT("description"),
@@ -41,13 +63,12 @@ export default async function BlogRoutePage() {
     searchPlaceholder: pageT("searchPlaceholder"),
     categoryLabel: pageT("categoryLabel"),
     allCategories: pageT("allCategories"),
-    categories: [
-      { id: "methods", label: categories.methods },
-      { id: "requirements", label: categories.requirements },
-      { id: "guides", label: categories.guides },
-    ],
+    categories,
     featuredLabel: pageT("featuredLabel"),
     emptyState: pageT("emptyState"),
+    paginationLabel: pageT("paginationLabel"),
+    previousPage: pageT("previousPage"),
+    nextPage: pageT("nextPage"),
     readMore: blogT("readMore"),
   };
   const faqContent = {
@@ -74,9 +95,16 @@ export default async function BlogRoutePage() {
         secondaryHref="#blog-articles"
       />
       <BlogPageContent
+        key={`${search}:${categoryId}:${page}`}
         locale={locale}
         content={content}
         articles={articles}
+        featuredArticle={featuredArticle}
+        totalPages={totalPages}
+        totalDocs={totalDocs}
+        page={actualPage}
+        search={search}
+        activeCategory={categoryId}
       />
       <FAQ locale={locale} content={faqContent} />
       <Customers />

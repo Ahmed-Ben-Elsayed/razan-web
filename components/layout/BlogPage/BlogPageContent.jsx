@@ -1,38 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   Check,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   Filter,
   Search,
 } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 
-const articleImages = [
-  "/blogs/photos/recruitment-interview.jpg",
-  "/blogs/photos/recruitment-contract.jpg",
-  "/blogs/photos/domestic-worker.jpg",
-];
-
-export function BlogPageContent({ locale, content, articles }) {
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+export function BlogPageContent({
+  locale,
+  content,
+  articles,
+  featuredArticle,
+  totalPages,
+  page,
+  search,
+  activeCategory,
+}) {
+  const [query, setQuery] = useState(search);
+  const [selectedCategory, setSelectedCategory] = useState(
+    activeCategory || "all",
+  );
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
   const categoryFilterRef = useRef(null);
   const categoryMenuRef = useRef(null);
   const isRtl = locale === "ar";
+  const pathname = usePathname();
+  const router = useRouter();
   const categoryOptions = [
     { id: "all", label: content.allCategories },
     ...content.categories,
   ];
   const activeCategoryLabel =
-    categoryOptions.find(({ id }) => id === activeCategory)?.label ??
+    categoryOptions.find(({ id }) => id === selectedCategory)?.label ??
     content.allCategories;
+
+  function navigate({ nextQuery = query, nextCategory = selectedCategory, nextPage = 1 }, method = "replace") {
+    const params = new URLSearchParams();
+    if (nextQuery.trim()) params.set("q", nextQuery.trim());
+    if (nextCategory && nextCategory !== "all") {
+      params.set("category", nextCategory);
+    }
+    if (nextPage > 1) params.set("page", String(nextPage));
+    const queryString = params.toString();
+    router[method](queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  }
+
+  function getPageHref(nextPage) {
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (selectedCategory && selectedCategory !== "all") {
+      params.set("category", selectedCategory);
+    }
+    if (nextPage > 1) params.set("page", String(nextPage));
+    const queryString = params.toString();
+    return queryString ? `${pathname}?${queryString}` : pathname;
+  }
+
+  useEffect(() => {
+    if (query.trim() === search) return;
+
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (selectedCategory && selectedCategory !== "all") {
+      params.set("category", selectedCategory);
+    }
+    const queryString = params.toString();
+    const timer = setTimeout(() => {
+      router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+        scroll: false,
+      });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [pathname, query, router, search, selectedCategory]);
 
   useEffect(() => {
     if (!isCategoryMenuOpen) return;
@@ -47,24 +96,7 @@ export function BlogPageContent({ locale, content, articles }) {
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [isCategoryMenuOpen]);
 
-  const visibleArticles = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase(locale);
-    return articles.filter((article) => {
-      const matchesCategory =
-        activeCategory === "all" || article.category === activeCategory;
-      const matchesQuery = `${article.title} ${article.description}`
-        .toLocaleLowerCase(locale)
-        .includes(normalizedQuery);
-
-      return matchesCategory && matchesQuery;
-    });
-  }, [activeCategory, articles, locale, query]);
-
-  const featuredArticle =
-    visibleArticles.find((article) => articles.indexOf(article) === 2) ??
-    visibleArticles[0];
-  const showFeaturedArticle =
-    activeCategory === "all" && query.trim().length === 0;
+  const showFeaturedArticle = Boolean(featuredArticle) && page === 1;
 
   function handleCategoryKeyDown(event) {
     const options = Array.from(
@@ -97,8 +129,9 @@ export function BlogPageContent({ locale, content, articles }) {
   }
 
   function selectCategory(category) {
-    setActiveCategory(category);
+    setSelectedCategory(category);
     setIsCategoryMenuOpen(false);
+    navigate({ nextCategory: category, nextPage: 1 }, "push");
     categoryFilterRef.current?.querySelector("button")?.focus();
   }
 
@@ -183,7 +216,7 @@ export function BlogPageContent({ locale, content, articles }) {
                 }`}
               >
                 {categoryOptions.map(({ id, label }) => {
-                  const isSelected = activeCategory === id;
+                  const isSelected = selectedCategory === id;
 
                   return (
                     <button
@@ -211,19 +244,22 @@ export function BlogPageContent({ locale, content, articles }) {
         </div>
         </ScrollReveal>
 
-        {featuredArticle ? (
+        {articles.length > 0 || showFeaturedArticle ? (
           <div className="mt-6 space-y-5">
-            {showFeaturedArticle ? (
+            {showFeaturedArticle && featuredArticle ? (
               <ScrollReveal delay={0.05}>
               <article className="grid overflow-hidden rounded-xl border border-[#eee9e5] bg-white p-3 shadow-[0_2px_4px_rgba(30,24,18,0.08)] sm:min-h-[287px] sm:grid-cols-[34%_minmax(0,1fr)] sm:gap-5 sm:p-4">
                 <div className="relative aspect-[1.25] overflow-hidden rounded-lg sm:aspect-auto sm:min-h-[255px]">
-                  <Image
-                    src={articleImages[articles.indexOf(featuredArticle)]}
-                    alt={featuredArticle.imageAlt}
-                    fill
-                    sizes="(min-width: 640px) 30vw, 92vw"
-                    className="object-cover"
-                  />
+                  {featuredArticle.image ? (
+                    <Image
+                      src={featuredArticle.image}
+                      alt={featuredArticle.imageAlt}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 640px) 30vw, 92vw"
+                      className="object-cover"
+                    />
+                  ) : null}
                   <span className="absolute right-2 top-2 z-10 rounded-sm bg-[#73583e]/80 px-2.5 py-1 text-xs font-semibold text-white">
                     {featuredArticle.categoryLabel}
                   </span>
@@ -247,7 +283,7 @@ export function BlogPageContent({ locale, content, articles }) {
                       {featuredArticle.date}
                     </time>
                     <Link
-                      href="/blog/test"
+                      href={`/blog/${featuredArticle.categorySlug}/${featuredArticle.slug}`}
                       aria-label={`${content.readMore}: ${featuredArticle.title}`}
                       className="inline-flex shrink-0 items-center gap-1 text-[#73583e] hover:text-[#4b3828]"
                     >
@@ -264,14 +300,12 @@ export function BlogPageContent({ locale, content, articles }) {
               </ScrollReveal>
             ) : null}
 
-            {visibleArticles.length > 0 ? (
+            {articles.length > 0 ? (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {visibleArticles.map((article, index) => {
-                  const imageIndex = articles.indexOf(article);
-
+                {articles.map((article, index) => {
                   return (
                     <ScrollReveal
-                      key={article.dateTime + article.title}
+                      key={article.id}
                       delay={index * 0.08}
                       className="h-full"
                     >
@@ -279,13 +313,16 @@ export function BlogPageContent({ locale, content, articles }) {
                       className="flex h-full flex-col rounded-xl border border-[#eee9e5] bg-white p-3 shadow-[0_2px_4px_rgba(30,24,18,0.08)]"
                     >
                       <div className="relative aspect-[1.25] overflow-hidden rounded-lg">
-                        <Image
-                          src={articleImages[imageIndex]}
-                          alt={article.imageAlt}
-                          fill
-                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
-                          className="object-cover"
-                        />
+                        {article.image ? (
+                          <Image
+                            src={article.image}
+                            alt={article.imageAlt}
+                            fill
+                            unoptimized
+                            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                            className="object-cover"
+                          />
+                        ) : null}
                         <span
                           className={`absolute top-2 rounded-sm bg-[#73583e] px-2.5 py-1 text-xs font-semibold text-white ${
                             isRtl ? "left-2" : "right-2"
@@ -310,7 +347,7 @@ export function BlogPageContent({ locale, content, articles }) {
                             {article.date}
                           </time>
                           <Link
-                            href="/blog/test"
+                            href={`/blog/${article.categorySlug}/${article.slug}`}
                             aria-label={`${content.readMore}: ${article.title}`}
                             className="inline-flex text-[#73583e] shrink-0 items-center gap-1 hover:text-[#4b3828]"
                           >
@@ -337,6 +374,57 @@ export function BlogPageContent({ locale, content, articles }) {
           </p>
           </ScrollReveal>
         )}
+        {totalPages > 1 ? (
+          <nav
+            aria-label={content.paginationLabel}
+            className="mt-6 flex items-center justify-center gap-2"
+            dir={isRtl ? "rtl" : "ltr"}
+          >
+            <Link
+              href={getPageHref(page - 1)}
+              aria-label={content.previousPage}
+              aria-disabled={page === 1}
+              onClick={(event) => {
+                if (page === 1) event.preventDefault();
+              }}
+              className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#73583e] text-white aria-disabled:pointer-events-none aria-disabled:opacity-35"
+            >
+              <ChevronLeft size={16} className="rtl:rotate-180" />
+            </Link>
+            {Array.from({ length: totalPages }, (_, index) => {
+              const pageNumber = index + 1;
+              return (
+                <Link
+                  key={pageNumber}
+                  href={getPageHref(pageNumber)}
+                  aria-current={page === pageNumber ? "page" : undefined}
+                  className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xs ${
+                    page === pageNumber
+                      ? "bg-[#dcbc7f] font-bold text-[#33271c]"
+                      : "text-[#8c8279] hover:bg-white"
+                  }`}
+                >
+                  {new Intl.NumberFormat(locale).format(pageNumber)}
+                </Link>
+              );
+            })}
+            <Link
+              href={
+                page === totalPages
+                  ? getPageHref(page)
+                  : getPageHref(page + 1)
+              }
+              aria-label={content.nextPage}
+              aria-disabled={page === totalPages}
+              onClick={(event) => {
+                if (page === totalPages) event.preventDefault();
+              }}
+              className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#dcbc7f] text-white aria-disabled:pointer-events-none aria-disabled:opacity-35"
+            >
+              <ChevronRight size={16} className="rtl:rotate-180" />
+            </Link>
+          </nav>
+        ) : null}
       </div>
     </section>
   );

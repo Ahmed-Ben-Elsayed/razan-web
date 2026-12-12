@@ -95,7 +95,8 @@
     "namePlaceholder": "Enter your first and last name",
     "email": "Email address",
     "phone": "Phone number",
-    "phonePlaceholder": "+966 XX XXX XXXX",
+    "phoneCode": "Country calling code",
+    "phonePlaceholder": "5XX XXX XXXX",
     "service": "Service type",
     "servicePlaceholder": "Select a service",
     "services": ["Domestic worker recruitment", "Professional staffing", "Medical professionals", "Other services"],
@@ -103,7 +104,9 @@
     "messagePlaceholder": "Please enter the details of your message",
     "submit": "Send message",
     "privacy": "We respect your privacy. Your information is protected and never shared.",
-    "notSent": "The form is not connected to a message service yet."
+    "sending": "Sending...",
+    "sent": "Your message was sent successfully. We will contact you soon.",
+    "sendError": "We couldn't send your message. Check the details and try again."
   },
   "FeedbackPage": {
     "title": "Your voice matters. Your satisfaction comes first",
@@ -120,6 +123,7 @@
     "namePlaceholder": "Enter your first and last name",
     "email": "Email address",
     "phone": "Phone number",
+    "phoneCode": "Country calling code",
     "phonePlaceholder": "+966 XX XXX XXXX",
     "service": "Feedback type",
     "servicePlaceholder": "Select feedback type",
@@ -128,7 +132,9 @@
     "messagePlaceholder": "Please describe your complaint or suggestion",
     "submit": "Send message",
     "privacy": "We respect your privacy. Your information is protected and never shared.",
-    "notSent": "The form is not connected to a message service yet."
+    "sending": "Sending...",
+    "sent": "Your message was sent successfully. We will contact you soon.",
+    "sendError": "We couldn't send your message. Check the details and try again."
   },
   "ServicesIntro": {
     "title": "Our integrated services",
@@ -412,30 +418,7 @@
       "ctaTitle": "Ready to find the right worker?",
       "ctaDescription": "Browse available profiles or contact us for help choosing the right candidate.",
       "ctaButton": "Browse profiles"
-    },
-    "articles": [
-      {
-        "title": "Modern recruitment methods: technology and human expertise",
-        "description": "See how modern tools and our team's experience make recruitment easier and help you choose suitable candidates.",
-        "imageAlt": "A recruitment interview between an employer and a candidate",
-        "date": "May 20, 2025",
-        "dateTime": "2025-05-20"
-      },
-      {
-        "title": "Legal requirements for domestic worker recruitment: a complete guide",
-        "description": "Learn about the steps and procedures, from submitting a request through contracting and arrival.",
-        "imageAlt": "A person signing official documents and a contract",
-        "date": "May 15, 2025",
-        "dateTime": "2025-05-15"
-      },
-      {
-        "title": "The complete guide to domestic worker recruitment",
-        "description": "Key information to help you choose a suitable worker and understand recruitment requirements.",
-        "imageAlt": "A domestic worker cleaning a window at home",
-        "date": "May 19, 2025",
-        "dateTime": "2025-05-19"
-      }
-    ]
+    }
   },
   "BlogPage": {
     "title": "Razan Recruitment Blog and Latest News",
@@ -448,13 +431,11 @@
     "searchPlaceholder": "Search articles...",
     "categoryLabel": "Article category",
     "allCategories": "All",
-    "categories": {
-      "methods": "Recruitment methods",
-      "requirements": "Regulations and procedures",
-      "guides": "Recruitment guides"
-    },
     "featuredLabel": "Featured article",
-    "emptyState": "No articles match your search."
+    "emptyState": "No articles match your search.",
+    "paginationLabel": "Blog article pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   },
   "Footer": {
     "title": "Site footer",
@@ -481,8 +462,10 @@
       "feedback": "Feedback and suggestions"
     },
     "contactTitle": "Contact us",
-    "customerService": "Customer service:",
-    "mainAddressTitle": "Main office:",
+    "customerServiceSection": "Customer service:",
+    "salesSection": "Sales:",
+    "headquartersSection": "Headquarters:",
+    "workingHoursSection": "Working hours:",
     "mainAddress": "Kingdom of Saudi Arabia",
     "socialLabel": "Social media accounts",
     "copyright": "All rights reserved © {year} Razan Abdulfattah Sharaf Recruitment Office.",

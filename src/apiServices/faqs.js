@@ -1,7 +1,12 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
-export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
+export const getFaqs = async (
+  page = 1,
+  categoryId = "",
+  homeOnly = false,
+  locale = "ar",
+) => {
   if (!Number.isInteger(page) || page < 1) {
     throw new RangeError("FAQ page must be a positive integer.");
   }
@@ -10,6 +15,9 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
   }
   if (typeof homeOnly !== "boolean") {
     throw new TypeError("FAQ home filter must be a boolean.");
+  }
+  if (locale !== "ar" && locale !== "en") {
+    throw new TypeError("FAQ locale must be Arabic or English.");
   }
 
   const payload = await getPayload({ config });
@@ -24,6 +32,8 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
   const [res, categoryRes] = await Promise.all([
     payload.find({
       collection: "faq",
+      locale,
+      fallbackLocale: false,
       depth: 0,
       where: {
         and: [
@@ -45,6 +55,43 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
     }),
     categoriesPromise,
   ]);
+  const activeFaqWhere = {
+    and: [
+      { isPublished: { equals: true } },
+      {
+        or: [
+          { isActive: { equals: true } },
+          { isActive: { exists: false } },
+        ],
+      },
+    ],
+  };
+  const [allCount, categoryCounts] = homeOnly
+    ? [null, []]
+    : await Promise.all([
+        payload.count({
+          collection: "faq",
+          locale,
+          overrideAccess: true,
+          where: activeFaqWhere,
+        }),
+        Promise.all(
+          categoryRes.docs.map(async (category) => {
+            const result = await payload.count({
+              collection: "faq",
+              locale,
+              overrideAccess: true,
+              where: {
+                and: [
+                  ...activeFaqWhere.and,
+                  { category: { equals: category.id } },
+                ],
+              },
+            });
+            return [String(category.id), result.totalDocs];
+          }),
+        ),
+      ]);
 
   return {
     docs: res.docs.map((f) => ({
@@ -57,7 +104,12 @@ export const getFaqs = async (page = 1, categoryId = "", homeOnly = false) => {
       isPublished: f?.isPublished,
       isActive: f?.isActive,
     })),
-    categories: categoryRes.docs,
+    categories: categoryRes.docs.map((category) => ({
+      ...category,
+      count:
+        categoryCounts.find(([id]) => id === String(category.id))?.[1] ?? 0,
+    })),
+    ...(!homeOnly && { totalCount: allCount.totalDocs }),
     ...(!homeOnly && {
       page: res.page,
       totalPages: res.totalPages,

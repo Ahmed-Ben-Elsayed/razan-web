@@ -23,7 +23,7 @@ export default async function FAQRoutePage({ searchParams }) {
   const [pageT, faqT, faqData] = await Promise.all([
     getTranslations("FAQPage"),
     getTranslations("FAQ"),
-    getFaqs(page, categoryId),
+    getFaqs(page, categoryId, false, locale),
   ]);
 
   const content = {
@@ -38,7 +38,9 @@ export default async function FAQRoutePage({ searchParams }) {
     categories: faqData.categories.map((category) => ({
       id: String(category.id),
       label: locale === "ar" ? category.titleAr : category.titleEn,
+      count: category.count,
     })),
+    totalQuestionsCount: faqData.totalCount,
     activeCategoryId: categoryId || "all",
     items: faqData.docs.map((faq) => ({
       id: String(faq.id),

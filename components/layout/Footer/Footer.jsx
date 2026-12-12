@@ -2,13 +2,18 @@ import {
   Facebook,
   Instagram,
   Linkedin,
+  MessageCircle,
   MapPin,
   Twitter,
+  Youtube,
+  AtSign,
 } from "lucide-react";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
+import { GetFooter, GetFooterCountries } from "../../../src/apiServices/footer";
+import { GetContactData } from "../../../src/apiServices/contact";
 
 const aboutLinks = [
   ["about", "/about"],
@@ -30,7 +35,57 @@ function FooterLink({ href, children }) {
 export async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
-  const countries = t.raw("countries");
+  const [footer, contact, countryLinks] = await Promise.all([
+    GetFooter({ locale }),
+    GetContactData({ locale }),
+    GetFooterCountries({ locale }),
+  ]);
+
+  if (!footer || footer.isPublished === false) return null;
+
+  const getText = (arabic, english, fallback = "") =>
+    locale === "ar" ? arabic || fallback : english || fallback;
+
+  const contactGroups = [
+    {
+      title: t("customerServiceSection"),
+      email: contact?.customerService?.email,
+      phones: contact?.customerService?.phones,
+    },
+    {
+      title: t("salesSection"),
+      email: contact?.sales?.email,
+      phones: contact?.sales?.phones,
+    },
+    {
+      title: t("headquartersSection"),
+      address: getText(
+        contact?.headquarters?.addressAr,
+        contact?.headquarters?.addressEn,
+      ),
+      hours: getText(contact?.workingHoursAr, contact?.workingHoursEn),
+    },
+  ].map((group) => ({
+    ...group,
+    phones: Array.isArray(group.phones)
+      ? group.phones.map((item) => item.number).filter(Boolean)
+      : [],
+  })).filter((group) => group.email || group.phones.length || group.address || group.hours);
+  const officeLinks = aboutLinks.map(([key, href]) => ({
+    href,
+    label: t(`about.${key}`),
+  }));
+  const socialIcons = {
+    facebook: Facebook,
+    twitter: Twitter,
+    instagram: Instagram,
+    linkedin: Linkedin,
+    youtube: Youtube,
+    whatsapp: MessageCircle,
+    tiktok: AtSign,
+    snapchat: AtSign,
+  };
+  const socialLinks = Array.isArray(footer?.socialLinks) ? footer.socialLinks : [];
 
   return (
     <footer
@@ -43,27 +98,12 @@ export async function Footer() {
         <h2 id="footer-title" className="sr-only">{t("title")}</h2>
 
         <ScrollReveal className="w-full">
-        <div className="grid grid-cols-2 gap-x-7 gap-y-9 sm:grid-cols-4 sm:gap-x-8 lg:gap-x-14">
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("servicesTitle")}</h3>
-            <div className="flex flex-col items-start gap-1.5">
-              <FooterLink href="/services">{t("services.domestic")}</FooterLink>
-              <FooterLink href="/services">{t("services.rental")}</FooterLink>
-              <FooterLink href="/services">{t("services.transfer")}</FooterLink>
-              <FooterLink href="/services">{t("services.professional")}</FooterLink>
-              <div className="my-1.5 h-px w-full bg-white/10" />
-              <FooterLink href="/services">{t("services.business")}</FooterLink>
-              <FooterLink href="/services">{t("services.medical")}</FooterLink>
-              <FooterLink href="/services">{t("services.sector")}</FooterLink>
-              <FooterLink href="/services">{t("services.temporary")}</FooterLink>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-2 gap-x-7 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:gap-x-14">
           <div>
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("countriesTitle")}</h3>
             <div className="flex flex-col items-start gap-1.5">
-              {countries.map((country) => (
-                <FooterLink href="/countries" key={country}>{country}</FooterLink>
+              {countryLinks.map((country) => (
+                <FooterLink href={country.href} key={`${country.href}-${country.label}`}>{country.label}</FooterLink>
               ))}
             </div>
           </div>
@@ -71,10 +111,10 @@ export async function Footer() {
           <div>
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("aboutTitle")}</h3>
             <div className="flex flex-col items-start gap-1.5">
-              {aboutLinks.map(([key, href], index) => (
-                <span key={key} className="contents">
+              {officeLinks.map((item, index) => (
+                <span key={`${item.href}-${index}`} className="contents">
                   {index === 3 ? <span className="my-1.5 h-px w-full bg-white/10" /> : null}
-                  <FooterLink href={href}>{t(`about.${key}`)}</FooterLink>
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
                 </span>
               ))}
             </div>
@@ -82,21 +122,44 @@ export async function Footer() {
 
           <div className="text-start">
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("contactTitle")}</h3>
-            <p className="mb-2 text-xs leading-6 text-white/60 sm:text-sm">{t("customerService")}</p>
-            <div className="flex flex-col items-end gap-1.5" dir="ltr">
-              <a href="mailto:Razan.sharaf@gmail.com" className="text-xs leading-6 text-white/60 transition-colors hover:text-white sm:text-sm">
-                Razan.sharaf@gmail.com
-              </a>
-              <a href="tel:+966114107776" className="text-xs leading-6 text-white/60 transition-colors hover:text-white sm:text-sm">
-                +966 11 410 7776
-              </a>
+            <div className="flex flex-col">
+              {contactGroups.map((group, index) => (
+                <div
+                  key={group.title}
+                  className={index > 0 ? "border-t border-white/10 py-3" : "pb-3"}
+                >
+                  <p className="mb-1.5 text-xs leading-6 text-white/60 sm:text-sm">
+                    {group.title}
+                  </p>
+                  {group.email || group.phones.length ? (
+                    <div className="flex flex-col items-start gap-1.5">
+                      {group.email ? (
+                        <a href={`mailto:${group.email}`} className="text-xs leading-6 text-white/60 transition-colors hover:text-white sm:text-sm">
+                          {group.email}
+                        </a>
+                      ) : null}
+                      {group.phones.map((phone) => (
+                        <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="text-xs leading-6 text-white/60 transition-colors hover:text-white sm:text-sm">
+                          {phone}
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                  {group.address ? (
+                    <p className="inline-flex items-start gap-1.5 text-xs leading-6 text-white/60 sm:text-sm">
+                      <MapPin size={12} className="mt-1 shrink-0" aria-hidden="true" />
+                      {group.address}
+                    </p>
+                  ) : null}
+                  {group.hours ? (
+                    <p className="mt-2 border-t border-white/10 pt-2 text-xs leading-6 text-white/60 sm:text-sm">
+                      <span className="text-white/75">{t("workingHoursSection")} </span>
+                      {group.hours}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
             </div>
-            <div className="my-3 h-px w-full bg-white/10" />
-            <p className="text-xs leading-6 text-white/60 sm:text-sm">{t("mainAddressTitle")}</p>
-            <p className="mt-1 inline-flex items-start gap-1.5 text-xs leading-6 text-white/60 sm:text-sm">
-              <MapPin size={12} className="mt-1 shrink-0" aria-hidden="true" />
-              {t("mainAddress")}
-            </p>
           </div>
         </div>
         </ScrollReveal>
@@ -113,19 +176,36 @@ export async function Footer() {
 
         <ScrollReveal className="w-full">
         <div className="flex flex-col gap-5 border-t border-white/10 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+          <p>
+            {getText(footer?.copyrightAr, footer?.copyrightEn)}
+          </p>
 
           <div className="flex items-center gap-2.5" dir="ltr" role="group" aria-label={t("socialLabel")}>
-            {[Facebook, Twitter, Instagram, Linkedin].map((Icon, index) => (
-              <span key={index} className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white/80">
-                <Icon size={13} aria-hidden="true" />
-              </span>
-            ))}
+            {socialLinks.map((item) => {
+              const Icon = socialIcons[item.platform];
+              if (!Icon || !item.url) return null;
+              return (
+                <a
+                  key={`${item.platform}-${item.url}`}
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex size-7 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20"
+                  aria-label={item.platform}
+                >
+                  <Icon size={13} aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="cursor-pointer">{t("privacy")}</span>
-            <span className="cursor-pointer">{t("terms")}</span>
+            {footer?.privacyPolicyAr || footer?.privacyPolicyEn ? (
+              <Link href="/privacy-policy">{t("privacy")}</Link>
+            ) : null}
+            {footer?.termsContentAr || footer?.termsContentEn ? (
+              <Link href="/terms">{t("terms")}</Link>
+            ) : null}
           </div>
         </div>
         </ScrollReveal>

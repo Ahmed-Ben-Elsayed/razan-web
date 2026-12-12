@@ -33,14 +33,17 @@ export function ArticleHero({ article, content, locale }) {
           dir={locale === "ar" ? "rtl" : "ltr"}
           className="relative isolate flex min-h-[248px] items-center overflow-hidden rounded-2xl bg-[#30261d] px-5 py-7 sm:min-h-[300px] sm:px-10 lg:min-h-[330px] lg:px-14"
         >
-          <Image
-            src={article.image}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1280px) 1152px, 100vw"
-            className="-z-20 object-cover"
-          />
+          {article.image ? (
+            <Image
+              src={article.image}
+              alt=""
+              fill
+              unoptimized
+              priority
+              sizes="(min-width: 1280px) 1152px, 100vw"
+              className="-z-20 object-cover"
+            />
+          ) : null}
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-gradient-to-l from-black via-black/70 to-black/0"
