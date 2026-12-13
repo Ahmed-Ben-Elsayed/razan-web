@@ -28,7 +28,7 @@ export default buildConfig({
       },
       fields: [],
       access: {
-        read: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        read: () => true,
         create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
       },
     },
