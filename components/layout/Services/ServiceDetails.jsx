@@ -4,19 +4,6 @@ import { BadgeCheck, ChevronLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 
-const services = [
-  {
-    id: "domestic",
-    layout: "four-image",
-    images: {
-      rightTop: "/services/figma/services-35-15892-imgRectangle4075.png",
-      rightBottom: "/services/figma/services-35-15892-imgRectangle4077.png",
-      leftTop: "/services/figma/services-35-15892-imgRectangle4078.png",
-      leftBottom: "/services/figma/services-35-15892-imgRectangle4076.png",
-    },
-  },
-];
-
 const gallerySlots = {
   "four-image": [
     ["rightTop", "right-0 top-0 h-[55%] w-[47.8%]"],
@@ -59,23 +46,41 @@ function ServiceGallery({ images, label, layout }) {
   );
 }
 
-export async function ServicesDetails() {
-  const locale = await getLocale();
+export async function ServicesDetails({ locale: providedLocale, service }) {
+  const locale = providedLocale || await getLocale();
   const t = await getTranslations("ServicesList");
+  if (!service) return null;
+  const id = service.slug;
+  const title = service.title;
+  const description = service.description;
+  const features = service.features;
+  const layout = service.layout;
+  const slotNames =
+    layout === "three-image-left-stack"
+      ? ["leftTop", "leftBottom", "rightMiddle"]
+      : layout === "three-image-right-stack"
+        ? ["rightTop", "rightBottom", "leftMiddle"]
+        : ["rightTop", "rightBottom", "leftTop", "leftBottom"];
+  const galleryImages = service?.gallery?.length
+    ? Object.fromEntries(service.gallery.map((item, index) => [
+        slotNames[index],
+        item.url,
+      ]))
+    : {};
 
   return (
     <section id="services" aria-label={t("sectionLabel")} className="mb-24 px-4 sm:px-6 lg:px-10" dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className="mx-auto  max-w-7xl px-4 lg:px-5 sm:px-6 ">
-        {services.map(({ id, images, layout }, index) => {
-          const rowIsRtl = locale === "ar" ? index % 2 === 0 : index % 2 !== 0;
+        {(() => {
+          const rowIsRtl = locale === "ar";
           const copy = (
             <div className="order-1 text-start sm:order-none sm:py-6" dir={locale === "ar" ? "rtl" : "ltr"}>
-              <h2 className="text-xl font-bold text-[#171411] sm:text-2xl">{t(`${id}.title`)}</h2>
-              <p className="mt-3 max-w-xl text-md leading-7 text-[#687386]">{t(`${id}.description`)}</p>
+              <h2 className="text-xl font-bold text-[#171411] sm:text-2xl">{title}</h2>
+              <p className="mt-3 max-w-xl text-md leading-7 text-[#687386]">{description}</p>
 
               <h3 className="mt-5 text-md font-bold text-[#171411]">{t("featuresTitle")}</h3>
               <ul className="mt-3 grid grid-cols-1 gap-x-5 gap-y-3 min-[420px]:grid-cols-2">
-                {t.raw(`${id}.features`).map((feature) => (
+                {features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm leading-5 text-[#101828]">
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#b39052] text-white">
                       <BadgeCheck size={15} aria-hidden="true" />
@@ -96,20 +101,22 @@ export async function ServicesDetails() {
           );
 
           const gallery = (
-            <div className="order-2 min-w-0 w-full sm:order-none sm:max-w-[450px] sm:justify-self-start sm:py-6">
-              <ServiceGallery images={images} label={t(`${id}.title`)} layout={layout} />
-            </div>
+            service.gallery.length ? (
+              <div className="order-2 min-w-0 w-full sm:order-none sm:max-w-[450px] sm:justify-self-start sm:py-6">
+                <ServiceGallery images={galleryImages} label={title} layout={layout} />
+              </div>
+            ) : null
           );
 
           return (
-            <ScrollReveal key={id} delay={index * 0.08}>
+            <ScrollReveal key={id} delay={0.08}>
               <div dir={rowIsRtl ? "rtl" : "ltr"} className="grid items-center gap-4 py-8 sm:grid-cols-2 sm:gap-10 sm:py-10 lg:gap-16">
                 {gallery}
                 {copy}
               </div>
             </ScrollReveal>
           );
-        })}
+        })()}
       </div>
     </section>
   );

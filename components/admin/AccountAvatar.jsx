@@ -1,31 +1,55 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useAuth } from "@payloadcms/ui";
 
 export function AccountAvatar() {
   const { user } = useAuth();
-  const [imageUrl, setImageUrl] = useState("");
+  const avatar = user?.avatar;
+  const avatarId =
+    avatar && typeof avatar === "object" ? avatar.id : avatar;
+  const avatarIdString =
+    typeof avatarId === "string" || typeof avatarId === "number"
+      ? String(avatarId)
+      : "";
+  const directImageUrl =
+    avatar && typeof avatar === "object" && typeof avatar.url === "string"
+      ? avatar.url
+      : "";
+  const [fetchedAvatar, setFetchedAvatar] = useState({ id: "", url: "" });
 
   useEffect(() => {
-    if (!user?.avatar) {
-      setImageUrl("");
-      return;
-    }
+    if (!avatarIdString || directImageUrl) return;
 
-    const avatarId =
-      typeof user.avatar === "object" ? user.avatar.id : user.avatar;
+    const controller = new AbortController();
+    fetch(`/api/media/${encodeURIComponent(avatarIdString)}?depth=0`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Avatar request failed with status ${response.status}.`);
+        }
+        return response.json();
+      })
+      .then((media) => {
+        setFetchedAvatar({
+          id: avatarIdString,
+          url: typeof media?.url === "string" ? media.url : "",
+        });
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        console.error("Unable to load account avatar.", error);
+        setFetchedAvatar({ id: avatarIdString, url: "" });
+      });
 
-    if (typeof user.avatar === "object" && user.avatar.url) {
-      setImageUrl(user.avatar.url);
-      return;
-    }
+    return () => controller.abort();
+  }, [avatarIdString, directImageUrl]);
 
-    fetch(`/api/media/${avatarId}?depth=0`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((media) => setImageUrl(media?.url || ""))
-      .catch(() => setImageUrl(""));
-  }, [user?.avatar]);
+  const imageUrl =
+    directImageUrl ||
+    (fetchedAvatar.id === avatarIdString ? fetchedAvatar.url : "");
 
   const label = user?.name || user?.email || "Razan";
   const initials = label
@@ -38,9 +62,12 @@ export function AccountAvatar() {
 
   if (imageUrl) {
     return (
-      <img
+      <Image
         src={imageUrl}
         alt=""
+        width={32}
+        height={32}
+        unoptimized
         style={{
           width: 32,
           height: 32,

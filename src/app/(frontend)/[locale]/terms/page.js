@@ -17,6 +17,7 @@ export default async function TermsPage() {
       locale={locale}
       title={t("terms")}
       content={locale === "ar" ? footer?.termsContentAr : footer?.termsContentEn}
+      emptyMessage={t("contentUnavailable")}
     />
   );
 }

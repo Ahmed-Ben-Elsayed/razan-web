@@ -5,16 +5,39 @@ import { RecruitmentBanner } from "../../../../../components/shared/RecruitmentB
 import { Customers } from "../../../../../components/layout/Customers/Customers";
 import { getPageMetadata } from "@/i18n/metadata";
 import { GetContactData } from "@/apiServices/contact";
+import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
+import { GetServices } from "@/apiServices/services";
 
 export async function generateMetadata() {
   return getPageMetadata("contact");
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({ searchParams }) {
+  const params = await searchParams;
   const locale = await getLocale();
   const t = await getTranslations("ContactPage");
   const footerT = await getTranslations("Footer");
   const contact = await GetContactData({ locale });
+  const cmsServices = await GetServices({ locale }).catch((error) => {
+    console.error("Unable to load contact services.", error);
+    return [];
+  });
+  const getQueryText = (value) =>
+    typeof value === "string" ? value.trim().slice(0, 120) : "";
+  const candidateName = getQueryText(params?.candidate);
+  const candidateJob = getQueryText(params?.job);
+  const requestedService = getQueryText(params?.service);
+  const selectedService = cmsServices.some(
+    (service) => service.title === requestedService,
+  )
+    ? requestedService
+    : "";
+  const initialMessage = candidateName
+    ? t("candidateBookingMessage", {
+        candidate: [candidateName, candidateJob].filter(Boolean).join(" - "),
+      })
+    : "";
+  const phoneCountries = getPhoneCountries(locale);
   const getPhones = (group) =>
     Array.isArray(group?.phones)
       ? group.phones.map((item) => item.number).filter(Boolean)
@@ -56,9 +79,11 @@ export default async function ContactPage() {
     phonePlaceholder: t("phonePlaceholder"),
     service: t("service"),
     servicePlaceholder: t("servicePlaceholder"),
-    services: t.raw("services"),
+    services: cmsServices.map((service) => service.title).filter(Boolean),
+    selectedService,
     message: t("message"),
     messagePlaceholder: t("messagePlaceholder"),
+    initialMessage,
     submit: t("submit"),
     sending: t("sending"),
     sent: t("sent"),
@@ -78,7 +103,11 @@ export default async function ContactPage() {
         description={t("description")}
         showActions={false}
       />
-      <ContactContent locale={locale} content={content} />
+      <ContactContent
+        locale={locale}
+        content={content}
+        phoneCountries={phoneCountries}
+      />
       <Customers />
       <RecruitmentBanner />
     </main>

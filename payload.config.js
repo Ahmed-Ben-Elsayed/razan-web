@@ -28,7 +28,7 @@ export default buildConfig({
       },
       fields: [],
       access: {
-        read: () => true,
+        read: ({ req }) => ["admin", "editor"].includes(req.user?.role),
         create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
       },
     },
@@ -44,7 +44,10 @@ export default buildConfig({
         defaultColumns: ["nameAr", "nameEn", "isPublished", "createdAt"],
       },
       access: {
-        read: () => true,
+        read: ({ req }) =>
+          ["admin", "editor"].includes(req.user?.role)
+            ? true
+            : { isPublished: { equals: true } },
         create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
         update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
         delete: ({ req }) => req.user?.role === "admin",
@@ -103,6 +106,345 @@ export default buildConfig({
           defaultValue: true,
         },
       ],
+    },
+    {
+      slug: "solutions",
+      labels: {
+        singular: { ar: "حل", en: "Solution" },
+        plural: { ar: "الحلول", en: "Solutions" },
+      },
+      admin: {
+        hidden: true,
+        useAsTitle: "titleAr",
+        listSearchableFields: ["titleAr", "titleEn"],
+        defaultColumns: ["titleAr", "titleEn", "icon", "order", "isPublished"],
+        defaultSort: "order",
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        { name: "titleAr", type: "text", required: true, label: { ar: "العنوان بالعربية", en: "Title (Arabic)" } },
+        { name: "titleEn", type: "text", required: true, label: { ar: "العنوان بالإنجليزية", en: "Title (English)" } },
+        { name: "descriptionAr", type: "textarea", required: true, label: { ar: "الوصف بالعربية", en: "Description (Arabic)" } },
+        { name: "descriptionEn", type: "textarea", required: true, label: { ar: "الوصف بالإنجليزية", en: "Description (English)" } },
+        {
+          name: "image",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "صورة الحل", en: "Solution image" },
+          admin: { allowCreate: true },
+          filterOptions: { mimeType: { contains: "image/" } },
+        },
+        { name: "imageUrl", type: "text", label: { ar: "مسار الصورة الاحتياطي", en: "Fallback image path" } },
+        {
+          name: "icon",
+          type: "select",
+          required: true,
+          defaultValue: "house",
+          label: { ar: "الأيقونة", en: "Icon" },
+          options: [
+            { label: { ar: "منزل", en: "Home" }, value: "house" },
+            { label: { ar: "رعاية", en: "Care" }, value: "heart" },
+            { label: { ar: "أدوات", en: "Tools" }, value: "wrench" },
+            { label: { ar: "قيادة", en: "Driving" }, value: "key" },
+          ],
+        },
+        { name: "href", type: "text", defaultValue: "/contact", label: { ar: "رابط زر الاستفسار", en: "Inquiry link" } },
+        { name: "order", type: "number", defaultValue: 0, label: { ar: "ترتيب العرض", en: "Display order" } },
+        { name: "isPublished", type: "checkbox", defaultValue: true, label: { ar: "منشور", en: "Published" } },
+      ],
+    },
+    {
+      slug: "services",
+      labels: {
+        singular: { ar: "خدمة", en: "Service" },
+        plural: { ar: "الخدمات", en: "Services" },
+      },
+      admin: {
+        useAsTitle: "titleAr",
+        listSearchableFields: ["titleAr", "titleEn", "slug"],
+        defaultColumns: ["titleAr", "titleEn", "slug", "order", "isPublished", "showInFooter"],
+        defaultSort: "order",
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        {
+          name: "titleAr",
+          type: "text",
+          required: true,
+          localized: true,
+          label: { ar: "العنوان بالعربية", en: "Arabic title" },
+          admin: {
+            placeholder: {
+              ar: "مثال: العمالة المنزلية",
+              en: "Example: Domestic workers",
+            },
+          },
+        },
+        {
+          name: "titleEn",
+          type: "text",
+          required: true,
+          localized: true,
+          label: { ar: "العنوان بالإنجليزية", en: "English title" },
+          admin: {
+            placeholder: {
+              ar: "Example: Domestic workers",
+              en: "Example: Domestic workers",
+            },
+          },
+        },
+        {
+          name: "slug",
+          type: "text",
+          required: true,
+          unique: true,
+          label: { ar: "رابط الخدمة", en: "Service slug" },
+          admin: {
+            placeholder: {
+              ar: "مثال: domestic-workers",
+              en: "Example: domestic-workers",
+            },
+          },
+        },
+        {
+          name: "descriptionAr",
+          type: "textarea",
+          required: true,
+          localized: true,
+          label: { ar: "الوصف بالعربية", en: "Arabic description" },
+          admin: {
+            placeholder: {
+              ar: "اكتب وصفًا مختصرًا للخدمة بالعربية",
+              en: "Write a short Arabic service description",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "descriptionEn",
+          type: "textarea",
+          required: true,
+          localized: true,
+          label: { ar: "الوصف بالإنجليزية", en: "English description" },
+          admin: {
+            placeholder: {
+              ar: "Write a short English service description",
+              en: "Write a short English service description",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "features",
+          type: "array",
+          maxRows: 20,
+          labels: {
+            singular: { ar: "ميزة", en: "Feature" },
+            plural: { ar: "المميزات", en: "Features" },
+          },
+          fields: [
+            {
+              name: "textAr",
+              type: "text",
+              required: true,
+              localized: true,
+              label: { ar: "الميزة بالعربية", en: "Feature (Arabic)" },
+              admin: {
+                placeholder: {
+                  ar: "مثال: كوادر مدربة بعناية",
+                  en: "Example: Carefully trained staff",
+                },
+              },
+            },
+            {
+              name: "textEn",
+              type: "text",
+              required: true,
+              localized: true,
+              label: { ar: "الميزة بالإنجليزية", en: "Feature (English)" },
+              admin: {
+                placeholder: {
+                  ar: "Example: Carefully trained staff",
+                  en: "Example: Carefully trained staff",
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "heroImage",
+          type: "upload",
+          relationTo: "media",
+          required: true,
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+          label: { ar: "صورة البانر الرئيسية", en: "Hero banner image" },
+          admin: {
+            description: {
+              ar: "ارفع صورة البانر التي ستظهر أعلى صفحة الخدمة.",
+              en: "Upload the banner image shown at the top of the service page.",
+            },
+          },
+        },
+        {
+          name: "heroTitleAr",
+          type: "text",
+          localized: true,
+          label: { ar: "عنوان البانر بالعربية", en: "Hero title (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "اكتب عنوان البانر بالعربية",
+              en: "Enter the Arabic hero title",
+            },
+          },
+        },
+        {
+          name: "heroTitleEn",
+          type: "text",
+          localized: true,
+          label: { ar: "عنوان البانر بالإنجليزية", en: "Hero title (English)" },
+          admin: {
+            placeholder: {
+              ar: "Enter the English hero title",
+              en: "Enter the English hero title",
+            },
+          },
+        },
+        {
+          name: "heroDescriptionAr",
+          type: "textarea",
+          localized: true,
+          label: { ar: "وصف البانر بالعربية", en: "Hero description (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "اكتب وصف البانر بالعربية",
+              en: "Enter the Arabic hero description",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "heroDescriptionEn",
+          type: "textarea",
+          localized: true,
+          label: { ar: "وصف البانر بالإنجليزية", en: "Hero description (English)" },
+          admin: {
+            placeholder: {
+              ar: "Enter the English hero description",
+              en: "Enter the English hero description",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "gallery",
+          type: "array",
+          minRows: 1,
+          maxRows: 4,
+          label: { ar: "معرض الصور", en: "Image gallery" },
+          labels: {
+            singular: { ar: "صورة", en: "Image" },
+            plural: { ar: "معرض الصور", en: "Image gallery" },
+          },
+          fields: [
+            {
+              name: "image",
+              type: "upload",
+              relationTo: "media",
+              required: true,
+              filterOptions: {
+                mimeType: { contains: "image/" },
+              },
+              label: { ar: "الصورة", en: "Image" },
+              admin: {
+                description: {
+                  ar: "اختر صورة واحدة من معرض الخدمة.",
+                  en: "Choose an image for the service gallery.",
+                },
+              },
+            },
+            {
+              name: "altAr",
+              type: "text",
+              localized: true,
+              label: { ar: "النص البديل بالعربية", en: "Alt text (Arabic)" },
+              admin: {
+                placeholder: {
+                  ar: "وصف الصورة لقارئات الشاشة",
+                  en: "Describe the image for screen readers",
+                },
+              },
+            },
+            {
+              name: "altEn",
+              type: "text",
+              localized: true,
+              label: { ar: "النص البديل بالإنجليزية", en: "Alt text (English)" },
+              admin: {
+                placeholder: {
+                  ar: "Describe the image for screen readers",
+                  en: "Describe the image for screen readers",
+                },
+              },
+            },
+          ],
+        },
+        {
+          name: "layout",
+          type: "select",
+          required: true,
+          defaultValue: "four-image",
+          label: { ar: "شكل معرض الصور", en: "Gallery layout" },
+          options: [
+            { label: { ar: "أربع صور", en: "Four images" }, value: "four-image" },
+            { label: { ar: "ثلاث صور - اليسار", en: "Three images - left" }, value: "three-image-left-stack" },
+            { label: { ar: "ثلاث صور - اليمين", en: "Three images - right" }, value: "three-image-right-stack" },
+          ],
+        },
+        {
+          name: "order",
+          type: "number",
+          defaultValue: 0,
+          label: { ar: "ترتيب العرض", en: "Display order" },
+        },
+        {
+          name: "isPublished",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "منشورة", en: "Published" },
+        },
+        {
+          name: "showInFooter",
+          type: "checkbox",
+          defaultValue: false,
+          label: { ar: "عرض في الفوتر", en: "Show in footer" },
+        },
+      ],
+      hooks: {
+        beforeChange: [
+          ({ data }) => {
+            if (typeof data?.slug === "string") {
+              data.slug = data.slug
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, "-")
+                .replace(/[^a-z0-9-]/g, "");
+            }
+            return data;
+          },
+        ],
+      },
     },
     {
       slug: "users",
@@ -850,6 +1192,311 @@ export default buildConfig({
       ],
     },
     {
+      slug: "candidates",
+      labels: {
+        singular: { ar: "مرشح", en: "Candidate" },
+        plural: { ar: "المرشحون", en: "Candidates" },
+      },
+      admin: {
+        useAsTitle: "nameAr",
+        listSearchableFields: ["nameAr", "nameEn", "jobAr", "jobEn", "nationalityAr", "nationalityEn"],
+        defaultColumns: ["nameAr", "nameEn", "jobAr", "country", "service", "isPublished", "order"],
+        defaultSort: "order",
+      },
+      access: {
+        read: () => true,
+        create: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        {
+          name: "nameAr",
+          type: "text",
+          required: true,
+          label: { ar: "الاسم بالعربية", en: "Name (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "اكتب الاسم بالعربية",
+              en: "Enter the name in Arabic",
+            },
+          },
+        },
+        {
+          name: "nameEn",
+          type: "text",
+          required: true,
+          label: { ar: "الاسم بالإنجليزية", en: "Name (English)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: Jawaher Abidi Yusuf",
+              en: "Enter the name in English",
+            },
+          },
+        },
+        {
+          name: "jobAr",
+          type: "text",
+          required: true,
+          label: { ar: "المهنة بالعربية", en: "Job (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: عاملة منزلية",
+              en: "Example: Domestic worker",
+            },
+          },
+        },
+        {
+          name: "jobEn",
+          type: "text",
+          required: true,
+          label: { ar: "المهنة بالإنجليزية", en: "Job (English)" },
+          admin: {
+            placeholder: {
+              ar: "Example: Domestic worker",
+              en: "Example: Domestic worker",
+            },
+          },
+        },
+        {
+          name: "service",
+          type: "relationship",
+          relationTo: "services",
+          required: true,
+          hasMany: false,
+          label: { ar: "الخدمة", en: "Service" },
+          admin: {
+            description: {
+              ar: "اختر الخدمة المرتبطة بهذا المرشح.",
+              en: "Choose the service associated with this candidate.",
+            },
+          },
+        },
+        {
+          name: "country",
+          type: "relationship",
+          relationTo: "countries",
+          label: { ar: "الدولة", en: "Country" },
+          admin: {
+            description: {
+              ar: "اختر دولة المرشح.",
+              en: "Choose the candidate's country.",
+            },
+          },
+        },
+        {
+          name: "nationalityAr",
+          type: "text",
+          required: true,
+          label: { ar: "الجنسية بالعربية", en: "Nationality (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: إثيوبي",
+              en: "Example: Ethiopian",
+            },
+          },
+        },
+        {
+          name: "nationalityEn",
+          type: "text",
+          required: true,
+          label: { ar: "الجنسية بالإنجليزية", en: "Nationality (English)" },
+          admin: {
+            placeholder: {
+              ar: "Example: Ethiopian",
+              en: "Example: Ethiopian",
+            },
+          },
+        },
+        {
+          name: "religion",
+          type: "select",
+          required: true,
+          defaultValue: "muslim",
+          options: [
+            { label: { ar: "مسلم", en: "Muslim" }, value: "muslim" },
+            { label: { ar: "مسيحي", en: "Christian" }, value: "christian" },
+            { label: { ar: "أخرى", en: "Other" }, value: "other" },
+          ],
+          label: { ar: "الديانة", en: "Religion" },
+          admin: {
+            placeholder: {
+              ar: "اختر الديانة",
+              en: "Select a religion",
+            },
+          },
+        },
+        {
+          name: "socialStatusAr",
+          type: "select",
+          required: true,
+          options: [
+            { label: "أعزب", value: "أعزب" },
+            { label: "عزباء", value: "عزباء" },
+            { label: "متزوج", value: "متزوج" },
+            { label: "متزوجة", value: "متزوجة" },
+            { label: "مطلق", value: "مطلق" },
+            { label: "مطلقة", value: "مطلقة" },
+            { label: "أرمل", value: "أرمل" },
+            { label: "أرملة", value: "أرملة" },
+          ],
+          label: { ar: "الحالة الاجتماعية بالعربية", en: "Social status (Arabic)" },
+        },
+        {
+          name: "socialStatusEn",
+          type: "select",
+          required: true,
+          options: [
+            { label: "Single", value: "Single" },
+            { label: "Married", value: "Married" },
+            { label: "Divorced", value: "Divorced" },
+            { label: "Widowed", value: "Widowed" },
+          ],
+          label: { ar: "الحالة الاجتماعية بالإنجليزية", en: "Social status (English)" },
+        },
+        {
+          name: "age",
+          type: "number",
+          required: true,
+          min: 18,
+          max: 100,
+          label: { ar: "العمر", en: "Age" },
+          admin: {
+            placeholder: {
+              ar: "أدخل العمر",
+              en: "Enter age",
+            },
+          },
+        },
+        {
+          name: "experience",
+          type: "number",
+          required: true,
+          min: 0,
+          max: 50,
+          label: { ar: "سنوات الخبرة", en: "Years of experience" },
+          admin: {
+            placeholder: {
+              ar: "أدخل عدد سنوات الخبرة",
+              en: "Enter years of experience",
+            },
+          },
+        },
+        {
+          name: "recruitmentCost",
+          type: "number",
+          required: true,
+          min: 0,
+          label: { ar: "سعر الاستقدام", en: "Recruitment cost" },
+          admin: {
+            placeholder: {
+              ar: "أدخل السعر بالريال السعودي",
+              en: "Enter the cost in Saudi riyals",
+            },
+          },
+        },
+        {
+          name: "images",
+          type: "upload",
+          relationTo: "media",
+          hasMany: true,
+          maxRows: 10,
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+          label: { ar: "صور المرشح", en: "Candidate images" },
+          admin: {
+            allowCreate: true,
+            description: {
+              ar: "ارفع الصور من هذا الحقل أو اختر صورًا مرفوعة سابقًا. يمكن إضافة حتى 10 صور.",
+              en: "Upload photos here or choose existing uploads. You can add up to 10 images.",
+            },
+          },
+        },
+        {
+          name: "videoSourceType",
+          type: "select",
+          required: true,
+          defaultValue: "file",
+          options: [
+            {
+              label: { ar: "رفع ملف فيديو (مفضل)", en: "Upload video file (preferred)" },
+              value: "file",
+            },
+            {
+              label: { ar: "إضافة رابط فيديو", en: "Add video link" },
+              value: "url",
+            },
+          ],
+          label: { ar: "طريقة إضافة الفيديو", en: "Video source" },
+        },
+        {
+          name: "video",
+          type: "upload",
+          relationTo: "media",
+          filterOptions: {
+            mimeType: { contains: "video/" },
+          },
+          label: { ar: "ملف الفيديو", en: "Video file" },
+          admin: {
+            allowCreate: true,
+            condition: (_, siblingData) => siblingData?.videoSourceType === "file",
+            description: {
+              ar: "ارفع ملف فيديو إذا كان مصدر الفيديو المحدد هو الملف.",
+              en: "Upload a video file when the selected video source is file.",
+            },
+          },
+        },
+        {
+          name: "videoUrl",
+          type: "text",
+          label: { ar: "رابط فيديو خارجي (اختياري)", en: "External video URL (optional)" },
+          admin: {
+            condition: (_, siblingData) => siblingData?.videoSourceType === "url",
+            description: {
+              ar: "أدخل رابطًا إذا كان مصدر الفيديو المحدد هو الرابط. اترك الحقل فارغًا عند رفع ملف.",
+              en: "Enter a URL when the selected video source is link. Leave empty when uploading a file.",
+            },
+            placeholder: {
+              ar: "مثال: https://youtube.com/watch?v=...",
+              en: "Example: https://youtube.com/watch?v=...",
+            },
+          },
+        },
+        {
+          name: "cv",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "السيرة الذاتية", en: "CV" },
+          admin: {
+            allowCreate: true,
+            description: {
+              ar: "ارفع السيرة الذاتية من هذا الحقل أو اختر ملفًا مرفوعًا سابقًا. يظهر رابط العرض والتنزيل في الموقع.",
+              en: "Upload the CV here or choose an existing file. View and download links appear on the site.",
+            },
+          },
+        },
+        {
+          name: "order",
+          type: "number",
+          defaultValue: 0,
+          label: { ar: "ترتيب العرض", en: "Display order" },
+          admin: {
+            placeholder: {
+              ar: "مثال: 1",
+              en: "Example: 1",
+            },
+          },
+        },
+        {
+          name: "isPublished",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "منشور", en: "Published" },
+        },
+      ],
+    },
+    {
       slug: "category",
       labels: {
         singular: { ar: "تصنيف", en: "Category" },
@@ -1303,6 +1950,44 @@ export default buildConfig({
             },
           ],
         },
+      ],
+    },
+    {
+      slug: "solutions-section",
+      label: { ar: "اختيارات قسم الحلول", en: "Solutions section selections" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "services",
+          type: "relationship",
+          relationTo: "services",
+          hasMany: true,
+          label: { ar: "الخدمات المعروضة كحلول", en: "Services shown as solutions" },
+          admin: {
+            description: {
+              ar: "اختر الخدمات المنشورة التي ستظهر في بطاقات قسم الحلول. ترتيب الاختيار هو ترتيب العرض.",
+              en: "Choose published services to show as solution cards. The selection order is the display order.",
+            },
+          },
+        },
+        { name: "titleAr", type: "text", admin: { hidden: true } },
+        { name: "titleEn", type: "text", admin: { hidden: true } },
+        { name: "descriptionAr", type: "textarea", admin: { hidden: true } },
+        { name: "descriptionEn", type: "textarea", admin: { hidden: true } },
+        { name: "cardsLabelAr", type: "text", admin: { hidden: true } },
+        { name: "cardsLabelEn", type: "text", admin: { hidden: true } },
+        { name: "primaryCtaAr", type: "text", admin: { hidden: true } },
+        { name: "primaryCtaEn", type: "text", admin: { hidden: true } },
+        { name: "primaryCtaHref", type: "text", admin: { hidden: true } },
+        { name: "secondaryCtaAr", type: "text", admin: { hidden: true } },
+        { name: "secondaryCtaEn", type: "text", admin: { hidden: true } },
+        { name: "secondaryCtaHref", type: "text", admin: { hidden: true } },
+        { name: "cardCtaAr", type: "text", admin: { hidden: true } },
+        { name: "cardCtaEn", type: "text", admin: { hidden: true } },
+        { name: "cardCtaHref", type: "text", admin: { hidden: true } },
       ],
     },
   ],

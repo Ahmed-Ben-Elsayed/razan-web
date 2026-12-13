@@ -11,20 +11,34 @@ import Candidates from "../../../../../../components/layout/Services/Candidates/
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft } from "lucide-react";
 import { getPageMetadata } from "@/i18n/metadata";
+import { notFound } from "next/navigation";
+import { GetServiceBySlug } from "@/apiServices/services";
+import {
+  GetCandidateFilterOptions,
+  GetCandidatesByService,
+} from "@/apiServices/candidates";
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const serviceIds = ["domestic", "professional", "transport", "business"];
-  const serviceId = serviceIds.includes(slug) ? slug : "domestic";
-
-  return getPageMetadata(`serviceDetails.${serviceId}`);
+  const { slug, locale } = await params;
+  const service = await GetServiceBySlug({ slug, locale }).catch(() => null);
+  if (service) {
+    return { title: service.title, description: service.description };
+  }
+  return getPageMetadata("services");
 }
 
 const page = async ({ params }) => {
     const { locale, slug } = await params;
-  const serviceIds = ["domestic", "professional", "transport", "business"];
-  const serviceId = serviceIds.includes(slug) ? slug : "domestic";
-  const t = await getTranslations(`ServicesList.${serviceId}`);
+  const serviceId = slug;
+  const service = await GetServiceBySlug({ slug: serviceId, locale }).catch((error) => {
+    console.error("Unable to load service details.", error);
+    return null;
+  });
+  if (!service) notFound();
+  const [candidateData, candidateFilterOptions] = await Promise.all([
+    GetCandidatesByService({ slug: serviceId, locale }),
+    GetCandidateFilterOptions({ slug: serviceId, locale }),
+  ]);
    const commentsT = await getTranslations("Comments");
   const commentsContent = {
     title: commentsT("title"),
@@ -43,19 +57,25 @@ const page = async ({ params }) => {
         <div className="mx-auto flex max-w-7xl items-center gap-2 text-md text-[#000000]">
           <Link href="/services" className="cursor-pointer hover:underline">{locale === "ar" ? "خدماتنا" : "Services"}</Link>
           <ChevronLeft size={14} className={locale === "en" ? "rotate-180" : ""} aria-hidden="true" />
-          <span className="font-semibold text-[#171411]">{locale === "ar" ? "العمالة المنزلية" : "Domestic workers"}</span>
+          <span className="font-semibold text-[#171411]">{service.title}</span>
         </div>
       </nav>
       <Hero
         showBreadcrumb={false}
         secondaryHref="/countries"
-        title={t("title")}
-        description={t("description")}
-        image={"/services/figma/Frame 2147225815.svg"}
+        title={service.heroTitle || service.title}
+        description={service.heroDescription || service.description}
+        image={service.heroImage}
       />
       <StatsBanner />
-      <ServicesDetails />
-      <Candidates locale={locale} />
+      <ServicesDetails locale={locale} service={service} />
+      <Candidates
+        slug={serviceId}
+        locale={locale}
+        initialCandidates={candidateData.docs}
+        initialPagination={candidateData}
+        filterOptions={candidateFilterOptions}
+      />
       <Customers />
       <RecruitmentBanner />
       <Comments locale={locale} content={commentsContent} />

@@ -6,6 +6,8 @@ import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { getPageMetadata } from "@/i18n/metadata";
 import { GetContactData } from "@/apiServices/contact";
 import { getFaqs } from "@/apiServices/faqs";
+import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
+import { GetServices } from "@/apiServices/services";
 
 export async function generateMetadata() {
   return getPageMetadata("feedback");
@@ -13,14 +15,19 @@ export async function generateMetadata() {
 
 export default async function FeedbackPage() {
   const locale = await getLocale();
-  const [t, faqT, faqPageT, footerT, contact, faqData] = await Promise.all([
+  const [t, faqT, faqPageT, footerT, contact, faqData, cmsServices] = await Promise.all([
     getTranslations("FeedbackPage"),
     getTranslations("FAQ"),
     getTranslations("FAQPage"),
     getTranslations("Footer"),
     GetContactData({ locale }),
     getFaqs(1, "", true, locale),
+    GetServices({ locale }).catch((error) => {
+      console.error("Unable to load feedback services.", error);
+      return [];
+    }),
   ]);
+  const phoneCountries = getPhoneCountries(locale);
   const getPhones = (group) =>
     Array.isArray(group?.phones)
       ? group.phones.map((item) => item.number).filter(Boolean)
@@ -75,7 +82,7 @@ export default async function FeedbackPage() {
     phonePlaceholder: t("phonePlaceholder"),
     service: t("service"),
     servicePlaceholder: t("servicePlaceholder"),
-    services: t.raw("services"),
+    services: cmsServices.map((service) => service.title).filter(Boolean),
     message: t("message"),
     messagePlaceholder: t("messagePlaceholder"),
     submit: t("submit"),
@@ -97,7 +104,11 @@ export default async function FeedbackPage() {
         description={t("description")}
         showActions={false}
       />
-      <ContactContent locale={locale} content={content} />
+      <ContactContent
+        locale={locale}
+        content={content}
+        phoneCountries={phoneCountries}
+      />
       <Customers homeOnly />
       <FAQ locale={locale} content={faqContent} />
     </main>

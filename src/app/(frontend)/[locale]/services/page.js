@@ -14,8 +14,14 @@ export async function generateMetadata() {
   return getPageMetadata("services");
 }
 
-const services = async ({ params }) => {
+const services = async ({ params, searchParams }) => {
   const { locale } = await params;
+  const query = await searchParams;
+  const requestedPage = Number(query?.page ?? 1);
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
   const countriesT = await getTranslations("Countries");
   const commentsT = await getTranslations("Comments");
   const commentsContent = {
@@ -52,7 +58,7 @@ const services = async ({ params }) => {
     <>
       <Hero />
       <StatsBanner />
-      <Services />
+      <Services page={page} />
       <CountriesData locale={locale} content={countriesContent} />
       <Customers />
       <RecruitmentBanner />

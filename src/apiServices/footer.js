@@ -56,3 +56,40 @@ export const GetFooterCountries = async ({ locale = "ar" } = {}) => {
     return [];
   }
 };
+
+export const GetFooterServices = async ({ locale = "ar" } = {}) => {
+  if (locale !== "ar" && locale !== "en") {
+    throw new TypeError("Footer locale must be Arabic or English.");
+  }
+
+  const payload = await getPayload({ config });
+
+  try {
+    const result = await payload.find({
+      collection: "services",
+      depth: 0,
+      locale: "all",
+      pagination: false,
+      limit: 100,
+      sort: "order",
+      where: {
+        and: [
+          { isPublished: { equals: true } },
+          { showInFooter: { equals: true } },
+        ],
+      },
+    });
+
+    return result.docs.map((service) => ({
+      id: String(service.id),
+      label:
+        locale === "ar"
+          ? service.titleAr || service.titleEn
+          : service.titleEn || service.titleAr,
+      href: `/services/${service.slug}`,
+    })).filter((service) => service.label && service.href);
+  } catch (error) {
+    console.error("Unable to load footer services.", error);
+    return [];
+  }
+};

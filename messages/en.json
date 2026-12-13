@@ -102,6 +102,7 @@
     "services": ["Domestic worker recruitment", "Professional staffing", "Medical professionals", "Other services"],
     "message": "Details (optional)",
     "messagePlaceholder": "Please enter the details of your message",
+    "candidateBookingMessage": "I would like to inquire about booking candidate: {candidate}.",
     "submit": "Send message",
     "privacy": "We respect your privacy. Your information is protected and never shared.",
     "sending": "Sending...",
@@ -238,6 +239,9 @@
     "sectionLabel": "Our services",
     "featuresTitle": "Service benefits",
     "cta": "Browse profiles now",
+    "paginationLabel": "Service pages",
+    "previous": "Previous page",
+    "next": "Next page",
     "domestic": {
       "title": "Domestic workers",
       "description": "We help you choose domestic workers for your family's needs, with varied options and experience in recruitment procedures.",
@@ -470,7 +474,8 @@
     "socialLabel": "Social media accounts",
     "copyright": "All rights reserved © {year} Razan Abdulfattah Sharaf Recruitment Office.",
     "privacy": "Privacy policy",
-    "terms": "Terms and conditions"
+    "terms": "Terms and conditions",
+    "contentUnavailable": "The terms and conditions are being prepared. Please contact us if you need information about our services."
   },
   "RecruitmentBanner": {
     "title": "We provide the best qualified talent across a range of fields",

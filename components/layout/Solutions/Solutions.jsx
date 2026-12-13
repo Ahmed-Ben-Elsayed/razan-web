@@ -1,20 +1,28 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Heart, House, KeyRound, Wrench } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  Heart,
+  House,
+  KeyRound,
+  Wrench,
+} from "lucide-react";
 import { ScrollReveal } from "../../shared/ScrollMotion";
+import { GetSolutions } from "@/apiServices/solutions";
 
-const solutionImages = ["/hero/1.png", "/hero/2.png", "/hero/3.png", "/hero/4.png"];
+const solutionIcons = {
+  "domestic-workers": House,
+  "elderly-and-child-care": Heart,
+  "professional-workers": Wrench,
+  "transport-and-rental": KeyRound,
+  "business-staffing": BriefcaseBusiness,
+};
 
 export async function Solutions() {
   const t = await getTranslations("Solutions");
   const locale = await getLocale();
-  const solutions = [
-    { title: t("domesticTitle"), description: t("domesticDescription"), icon: House },
-    { title: t("careTitle"), description: t("careDescription"), icon: Heart },
-    { title: t("professionalTitle"), description: t("professionalDescription"), icon: Wrench },
-    { title: t("drivingTitle"), description: t("drivingDescription"), icon: KeyRound },
-  ];
+  const solutions = await GetSolutions({ locale });
 
   return (
     <section
@@ -26,17 +34,17 @@ export async function Solutions() {
       <div className="mx-auto grid w-full max-w-7xl px-7 mb-30 items-center gap-10 lg:grid-cols-2 lg:gap-16" dir={locale === "ar" ? "ltr" : "rtl"}>
         <div className=" grid order-2 lg:order-1 grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-4" aria-label={t("cardsLabel")}>
           {solutions.map((solution, index) => {
-            const Icon = solution.icon;
+            const Icon = solutionIcons[solution.slug] || BriefcaseBusiness;
 
             return (
-            <ScrollReveal key={solution.title} delay={index * 0.08}>
+            <ScrollReveal key={solution.id} delay={index * 0.08}>
             <article
               className={`h-full overflow-hidden rounded-lg border border-[#eee9e5] bg-white shadow-sm ${index % 2 === 0 ? "mt-2" : ""}`}
               dir={locale === "ar" ? "rtl" : "ltr"}
             >
               <div className="relative h-50 sm:h-35">
                 <Image
-                  src={solutionImages[index]}
+                  src={solution.image}
                   alt={solution.title}
                   fill
                   sizes="(min-width: 1024px) 18vw, (min-width: 640px) 42vw, 45vw"
@@ -57,7 +65,7 @@ export async function Solutions() {
                   {solution.description}
                 </p>
                 <Link
-                  href="/contact"
+                  href={`/services/${solution.slug}`}
                   className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#73583e] hover:text-[#4b3828] sm:text-xs"
                 >
                   {t("learnMore")}

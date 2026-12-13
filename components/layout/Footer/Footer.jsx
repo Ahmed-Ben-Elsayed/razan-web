@@ -12,7 +12,11 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
-import { GetFooter, GetFooterCountries } from "../../../src/apiServices/footer";
+import {
+  GetFooter,
+  GetFooterCountries,
+  GetFooterServices,
+} from "../../../src/apiServices/footer";
 import { GetContactData } from "../../../src/apiServices/contact";
 
 const aboutLinks = [
@@ -35,10 +39,11 @@ function FooterLink({ href, children }) {
 export async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
-  const [footer, contact, countryLinks] = await Promise.all([
+  const [footer, contact, countryLinks, serviceLinks] = await Promise.all([
     GetFooter({ locale }),
     GetContactData({ locale }),
     GetFooterCountries({ locale }),
+    GetFooterServices({ locale }),
   ]);
 
   if (!footer || footer.isPublished === false) return null;
@@ -98,12 +103,21 @@ export async function Footer() {
         <h2 id="footer-title" className="sr-only">{t("title")}</h2>
 
         <ScrollReveal className="w-full">
-        <div className="grid grid-cols-2 gap-x-7 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:gap-x-14">
+        <div className="grid grid-cols-2 gap-x-7 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-14">
           <div>
             <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("countriesTitle")}</h3>
             <div className="flex flex-col items-start gap-1.5">
               {countryLinks.map((country) => (
                 <FooterLink href={country.href} key={`${country.href}-${country.label}`}>{country.label}</FooterLink>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-white sm:text-base">{t("servicesTitle")}</h3>
+            <div className="flex flex-col items-start gap-1.5">
+              {serviceLinks.map((service) => (
+                <FooterLink href={service.href} key={service.id}>{service.label}</FooterLink>
               ))}
             </div>
           </div>
@@ -203,9 +217,7 @@ export async function Footer() {
             {footer?.privacyPolicyAr || footer?.privacyPolicyEn ? (
               <Link href="/privacy-policy">{t("privacy")}</Link>
             ) : null}
-            {footer?.termsContentAr || footer?.termsContentEn ? (
-              <Link href="/terms">{t("terms")}</Link>
-            ) : null}
+            <Link href="/terms">{t("terms")}</Link>
           </div>
         </div>
         </ScrollReveal>

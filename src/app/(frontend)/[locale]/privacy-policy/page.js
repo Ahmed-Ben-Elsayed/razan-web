@@ -17,6 +17,7 @@ export default async function PrivacyPolicyPage() {
       locale={locale}
       title={t("privacy")}
       content={locale === "ar" ? footer?.privacyPolicyAr : footer?.privacyPolicyEn}
+      emptyMessage={t("contentUnavailable")}
     />
   );
 }

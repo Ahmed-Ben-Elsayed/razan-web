@@ -1,25 +1,14 @@
 "use client";
 
-import { useActionState, useMemo } from "react";
+import { useActionState } from "react";
 import { Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
-import { getCountries, getCountryCallingCode } from "libphonenumber-js";
 import { sendContactMessage } from "@/app/actions/contactMessages";
 
-export function ContactContent({ locale, content }) {
+export function ContactContent({ locale, content, phoneCountries }) {
   const [submission, formAction, isPending] = useActionState(
     sendContactMessage,
     { status: "idle" },
   );
-  const phoneCountries = useMemo(() => {
-    const regionNames = new Intl.DisplayNames([locale], { type: "region" });
-    return getCountries()
-      .map((country) => ({
-        country,
-        name: regionNames.of(country) || country,
-        callingCode: getCountryCallingCode(country),
-      }))
-      .sort((first, second) => first.name.localeCompare(second.name, locale));
-  }, [locale]);
 
   return (
     <section className="bg-[#fcf9f7] px-4 pb-12 pt-2 sm:px-6 lg:px-15" dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -106,13 +95,13 @@ export function ContactContent({ locale, content }) {
               </div>
             </Field>
             <Field label={content.service} required>
-              <select required name="service" defaultValue="" className="w-full rounded-md border border-[#eee9e5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#b99b72]">
+              <select required name="service" defaultValue={content.selectedService} className="w-full rounded-md border border-[#eee9e5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#b99b72]">
                 <option value="" disabled>{content.servicePlaceholder}</option>
                 {content.services.map((service) => <option key={service} value={service}>{service}</option>)}
               </select>
             </Field>
             <Field label={content.message} className="sm:col-span-2">
-              <textarea name="message" maxLength={5000} placeholder={content.messagePlaceholder} className="min-h-28 w-full resize-y rounded-md border border-[#eee9e5] px-3 py-3 text-xs outline-none focus:border-[#b99b72]" />
+              <textarea name="message" defaultValue={content.initialMessage} maxLength={5000} placeholder={content.messagePlaceholder} className="min-h-28 w-full resize-y rounded-md border border-[#eee9e5] px-3 py-3 text-xs outline-none focus:border-[#b99b72]" />
             </Field>
             <div className="flex flex-col items-start gap-2 sm:col-span-2 sm:items-end">
               <button disabled={isPending} type="submit" className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white hover:bg-[#5f4833] disabled:cursor-not-allowed disabled:opacity-60">
