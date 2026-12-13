@@ -74,3 +74,13 @@ export const GetCountries = async ({ locale = "ar", homeOnly = false } = {}) => 
     };
   });
 };
+
+export const GetCountriesCount = async () => {
+  const payload = await getPayload({ config });
+  const result = await payload.count({
+    collection: "countries",
+    where: { isActive: { equals: true } },
+  });
+
+  return result.totalDocs;
+};

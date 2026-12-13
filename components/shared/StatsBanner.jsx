@@ -1,5 +1,6 @@
 import { BadgeCheck, ShieldCheck, Zap } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { GetCountriesCount } from "@/apiServices/countries";
 import { AnimatedCounter, ScrollReveal } from "./ScrollMotion";
 
 const statItems = [
@@ -11,6 +12,10 @@ const statItems = [
 export async function StatsBanner() {
   const t = await getTranslations("Stats");
   const locale = await getLocale();
+  const countryCount = await GetCountriesCount();
+  const stats = statItems.map((item) =>
+    item.label === "countries" ? { ...item, target: countryCount } : item,
+  );
 
   return (
     <section className="px-8  mb-20 sm:px-13 lg:px-15" aria-label={t("sectionLabel")}>
@@ -19,7 +24,7 @@ export async function StatsBanner() {
         style={{ backgroundImage: "url('/shared/Container.svg')" }}
         dir={locale === "ar" ? "rtl" : "ltr"}
       >
-        {statItems.map(({ target, prefix, suffix, label, icon: Icon, color }, index) => (
+        {stats.map(({ target, prefix, suffix, label, icon: Icon, color }, index) => (
           <ScrollReveal key={label} delay={index * 0.1} className="text-center" >
           <div className="text-center" dir={locale === "ar" ? "rtl" : "ltr"}>
             <div className={`flex items-center justify-center gap-1.5 text-base font-bold sm:text-3xl ${color}`}>
