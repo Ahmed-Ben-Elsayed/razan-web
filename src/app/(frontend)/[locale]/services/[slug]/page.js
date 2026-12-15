@@ -7,6 +7,7 @@ import { Customers } from "../../../../../../components/layout/Customers/Custome
 import { RecruitmentBanner } from "../../../../../../components/shared/RecruitmentBanner";
 import { Comments } from "../../../../../../components/layout/Comments/Comments";
 import { Blog } from "../../../../../../components/layout/Blog/Blog";
+import { CountriesData } from "../../../../../../components/layout/Countries/CountriesData";
 import Candidates from "../../../../../../components/layout/Services/Candidates/Candidates";
 import { Link } from "@/i18n/navigation";
 import { ChevronLeft } from "lucide-react";
@@ -35,11 +36,23 @@ const page = async ({ params }) => {
     return null;
   });
   if (!service) notFound();
-  const [candidateData, candidateFilterOptions] = await Promise.all([
-    GetCandidatesByService({ slug: serviceId, locale }),
-    GetCandidateFilterOptions({ slug: serviceId, locale }),
-  ]);
+  const [candidateData, candidateFilterOptions] = service.includeCandidates
+    ? await Promise.all([
+        GetCandidatesByService({ slug: serviceId, locale }),
+        GetCandidateFilterOptions({ slug: serviceId, locale }),
+      ])
+    : [null, null];
    const commentsT = await getTranslations("Comments");
+   const countriesT = await getTranslations("Countries");
+   const countriesIntroT = await getTranslations("CountriesIntro");
+   const countriesContent = {
+     chooseCountry: countriesT("chooseCountry"),
+     jobsTitle: countriesT("jobsTitle"),
+     galleryTitle: countriesT("galleryTitle"),
+     emptyState: countriesT("emptyState"),
+     primaryCta: countriesIntroT("primaryCta"),
+     secondaryCta: countriesIntroT("secondaryCta"),
+   };
   const commentsContent = {
     title: commentsT("title"),
     description: commentsT("description"),
@@ -69,13 +82,23 @@ const page = async ({ params }) => {
       />
       <StatsBanner />
       <ServicesDetails locale={locale} service={service} />
-      <Candidates
-        slug={serviceId}
-        locale={locale}
-        initialCandidates={candidateData.docs}
-        initialPagination={candidateData}
-        filterOptions={candidateFilterOptions}
-      />
+      {service.showCountries ? (
+        <CountriesData
+          locale={locale}
+          content={countriesContent}
+          mode="catalog"
+          showCandidates={false}
+        />
+      ) : null}
+      {service.includeCandidates ? (
+        <Candidates
+          slug={serviceId}
+          locale={locale}
+          initialCandidates={candidateData.docs}
+          initialPagination={candidateData}
+          filterOptions={candidateFilterOptions}
+        />
+      ) : null}
       <Customers />
       <RecruitmentBanner />
       <Comments locale={locale} content={commentsContent} />

@@ -4,11 +4,15 @@ import { Link } from "@/i18n/navigation";
 import MobileNavigation from "./MobileNavigation";
 import DesktopNavigation from "./DesktopNavigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { GetCountries } from "@/apiServices/countries";
+import { GetServices } from "@/apiServices/services";
 
 const links = [
   { key: "home", href: "/" },
   { key: "services", href: "/services" },
   { key: "countries", href: "/countries" },
+  { key: "customerService", href: "/customer-service" },
+  { key: "feedback", href: "/feedback" },
   { key: "about", href: "/about" },
   { key: "faq", href: "/faq" },
   { key: "blog", href: "/blog" },
@@ -18,7 +22,20 @@ export async function Navbar() {
   const locale = await getLocale();
   const t = await getTranslations("Nav");
   const tHome = await getTranslations("HomePage");
-  const nextLocale = locale === "ar" ? "en" : "ar";
+  const [countryData, serviceData] = await Promise.all([
+    GetCountries({ locale }),
+    GetServices({ locale }),
+  ]);
+  const countries = countryData.map((country) => ({
+    id: country.id,
+    label: country.name,
+    href: `/countries?country=${encodeURIComponent(country.id)}#country-details`,
+  }));
+  const services = serviceData.map((service) => ({
+    id: service.id,
+    label: service.title,
+    href: `/services/${encodeURIComponent(service.slug)}`,
+  }));
   const mobileLinks = links.map(({ key, href }) => ({
     key,
     href,
@@ -41,11 +58,12 @@ export async function Navbar() {
 
       <DesktopNavigation
         links={mobileLinks}
+        countries={countries}
         ariaLabel={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
       />
         </div>
 
-      <div className="hidden shrink-0 items-center gap-3 min-[900px]:flex" dir="ltr">
+      <div className="hidden shrink-0 items-center gap-3 min-[1200px]:flex" dir="ltr">
         <Link
           href="/contact"
           className="inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-[#705234] px-5 text-[11px] font-semibold text-white hover:bg-[#5f452b]"
@@ -56,7 +74,7 @@ export async function Navbar() {
         <LanguageSwitcher locale={locale} label={tHome("switchLanguage")} />
       </div>
 
-      <div className="flex items-center gap-3 min-[900px]:hidden">
+      <div className="flex items-center gap-3 min-[1200px]:hidden">
         <LanguageSwitcher locale={locale} label={tHome("switchLanguage")} compact />
         <MobileNavigation
           links={mobileLinks}
@@ -66,6 +84,8 @@ export async function Navbar() {
           openMenuLabel={t("openMenu")}
           closeMenuLabel={t("closeMenu")}
           locale={locale}
+          countries={countries}
+          services={services}
         />
       </div>
     </header>

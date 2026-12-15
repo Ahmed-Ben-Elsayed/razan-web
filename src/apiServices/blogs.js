@@ -138,7 +138,6 @@ export const getBlogPosts = async (
   {
     limit = 9,
     page = 1,
-    homeOnly = false,
     search = "",
     categoryId = "",
     excludeFeatured = false,
@@ -152,9 +151,6 @@ export const getBlogPosts = async (
   }
   if (!Number.isInteger(page) || page < 1) {
     throw new RangeError("Blog page must be a positive integer.");
-  }
-  if (typeof homeOnly !== "boolean") {
-    throw new TypeError("Blog home filter must be a boolean.");
   }
   if (typeof search !== "string" || typeof categoryId !== "string") {
     throw new TypeError("Blog search and category filters must be strings.");
@@ -178,9 +174,6 @@ export const getBlogPosts = async (
   if (categoryId) {
     where.push({ category: { equals: categoryId } });
   }
-  if (homeOnly) {
-    where.push({ showInHome: { equals: true } });
-  }
   if (excludeFeatured) {
     where.push({ isFeature: { not_equals: true } });
   }
@@ -191,13 +184,13 @@ export const getBlogPosts = async (
     depth: 1,
     limit,
     page,
-    pagination: !homeOnly,
+    pagination: true,
     sort: "-createdAt",
     ...(where.length ? { where: { and: where } } : {}),
   });
 
   const maxPage = Math.max(1, result.totalPages || 1);
-  if (!homeOnly && page > maxPage) {
+  if (page > maxPage) {
     result = await payload.find({
       collection: "blog",
       depth: 1,

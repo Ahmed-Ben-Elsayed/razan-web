@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
   CalendarDays,
   Check,
@@ -13,6 +13,39 @@ import {
 } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
+
+function BlogResultsSkeleton({ showFeatured }) {
+  return (
+    <div className="mt-6 animate-pulse space-y-5" aria-hidden="true">
+      {showFeatured ? (
+        <div className="grid overflow-hidden rounded-xl border border-[#eee9e5] bg-white p-3 sm:min-h-[287px] sm:grid-cols-[34%_minmax(0,1fr)] sm:gap-5 sm:p-4">
+          <div className="aspect-[1.25] rounded-lg bg-[#eee9e5] sm:min-h-[255px]" />
+          <div className="flex flex-col justify-center gap-4 py-3 sm:px-2">
+            <div className="h-8 w-28 rounded-full bg-[#eee9e5]" />
+            <div className="h-6 w-4/5 rounded bg-[#eee9e5]" />
+            <div className="h-4 w-full rounded bg-[#eee9e5]" />
+            <div className="h-4 w-3/4 rounded bg-[#eee9e5]" />
+            <div className="mt-4 h-4 w-1/3 rounded bg-[#eee9e5]" />
+          </div>
+        </div>
+      ) : null}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div
+            key={index}
+            className="overflow-hidden rounded-xl border border-[#eee9e5] bg-white p-3"
+          >
+            <div className="aspect-[1.25] rounded-lg bg-[#eee9e5]" />
+            <div className="mt-4 h-5 w-4/5 rounded bg-[#eee9e5]" />
+            <div className="mt-3 h-4 w-full rounded bg-[#eee9e5]" />
+            <div className="mt-2 h-4 w-2/3 rounded bg-[#eee9e5]" />
+            <div className="mt-5 h-4 w-1/2 rounded bg-[#eee9e5]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function BlogPageContent({
   locale,
@@ -29,6 +62,7 @@ export function BlogPageContent({
     activeCategory || "all",
   );
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const categoryFilterRef = useRef(null);
   const categoryMenuRef = useRef(null);
   const isRtl = locale === "ar";
@@ -50,8 +84,10 @@ export function BlogPageContent({
     }
     if (nextPage > 1) params.set("page", String(nextPage));
     const queryString = params.toString();
-    router[method](queryString ? `${pathname}?${queryString}` : pathname, {
-      scroll: false,
+    startTransition(() => {
+      router[method](queryString ? `${pathname}?${queryString}` : pathname, {
+        scroll: false,
+      });
     });
   }
 
@@ -76,8 +112,10 @@ export function BlogPageContent({
     }
     const queryString = params.toString();
     const timer = setTimeout(() => {
-      router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
-        scroll: false,
+      startTransition(() => {
+        router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+          scroll: false,
+        });
       });
     }, 350);
     return () => clearTimeout(timer);
@@ -96,7 +134,7 @@ export function BlogPageContent({
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, [isCategoryMenuOpen]);
 
-  const showFeaturedArticle = Boolean(featuredArticle) && page === 1;
+  const showFeaturedArticle = Boolean(featuredArticle);
 
   function handleCategoryKeyDown(event) {
     const options = Array.from(
@@ -139,6 +177,7 @@ export function BlogPageContent({
     <section
       id="blog-articles"
       aria-labelledby="blog-articles-title"
+      aria-busy={isPending}
       className="mb-24 bg-[#fcfaf8] px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12"
       dir={isRtl ? "rtl" : "ltr"}
     >
@@ -244,7 +283,9 @@ export function BlogPageContent({
         </div>
         </ScrollReveal>
 
-        {articles.length > 0 || showFeaturedArticle ? (
+        {isPending ? (
+          <BlogResultsSkeleton showFeatured={showFeaturedArticle} />
+        ) : articles.length > 0 || showFeaturedArticle ? (
           <div className="mt-6 space-y-5">
             {showFeaturedArticle && featuredArticle ? (
               <ScrollReveal delay={0.05}>
@@ -382,6 +423,7 @@ export function BlogPageContent({
           >
             <Link
               href={getPageHref(page - 1)}
+              scroll={false}
               aria-label={content.previousPage}
               aria-disabled={page === 1}
               onClick={(event) => {
@@ -397,6 +439,7 @@ export function BlogPageContent({
                 <Link
                   key={pageNumber}
                   href={getPageHref(pageNumber)}
+                  scroll={false}
                   aria-current={page === pageNumber ? "page" : undefined}
                   className={`inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xs ${
                     page === pageNumber
@@ -414,6 +457,7 @@ export function BlogPageContent({
                   ? getPageHref(page)
                   : getPageHref(page + 1)
               }
+              scroll={false}
               aria-label={content.nextPage}
               aria-disabled={page === totalPages}
               onClick={(event) => {

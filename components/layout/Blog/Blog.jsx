@@ -9,8 +9,7 @@ export async function Blog() {
   const locale = await getLocale();
   const t = await getTranslations("Blog");
   const { articles } = await getBlogPosts(locale, {
-    limit: 1000,
-    homeOnly: true,
+    limit: 3,
   });
 
   return (

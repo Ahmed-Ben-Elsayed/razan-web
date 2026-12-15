@@ -1,4 +1,7 @@
-import { GetCandidatesByService } from "@/apiServices/candidates";
+import {
+  GetCandidatesByCountry,
+  GetCandidatesByService,
+} from "@/apiServices/candidates";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +21,7 @@ const getTextFilter = (params, key) =>
 export async function GET(request) {
   const params = new URL(request.url).searchParams;
   const slug = getTextFilter(params, "slug");
+  const countryId = getTextFilter(params, "countryId");
   const locale = params.get("locale") || "ar";
   const page = parseInteger(params, "page", 1, 1, 10000);
   const minAge = parseInteger(params, "minAge", 20, 18, 100);
@@ -27,7 +31,7 @@ export async function GET(request) {
   const religion = params.get("religion") || "";
 
   if (
-    !slug ||
+    (Boolean(slug) === Boolean(countryId)) ||
     (locale !== "ar" && locale !== "en") ||
     page === null ||
     minAge === null ||
@@ -41,22 +45,36 @@ export async function GET(request) {
     return Response.json({ error: "Invalid candidate search parameters." }, { status: 400 });
   }
 
-  const result = await GetCandidatesByService({
-    slug,
-    locale,
-    page,
-    filters: {
-      profession: getTextFilter(params, "profession"),
-      professionSearch: getTextFilter(params, "professionSearch"),
-      nationality: getTextFilter(params, "nationality"),
-      nationalitySearch: getTextFilter(params, "nationalitySearch"),
-      religion,
-      minAge,
-      maxAge,
-      minExperience,
-      maxExperience,
-    },
-  });
+  const result = countryId
+    ? await GetCandidatesByCountry({
+        countryId,
+        locale,
+        page,
+        filters: {
+          profession: getTextFilter(params, "profession"),
+          professionSearch: getTextFilter(params, "professionSearch"),
+          serviceId: getTextFilter(params, "serviceId"),
+          religion,
+          minAge,
+          maxAge,
+          minExperience,
+          maxExperience,
+        },
+      })
+    : await GetCandidatesByService({
+        slug,
+        locale,
+        page,
+        filters: {
+          profession: getTextFilter(params, "profession"),
+          nationality: getTextFilter(params, "nationality"),
+          religion,
+          minAge,
+          maxAge,
+          minExperience,
+          maxExperience,
+        },
+      });
 
   return Response.json(result, {
     headers: { "Cache-Control": "no-store" },

@@ -38,7 +38,6 @@ export default async function BlogRoutePage({ searchParams }) {
       : 1;
   const page =
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const showFeatured = !search && !categoryId;
   const [{ articles, page: actualPage, totalPages, totalDocs }, featuredArticle] =
     await Promise.all([
       getBlogPosts(locale, {
@@ -46,11 +45,9 @@ export default async function BlogRoutePage({ searchParams }) {
         page,
         search,
         categoryId,
-        excludeFeatured: showFeatured,
+        excludeFeatured: true,
       }),
-      showFeatured && page === 1
-        ? getFeaturedBlogPost(locale)
-        : Promise.resolve(null),
+      getFeaturedBlogPost(locale),
     ]);
   const content = {
     title: pageT("title"),

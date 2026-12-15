@@ -6,6 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "./ScrollMotion";
+import Candidates from "../layout/Services/Candidates/Candidates";
 
 function CountryImage({ src, alt, className, ...props }) {
   if (!src) return null;
@@ -26,6 +27,7 @@ export function CountryDetails({
   locale,
   content,
   selectedCountryId,
+  showCandidates = true,
 }) {
   const shouldReduceMotion = useReducedMotion();
   const requestedCountry = countries.find(
@@ -177,7 +179,7 @@ export function CountryDetails({
                         <ChevronLeft size={15} aria-hidden="true"  className={`${locale==='en' ? 'rotate-180' : ''}`}/>
                       </Link>
                       <Link
-                        href="/about"
+                        href="#country-details"
                         className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1 text-xs font-semibold text-[#73583e] hover:text-[#4b3828]"
                       >
                         {content.secondaryCta}
@@ -191,6 +193,13 @@ export function CountryDetails({
           </>
         )}
       </div>
+      {showCandidates && selectedCountry ? (
+        <Candidates
+          key={selectedCountry.id}
+          countryId={selectedCountry.id}
+          locale={locale}
+        />
+      ) : null}
     </section>
   );
 }

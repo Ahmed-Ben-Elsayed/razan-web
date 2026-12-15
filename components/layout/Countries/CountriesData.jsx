@@ -7,6 +7,7 @@ export async function CountriesData({
   content,
   mode = "home",
   selectedCountryId,
+  showCandidates = true,
 }) {
   const countries = await GetCountries({
     locale,
@@ -21,6 +22,7 @@ export async function CountriesData({
         content={content}
         countries={countries}
         selectedCountryId={selectedCountryId}
+        showCandidates={showCandidates}
       />
     );
   }

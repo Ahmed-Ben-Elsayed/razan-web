@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isPathActive } from "./navigation";
+import CountryDropdown from "./CountryDropdown";
+import ServiceDropdown from "./ServiceDropdown";
 
 export default function MobileNavigation({
   links,
@@ -14,10 +17,13 @@ export default function MobileNavigation({
   openMenuLabel,
   closeMenuLabel,
   locale,
+  countries,
+  services,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const navigationRef = useRef(null);
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -58,13 +64,18 @@ export default function MobileNavigation({
           height={isOpen ? 20 : 28}
         />
       </button>
-      {isOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label={menuTitle}
-          dir={locale === "ar" ? "rtl" : "ltr"}
-          className="fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col overflow-y-auto bg-white px-4 pb-6 pt-6 text-[#171411] sm:px-6"
-        >
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label={menuTitle}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
+            className="fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col overflow-y-auto bg-white px-4 pb-6 pt-6 text-[#171411] sm:px-6"
+          >
           <div className="mb-4 flex items-start justify-between border-b border-[#eee9e5] pb-4">
             <div className="text-start">
               <p className="text-base font-bold">{menuTitle}</p>
@@ -82,6 +93,31 @@ export default function MobileNavigation({
           <div className="flex flex-1 flex-col gap-2">
             {links.map(({ key, href, label }) => {
               const isActive = isPathActive(href, pathname);
+              if (key === "countries") {
+                return (
+                  <CountryDropdown
+                    key={key}
+                    label={label}
+                    pageHref={href}
+                    countries={countries}
+                    isActive={isActive}
+                    variant="mobile"
+                    onSelect={() => setIsOpen(false)}
+                  />
+                );
+              }
+              if (key === "services" && services.length > 0) {
+                return (
+                  <ServiceDropdown
+                    key={key}
+                    label={label}
+                    pageHref={href}
+                    services={services}
+                    isActive={isActive}
+                    onSelect={() => setIsOpen(false)}
+                  />
+                );
+              }
 
               return (
                 <Link
@@ -105,8 +141,9 @@ export default function MobileNavigation({
             <span>{contactLabel}</span>
             <Image src="/nav/send-email.svg" alt="" width={15} height={15} />
           </Link>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

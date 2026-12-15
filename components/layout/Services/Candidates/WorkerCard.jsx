@@ -9,8 +9,6 @@ import {
   Car,
   ChevronLeft,
   ChevronRight,
-  Download,
-  Eye,
   Globe2,
   HardHat,
   HeartHandshake,
@@ -41,18 +39,6 @@ const getSafeVideoUrl = (value) => {
       : "";
   } catch {
     return "";
-  }
-};
-
-const getDownloadUrl = (value) => {
-  try {
-    const url = new URL(value);
-    if (url.hostname.endsWith(".blob.vercel-storage.com")) {
-      url.searchParams.set("download", "1");
-    }
-    return url.href;
-  } catch {
-    return value;
   }
 };
 
@@ -100,7 +86,6 @@ export default function WorkerCard({ worker, locale }) {
     worker.serviceName || (english ? "Service" : "الخدمة");
   const videoUrl = getSafeVideoUrl(worker.videoUrl);
   const videoEmbedUrl = videoUrl ? getVideoEmbedUrl(videoUrl) : "";
-  const cvDownloadUrl = worker.cvUrl ? getDownloadUrl(worker.cvUrl) : "";
   const bookingQuery = new URLSearchParams();
   if (worker.name) bookingQuery.set("candidate", worker.name.slice(0, 120));
   if (worker.job) bookingQuery.set("job", worker.job.slice(0, 120));
@@ -330,35 +315,14 @@ export default function WorkerCard({ worker, locale }) {
               )}
             </div>
           ) : null}
-          <div
-            className="mt-3 flex items-center justify-between gap-3 border-t border-[#f1eeea] pt-3"
-            dir="ltr"
-          >
-            {worker.cvUrl ? (
-              <>
-                <a
-                  href={cvDownloadUrl}
-                  download={worker.cvFilename || true}
-                  className="inline-flex cursor-pointer items-center gap-1 font-bold text-[#765a3e]"
-                >
-                  <Download size={14} />
-                  {english ? "Download CV" : "تنزيل السيرة الذاتية"}
-                </a>
-                <a
-                  href={worker.cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex cursor-pointer items-center gap-1 font-bold text-[#765a3e]"
-                >
-                  <Eye size={14} />
-                  {english ? "View CV" : "عرض السيرة الذاتية"}
-                </a>
-              </>
-            ) : (
-              <span className="text-[#85817b]" dir={english ? "ltr" : "rtl"}>
-                {english ? "No CV available" : "لا توجد سيرة ذاتية"}
-              </span>
-            )}
+          <div className="mt-3 flex justify-end border-t border-[#f1eeea] pt-3">
+            <Link
+              href={bookingHref}
+              className="inline-flex cursor-pointer items-center gap-1 font-bold text-[#765a3e] hover:text-[#4b3828]"
+            >
+              {english ? "Contact us" : "تواصل معنا"}
+              <ChevronLeft size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

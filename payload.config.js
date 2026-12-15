@@ -167,7 +167,16 @@ export default buildConfig({
       admin: {
         useAsTitle: "titleAr",
         listSearchableFields: ["titleAr", "titleEn", "slug"],
-        defaultColumns: ["titleAr", "titleEn", "slug", "order", "isPublished", "showInFooter"],
+        defaultColumns: [
+          "titleAr",
+          "titleEn",
+          "slug",
+          "order",
+          "includeCandidates",
+          "showCountries",
+          "isPublished",
+          "showInFooter",
+        ],
         defaultSort: "order",
       },
       access: {
@@ -209,12 +218,7 @@ export default buildConfig({
           required: true,
           unique: true,
           label: { ar: "رابط الخدمة", en: "Service slug" },
-          admin: {
-            placeholder: {
-              ar: "مثال: domestic-workers",
-              en: "Example: domestic-workers",
-            },
-          },
+          admin: { hidden: true },
         },
         {
           name: "descriptionAr",
@@ -419,6 +423,30 @@ export default buildConfig({
           label: { ar: "ترتيب العرض", en: "Display order" },
         },
         {
+          name: "includeCandidates",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "يضم مرشحين", en: "Includes candidates" },
+          admin: {
+            description: {
+              ar: "فعّل هذا الخيار لعرض المرشحين المرتبطين بالخدمة.",
+              en: "Enable to show candidates associated with this service.",
+            },
+          },
+        },
+        {
+          name: "showCountries",
+          type: "checkbox",
+          defaultValue: false,
+          label: { ar: "عرض قوالب الدول", en: "Show country templates" },
+          admin: {
+            description: {
+              ar: "يعرض قوالب الدول داخل صفحة هذه الخدمة بدلًا من قائمة المرشحين.",
+              en: "Show country templates on this service page instead of candidate listings.",
+            },
+          },
+        },
+        {
           name: "isPublished",
           type: "checkbox",
           defaultValue: true,
@@ -432,6 +460,18 @@ export default buildConfig({
         },
       ],
       hooks: {
+        beforeValidate: [
+          ({ data, originalDoc }) => {
+            if (!data) return data;
+
+            const titleEn = data.titleEn ?? originalDoc?.titleEn;
+            if (typeof titleEn === "string" && titleEn.trim()) {
+              data.slug = createSlug(titleEn);
+            }
+
+            return data;
+          },
+        ],
         beforeChange: [
           ({ data }) => {
             if (typeof data?.slug === "string") {
@@ -1199,7 +1239,7 @@ export default buildConfig({
       },
       admin: {
         useAsTitle: "nameAr",
-        listSearchableFields: ["nameAr", "nameEn", "jobAr", "jobEn", "nationalityAr", "nationalityEn"],
+        listSearchableFields: ["nameAr", "nameEn", "jobAr", "jobEn"],
         defaultColumns: ["nameAr", "nameEn", "jobAr", "country", "service", "isPublished", "order"],
         defaultSort: "order",
       },
@@ -1276,11 +1316,12 @@ export default buildConfig({
           name: "country",
           type: "relationship",
           relationTo: "countries",
+          required: true,
           label: { ar: "الدولة", en: "Country" },
           admin: {
             description: {
-              ar: "اختر دولة المرشح.",
-              en: "Choose the candidate's country.",
+              ar: "اختر جنسية المرشح من الدول المسجلة؛ الاسم المعروض بالموقع يتغير حسب اللغة.",
+              en: "Select the candidate's nationality from the available countries; its displayed name follows the site language.",
             },
           },
         },
@@ -1289,24 +1330,14 @@ export default buildConfig({
           type: "text",
           required: true,
           label: { ar: "الجنسية بالعربية", en: "Nationality (Arabic)" },
-          admin: {
-            placeholder: {
-              ar: "مثال: إثيوبي",
-              en: "Example: Ethiopian",
-            },
-          },
+          admin: { hidden: true },
         },
         {
           name: "nationalityEn",
           type: "text",
           required: true,
           label: { ar: "الجنسية بالإنجليزية", en: "Nationality (English)" },
-          admin: {
-            placeholder: {
-              ar: "Example: Ethiopian",
-              en: "Example: Ethiopian",
-            },
-          },
+          admin: { hidden: true },
         },
         {
           name: "religion",
@@ -1495,6 +1526,40 @@ export default buildConfig({
           label: { ar: "منشور", en: "Published" },
         },
       ],
+      hooks: {
+        beforeValidate: [
+          async ({ data, originalDoc, req }) => {
+            const countryRelation = data?.country ?? originalDoc?.country;
+            const countryId =
+              countryRelation && typeof countryRelation === "object"
+                ? countryRelation.id
+                : countryRelation;
+            if (countryId === null || countryId === undefined || countryId === "") {
+              return data;
+            }
+
+            const country = await req.payload.findByID({
+              collection: "countries",
+              id: countryId,
+              depth: 0,
+              locale: "all",
+              overrideAccess: true,
+              req,
+            });
+            const getLocalizedText = (value, locale) => {
+              if (typeof value === "string") return value;
+              if (!value || typeof value !== "object") return "";
+              return value[locale] || value.ar || value.en || "";
+            };
+
+            return {
+              ...data,
+              nationalityAr: getLocalizedText(country.nameAr, "ar"),
+              nationalityEn: getLocalizedText(country.nameEn, "en"),
+            };
+          },
+        ],
+      },
     },
     {
       slug: "category",
@@ -1566,7 +1631,6 @@ export default buildConfig({
           "slugEn",
           "category",
           "isFeature",
-          "showInHome",
           "createdAt",
         ],
       },
@@ -1676,12 +1740,6 @@ export default buildConfig({
           type: "checkbox",
           defaultValue: false,
           label: { ar: "مقال مميز", en: "Featured post" },
-        },
-        {
-          name: "showInHome",
-          type: "checkbox",
-          defaultValue: false,
-          label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
         },
         {
           name: "contentAr",

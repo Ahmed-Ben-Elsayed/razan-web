@@ -21,7 +21,7 @@ export default async function FeedbackPage() {
     getTranslations("FAQPage"),
     getTranslations("Footer"),
     GetContactData({ locale }),
-    getFaqs(1, "", true, locale),
+    getFaqs(1, "", false, locale),
     GetServices({ locale }).catch((error) => {
       console.error("Unable to load feedback services.", error);
       return [];

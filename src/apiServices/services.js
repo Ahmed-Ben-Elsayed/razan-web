@@ -22,6 +22,8 @@ const mapService = (service, locale) => {
       ? service.heroDescriptionAr
       : service.heroDescriptionEn,
     layout: service.layout || "four-image",
+    includeCandidates: service.includeCandidates === true,
+    showCountries: service.showCountries === true,
     gallery: (Array.isArray(service.gallery) ? service.gallery : [])
       .map((item) => ({
         url: getMediaUrl(item.image),

@@ -5,10 +5,11 @@
 }
 html{
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top:6rem;
 }
 body{
   background-color: #FDF9F6;
+  overflow-x: hidden;
 }
 ::-webkit-scrollbar{
   display: none;

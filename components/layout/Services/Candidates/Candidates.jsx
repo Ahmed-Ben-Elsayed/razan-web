@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import WorkerCard from "./WorkerCard";
 import RangeFilter from "./RangeFilter";
+import { usePathname } from "@/i18n/navigation";
 
 const EMPTY_PAGINATION = {
   page: 1,
@@ -64,6 +65,7 @@ function CandidateCardSkeleton() {
 
 export default function Candidates({
   slug,
+  countryId,
   locale = "ar",
   initialCandidates = [],
   initialPagination = EMPTY_PAGINATION,
@@ -72,27 +74,41 @@ export default function Candidates({
   const english = locale === "en";
   const shouldReduceMotion = useReducedMotion();
   const hasMountedRef = useRef(false);
+  const initialHasCandidates =
+    initialCandidates.length > 0 ||
+    initialPagination.totalDocs > 0 ||
+    Object.values(filterOptions).some(
+      (options) => Array.isArray(options) && options.length > 0,
+    );
   const [candidates, setCandidates] = useState(initialCandidates);
   const [pagination, setPagination] = useState(initialPagination);
+  const [availableFilterOptions, setAvailableFilterOptions] =
+    useState(filterOptions);
+  const [hasCandidates, setHasCandidates] = useState(initialHasCandidates);
   const [page, setPage] = useState(initialPagination.page || 1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(
+    Boolean(countryId) && !initialHasCandidates,
+  );
   const [loadError, setLoadError] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
   const [profession, setProfession] = useState("");
   const [nationality, setNationality] = useState("");
+  const [serviceId, setServiceId] = useState("");
   const [religion, setReligion] = useState("");
   const [professionSearch, setProfessionSearch] = useState("");
   const [nationalitySearch, setNationalitySearch] = useState("");
+  const [serviceSearch, setServiceSearch] = useState("");
   const [ageRange, setAgeRange] = useState([20, 70]);
   const [experienceRange, setExperienceRange] = useState([0, 20]);
   const [collapsed, setCollapsed] = useState({});
 
   useEffect(() => {
-    if (!slug) return undefined;
-    if (!hasMountedRef.current) {
+    if (!slug && !countryId) return undefined;
+    if (slug && !hasMountedRef.current) {
       hasMountedRef.current = true;
       return undefined;
     }
+    hasMountedRef.current = true;
 
     const controller = new AbortController();
     const timeoutId = setTimeout(async () => {
@@ -100,13 +116,13 @@ export default function Candidates({
       setLoadError(false);
 
       const params = new URLSearchParams({
-        slug,
+        ...(slug ? { slug } : { countryId }),
         locale,
         page: String(page),
         profession,
         professionSearch,
         nationality,
-        nationalitySearch,
+        serviceId,
         religion,
         minAge: String(ageRange[0]),
         maxAge: String(ageRange[1]),
@@ -129,6 +145,15 @@ export default function Candidates({
 
         setCandidates(result.docs);
         setPagination(result);
+        if (result.filterOptions) {
+          setAvailableFilterOptions(result.filterOptions);
+          setHasCandidates(
+            result.totalDocs > 0 ||
+              Object.values(result.filterOptions).some(
+                (options) => Array.isArray(options) && options.length > 0,
+              ),
+          );
+        }
         setPage(result.page || 1);
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -145,11 +170,13 @@ export default function Candidates({
     };
   }, [
     slug,
+    countryId,
     locale,
     page,
     profession,
     professionSearch,
     nationality,
+    serviceId,
     nationalitySearch,
     religion,
     ageRange,
@@ -160,16 +187,23 @@ export default function Candidates({
   const professionOptions = useMemo(
     () => [
       { value: "", label: english ? "All" : "الكل" },
-      ...filterOptions.professions.map((value) => ({ value, label: value })),
+      ...(availableFilterOptions.professions || []).map((value) => ({ value, label: value })),
     ],
-    [english, filterOptions.professions],
+    [english, availableFilterOptions.professions],
   );
   const nationalityOptions = useMemo(
     () => [
       { value: "", label: english ? "All" : "الكل" },
-      ...filterOptions.nationalities.map((value) => ({ value, label: value })),
+      ...(availableFilterOptions.nationalities || []),
     ],
-    [english, filterOptions.nationalities],
+    [english, availableFilterOptions.nationalities],
+  );
+  const serviceOptions = useMemo(
+    () => [
+      { value: "", label: english ? "All" : "الكل" },
+      ...(availableFilterOptions.services || []),
+    ],
+    [english, availableFilterOptions.services],
   );
 
   const updateFilter = (setter, value) => {
@@ -180,9 +214,11 @@ export default function Candidates({
   const resetFilters = () => {
     setProfession("");
     setNationality("");
+    setServiceId("");
     setReligion("");
     setProfessionSearch("");
     setNationalitySearch("");
+    setServiceSearch("");
     setAgeRange([20, 70]);
     setExperienceRange([0, 20]);
     setPage(1);
@@ -198,7 +234,17 @@ export default function Candidates({
       setSearch: setProfessionSearch,
       options: professionOptions,
     },
-    {
+    ...(countryId
+      ? [{
+          key: "service",
+          title: english ? "Service" : "الخدمة",
+          value: serviceId,
+          setValue: setServiceId,
+          search: serviceSearch,
+          setSearch: setServiceSearch,
+          options: serviceOptions,
+        }]
+      : [{
       key: "nationality",
       title: english ? "Nationality" : "الجنسية",
       value: nationality,
@@ -206,12 +252,14 @@ export default function Candidates({
       search: nationalitySearch,
       setSearch: setNationalitySearch,
       options: nationalityOptions,
-    },
+      }]),
   ];
+  const path = usePathname();
+  if (!hasCandidates && !loading && !loadError) return null;
 
   return (
     <section
-      className="mb-24 px-4 sm:px-6 lg:px-15"
+      className={`mb-24 px-4 sm:px-6 ${countryId ? "mt-10" : ""} ${path.includes("services") ? "lg:px-16" : "lg:px-0"}`}
       dir={english ? "ltr" : "rtl"}
     >
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">

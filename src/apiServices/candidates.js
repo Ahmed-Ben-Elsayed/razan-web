@@ -1,22 +1,23 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE = 10;
 
 const getMediaUrl = (media) =>
   media && typeof media === "object" && typeof media.url === "string"
     ? media.url
     : "";
 
-const getMediaFilename = (media) =>
-  media && typeof media === "object" && typeof media.filename === "string"
-    ? media.filename
-    : "";
-
 const getMediaMimeType = (media) =>
   media && typeof media === "object" && typeof media.mimeType === "string"
     ? media.mimeType
     : "";
+
+const getLocalizedValue = (value, locale) => {
+  if (typeof value === "string") return value;
+  if (!value || typeof value !== "object") return "";
+  return value[locale] || value.ar || value.en || "";
+};
 
 const getEmptyPage = (page = 1) => ({
   docs: [],
@@ -54,7 +55,6 @@ const getCandidateWhere = ({
 }) => {
   const isArabic = locale === "ar";
   const jobField = isArabic ? "jobAr" : "jobEn";
-  const nationalityField = isArabic ? "nationalityAr" : "nationalityEn";
   const clauses = [
     { isPublished: { equals: true } },
     { service: { equals: serviceId } },
@@ -66,13 +66,9 @@ const getCandidateWhere = ({
   if (filters.professionSearch) {
     clauses.push({ [jobField]: { contains: filters.professionSearch } });
   }
-  if (filters.nationality) {
-    clauses.push({ [nationalityField]: { equals: filters.nationality } });
-  }
-  if (filters.nationalitySearch) {
-    clauses.push({
-      [nationalityField]: { contains: filters.nationalitySearch },
-    });
+  const countryId = filters.countryId || filters.nationality;
+  if (countryId) {
+    clauses.push({ country: { equals: countryId } });
   }
   if (["muslim", "christian", "other"].includes(filters.religion)) {
     clauses.push({ religion: { equals: filters.religion } });
@@ -96,6 +92,10 @@ const mapCandidate = (candidate, locale) => {
     candidate.service && typeof candidate.service === "object"
       ? candidate.service
       : null;
+  const country =
+    candidate.country && typeof candidate.country === "object"
+      ? candidate.country
+      : null;
   const videoFileUrl = getMediaUrl(candidate.video);
   const videoLinkUrl =
     typeof candidate.videoUrl === "string" ? candidate.videoUrl : "";
@@ -109,9 +109,11 @@ const mapCandidate = (candidate, locale) => {
     id: String(candidate.id),
     name: isArabic ? candidate.nameAr || "" : candidate.nameEn || "",
     job: isArabic ? candidate.jobAr || "" : candidate.jobEn || "",
-    nationality: isArabic
-      ? candidate.nationalityAr || ""
-      : candidate.nationalityEn || "",
+    nationality: getLocalizedValue(
+      isArabic ? country?.nameAr : country?.nameEn,
+      locale,
+    ),
+    countryId: country ? String(country.id) : "",
     religion:
       candidate.religion === "muslim"
         ? isArabic
@@ -137,8 +139,6 @@ const mapCandidate = (candidate, locale) => {
     serviceName: isArabic ? service?.titleAr || "" : service?.titleEn || "",
     videoUrl,
     videoMimeType: usesVideoFile ? getMediaMimeType(candidate.video) : "",
-    cvUrl: getMediaUrl(candidate.cv),
-    cvFilename: getMediaFilename(candidate.cv),
   };
 };
 
@@ -155,7 +155,7 @@ export const GetCandidatesByService = async ({
 
   const payload = await getPayload({ config });
   const service = await getService(payload, slug);
-  if (!service) return getEmptyPage(page);
+  if (!service || service.includeCandidates !== true) return getEmptyPage(page);
 
   const result = await payload.find({
     collection: "candidates",
@@ -187,11 +187,13 @@ export const GetCandidateFilterOptions = async ({ slug, locale = "ar" } = {}) =>
 
   const payload = await getPayload({ config });
   const service = await getService(payload, slug);
-  if (!service) return { professions: [], nationalities: [] };
+  if (!service || service.includeCandidates !== true) {
+    return { professions: [], nationalities: [] };
+  }
 
   const result = await payload.find({
     collection: "candidates",
-    depth: 0,
+    depth: 1,
     locale,
     where: getCandidateWhere({
       serviceId: service.id,
@@ -203,27 +205,153 @@ export const GetCandidateFilterOptions = async ({ slug, locale = "ar" } = {}) =>
     select: {
       jobAr: true,
       jobEn: true,
-      nationalityAr: true,
-      nationalityEn: true,
+      country: true,
     },
   });
 
   const isArabic = locale === "ar";
   const uniqueSorted = (values) =>
-    [...new Set(values.filter(Boolean))].sort((a, b) =>
-      a.localeCompare(b, locale),
-    );
+    [...new Map(values.filter((value) => value.value && value.label).map((value) => [
+      value.value,
+      value,
+    ])).values()].sort((a, b) => a.label.localeCompare(b.label, locale));
 
   return {
-    professions: uniqueSorted(
-      result.docs.map((candidate) =>
-        isArabic ? candidate.jobAr : candidate.jobEn,
-      ),
-    ),
+    professions: [...new Set(
+      result.docs
+        .map((candidate) => (isArabic ? candidate.jobAr : candidate.jobEn))
+        .filter(Boolean),
+    )].sort((a, b) => a.localeCompare(b, locale)),
     nationalities: uniqueSorted(
-      result.docs.map((candidate) =>
-        isArabic ? candidate.nationalityAr : candidate.nationalityEn,
-      ),
+      result.docs.map((candidate) => {
+        const country =
+          candidate.country && typeof candidate.country === "object"
+            ? candidate.country
+            : null;
+        return {
+          value: country ? String(country.id) : "",
+          label: getLocalizedValue(
+            isArabic ? country?.nameAr : country?.nameEn,
+            locale,
+          ),
+        };
+      }),
     ),
+  };
+};
+
+export const GetCandidatesByCountry = async ({
+  countryId,
+  locale = "ar",
+  page = 1,
+  filters = {},
+} = {}) => {
+  if (!countryId) return getEmptyPage(page);
+  if (locale !== "ar" && locale !== "en") {
+    throw new TypeError("Candidate locale must be Arabic or English.");
+  }
+  if (!Number.isSafeInteger(page) || page < 1) {
+    throw new RangeError("Candidate page must be a positive integer.");
+  }
+
+  const payload = await getPayload({ config });
+  const result = await payload.find({
+    collection: "candidates",
+    depth: 2,
+    locale,
+    where: {
+      and: [
+        { isPublished: { equals: true } },
+        { country: { equals: countryId } },
+      ],
+    },
+    limit: 1000,
+    pagination: false,
+    sort: "order",
+  });
+
+  const isArabic = locale === "ar";
+  const profession = filters.profession?.trim();
+  const professionSearch = filters.professionSearch?.trim().toLocaleLowerCase(locale);
+  const serviceId = filters.serviceId;
+  const candidates = result.docs.filter((candidate) => {
+    const job = isArabic ? candidate.jobAr : candidate.jobEn;
+    const service =
+      candidate.service && typeof candidate.service === "object"
+        ? candidate.service
+        : null;
+
+    return (
+      (!profession || job === profession) &&
+      (!professionSearch ||
+        job?.toLocaleLowerCase(locale).includes(professionSearch)) &&
+      (!serviceId || String(service?.id || "") === serviceId) &&
+      (!filters.religion || candidate.religion === filters.religion) &&
+      candidate.age >= (filters.minAge ?? 20) &&
+      candidate.age <= (filters.maxAge ?? 70) &&
+      candidate.experience >= (filters.minExperience ?? 0) &&
+      candidate.experience <= (filters.maxExperience ?? 20)
+    );
+  });
+  const totalDocs = candidates.length;
+  const totalPages = Math.ceil(totalDocs / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+  const docs = candidates.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+  const uniqueSorted = (values) =>
+    [...new Map(
+      values
+        .filter((value) => value.value && value.label)
+        .map((value) => [value.value, value]),
+    ).values()].sort((a, b) => a.label.localeCompare(b.label, locale));
+  const filterOptions = {
+    professions: [...new Set(
+      result.docs
+        .map((candidate) => (isArabic ? candidate.jobAr : candidate.jobEn))
+        .filter(Boolean),
+    )].sort((a, b) => a.localeCompare(b, locale)),
+    nationalities: uniqueSorted(
+      result.docs.map((candidate) => {
+        const country =
+          candidate.country && typeof candidate.country === "object"
+            ? candidate.country
+            : null;
+        return {
+          value: country ? String(country.id) : "",
+          label: getLocalizedValue(
+            isArabic ? country?.nameAr : country?.nameEn,
+            locale,
+          ),
+        };
+      }),
+    ),
+    services: uniqueSorted(
+      result.docs.map((candidate) => {
+        const service =
+          candidate.service && typeof candidate.service === "object"
+            ? candidate.service
+            : null;
+        return {
+          value: service ? String(service.id) : "",
+          label: getLocalizedValue(
+            isArabic ? service?.titleAr : service?.titleEn,
+            locale,
+          ),
+        };
+      }),
+    ),
+  };
+
+  return {
+    docs: docs.map((candidate) => mapCandidate(candidate, locale)),
+    page: currentPage,
+    limit: PAGE_SIZE,
+    totalPages,
+    totalDocs,
+    hasPrevPage: currentPage > 1,
+    hasNextPage: currentPage < totalPages,
+    filterOptions,
   };
 };
