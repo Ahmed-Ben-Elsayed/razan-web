@@ -2,11 +2,17 @@
 
 import { useActionState } from "react";
 import { Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
-import { sendContactMessage } from "@/app/actions/contactMessages";
 
-export function ContactContent({ locale, content, phoneCountries }) {
+export function ContactContent({
+  locale,
+  content,
+  phoneCountries,
+  submitAction,
+  serviceRequired = true,
+  messageRequired = false,
+}) {
   const [submission, formAction, isPending] = useActionState(
-    sendContactMessage,
+    submitAction,
     { status: "idle" },
   );
 
@@ -94,14 +100,14 @@ export function ContactContent({ locale, content, phoneCountries }) {
                 />
               </div>
             </Field>
-            <Field label={content.service} required>
-              <select required name="service" defaultValue={content.selectedService} className="w-full rounded-md border border-[#eee9e5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#b99b72]">
+            <Field label={content.service} required={serviceRequired}>
+              <select required={serviceRequired} name="service" defaultValue={content.selectedService} className="w-full rounded-md border border-[#eee9e5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#b99b72]">
                 <option value="" disabled>{content.servicePlaceholder}</option>
                 {content.services.map((service) => <option key={service} value={service}>{service}</option>)}
               </select>
             </Field>
-            <Field label={content.message} className="sm:col-span-2">
-              <textarea name="message" defaultValue={content.initialMessage} maxLength={5000} placeholder={content.messagePlaceholder} className="min-h-28 w-full resize-y rounded-md border border-[#eee9e5] px-3 py-3 text-xs outline-none focus:border-[#b99b72]" />
+            <Field label={content.message} required={messageRequired} className="sm:col-span-2">
+              <textarea required={messageRequired} name="message" defaultValue={content.initialMessage} maxLength={5000} placeholder={content.messagePlaceholder} className="min-h-28 w-full resize-y rounded-md border border-[#eee9e5] px-3 py-3 text-xs outline-none focus:border-[#b99b72]" />
             </Field>
             <div className="flex flex-col items-start gap-2 sm:col-span-2 sm:items-end">
               <button disabled={isPending} type="submit" className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white hover:bg-[#5f4833] disabled:cursor-not-allowed disabled:opacity-60">

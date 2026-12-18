@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { GetFooter } from "../../../../../src/apiServices/footer";
 import { LegalPage } from "../../../../../components/shared/LegalPage";
+import { getPageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata() {
   const t = await getTranslations("Footer");
-  return { title: t("terms") };
+  return getPageMetadata(null, { title: t("terms") });
 }
 
 export default async function TermsPage() {

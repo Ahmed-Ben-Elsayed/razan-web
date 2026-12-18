@@ -5,6 +5,7 @@ import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { getPageMetadata } from "@/i18n/metadata";
 import { GetAllCustomers } from "@/apiServices/customers";
+import { getFaqSectionContent } from "@/apiServices/faqs";
 
 export async function generateMetadata() {
   return getPageMetadata("customerService");
@@ -14,8 +15,10 @@ export default async function CustomerServicePage() {
   const locale = await getLocale();
   const pageT = await getTranslations("CustomerServicePage");
   const teamT = await getTranslations("Customers");
-  const faqT = await getTranslations("FAQ");
-  const customers = await GetAllCustomers(1);
+  const [faqContent, customers] = await Promise.all([
+    getFaqSectionContent(locale),
+    GetAllCustomers(1),
+  ]);
   const content = {
     searchLabel: pageT("searchLabel"),
     searchPlaceholder: pageT("searchPlaceholder"),
@@ -26,15 +29,6 @@ export default async function CustomerServicePage() {
     previous: pageT("previous"),
     next: pageT("next"),
   };
-  const faqContent = {
-    title: faqT("title"),
-    description: faqT("description"),
-    items: faqT.raw("items"),
-    ctaTitle: faqT("ctaTitle"),
-    ctaDescription: faqT("ctaDescription"),
-    ctaButton: faqT("ctaButton"),
-  };
-
   return (
     <main className="flex-1">
       <Hero

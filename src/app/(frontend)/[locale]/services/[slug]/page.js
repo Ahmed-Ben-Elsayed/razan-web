@@ -1,7 +1,6 @@
 import React from "react";
 import { Hero } from "../../../../../../components/shared/Hero";
 import { StatsBanner } from "../../../../../../components/shared/StatsBanner";
-import { ServicesDetails } from "../../../../../../components/layout/Services/ServiceDetails";
 import { getTranslations } from "next-intl/server";
 import { Customers } from "../../../../../../components/layout/Customers/Customers";
 import { RecruitmentBanner } from "../../../../../../components/shared/RecruitmentBanner";
@@ -23,7 +22,10 @@ export async function generateMetadata({ params }) {
   const { slug, locale } = await params;
   const service = await GetServiceBySlug({ slug, locale }).catch(() => null);
   if (service) {
-    return { title: service.title, description: service.description };
+    return getPageMetadata("services", {
+      title: service.title,
+      description: service.description,
+    });
   }
   return getPageMetadata("services");
 }
@@ -50,6 +52,8 @@ const page = async ({ params }) => {
      jobsTitle: countriesT("jobsTitle"),
      galleryTitle: countriesT("galleryTitle"),
      emptyState: countriesT("emptyState"),
+     priceStartsFrom: countriesT("priceStartsFrom"),
+     currency: countriesT("currency"),
      primaryCta: countriesIntroT("primaryCta"),
      secondaryCta: countriesIntroT("secondaryCta"),
    };
@@ -81,13 +85,13 @@ const page = async ({ params }) => {
         image={service.heroImage}
       />
       <StatsBanner />
-      <ServicesDetails locale={locale} service={service} />
       {service.showCountries ? (
         <CountriesData
           locale={locale}
           content={countriesContent}
           mode="catalog"
           showCandidates={false}
+          homeOnly
         />
       ) : null}
       {service.includeCandidates ? (

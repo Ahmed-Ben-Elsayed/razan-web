@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { sendContactMessage } from "@/app/actions/contactMessages";
 import { Hero } from "../../../../../components/shared/Hero";
 import { ContactContent } from "../../../../../components/layout/Contact/ContactContent";
 import { RecruitmentBanner } from "../../../../../components/shared/RecruitmentBanner";
@@ -107,6 +108,9 @@ export default async function ContactPage({ searchParams }) {
         locale={locale}
         content={content}
         phoneCountries={phoneCountries}
+        submitAction={sendContactMessage}
+        serviceRequired={false}
+        messageRequired
       />
       <Customers />
       <RecruitmentBanner />

@@ -30,7 +30,7 @@ export default async function CountriesPage({ params, searchParams }) {
     next: commentsT("next"),
     page: commentsT("page"),
   };
-    const faqContent = {
+  const faqContent = {
     title: faqT("title"),
     description: faqT("description"),
     items: faqT.raw("items"),
@@ -42,6 +42,8 @@ export default async function CountriesPage({ params, searchParams }) {
     title: introT("title"),
     description: introT("description"),
     browse: countriesT("browse"),
+    priceStartsFrom: countriesT("priceStartsFrom"),
+    currency: countriesT("currency"),
     paginationLabel: countriesT("paginationLabel"),
     previous: countriesT("previous"),
     next: countriesT("next"),

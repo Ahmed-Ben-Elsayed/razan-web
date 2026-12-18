@@ -174,6 +174,7 @@ export default buildConfig({
           "order",
           "includeCandidates",
           "showCountries",
+          "showInNavbar",
           "isPublished",
           "showInFooter",
         ],
@@ -252,6 +253,7 @@ export default buildConfig({
           name: "features",
           type: "array",
           maxRows: 20,
+          label: { ar: "المميزات", en: "Features" },
           labels: {
             singular: { ar: "ميزة", en: "Feature" },
             plural: { ar: "المميزات", en: "Features" },
@@ -445,6 +447,12 @@ export default buildConfig({
               en: "Show country templates on this service page instead of candidate listings.",
             },
           },
+        },
+        {
+          name: "showInNavbar",
+          type: "checkbox",
+          defaultValue: false,
+          label: { ar: "عرض في القائمة الرئيسية", en: "Show in navbar" },
         },
         {
           name: "isPublished",
@@ -696,21 +704,15 @@ export default buildConfig({
           label: { ar: "رقم الهاتف", en: "Phone number" },
         },
         {
-          name: "phoneCountry",
-          type: "text",
-          maxLength: 2,
-          label: { ar: "رمز الدولة", en: "Country code" },
-        },
-        {
           name: "service",
           type: "text",
-          required: true,
           maxLength: 120,
-          label: { ar: "نوع الطلب أو الملاحظة", en: "Request or feedback type" },
+          label: { ar: "نوع الخدمة", en: "Service type" },
         },
         {
           name: "message",
           type: "textarea",
+          required: true,
           maxLength: 5000,
           label: { ar: "تفاصيل الرسالة", en: "Message details" },
         },
@@ -729,10 +731,76 @@ export default buildConfig({
       ],
     },
     {
+      slug: "complaints",
+      labels: {
+        singular: { ar: "شكوى أو ملاحظة", en: "Complaint or feedback" },
+        plural: { ar: "الشكاوى والملاحظات", en: "Complaints and feedback" },
+      },
+      admin: {
+        useAsTitle: "name",
+        defaultColumns: ["name", "email", "phone", "feedbackType", "status", "createdAt"],
+        defaultSort: "-createdAt",
+      },
+      access: {
+        read: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        create: () => false,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+        delete: ({ req }) => req.user?.role === "admin",
+      },
+      fields: [
+        {
+          name: "name",
+          type: "text",
+          required: true,
+          maxLength: 120,
+          label: { ar: "الاسم", en: "Name" },
+        },
+        {
+          name: "email",
+          type: "email",
+          required: true,
+          label: { ar: "البريد الإلكتروني", en: "Email" },
+        },
+        {
+          name: "phone",
+          type: "text",
+          required: true,
+          maxLength: 32,
+          label: { ar: "رقم الهاتف", en: "Phone number" },
+        },
+        {
+          name: "feedbackType",
+          type: "text",
+          required: true,
+          maxLength: 120,
+          label: { ar: "نوع الشكوى أو الملاحظة", en: "Complaint or feedback type" },
+        },
+        {
+          name: "message",
+          type: "textarea",
+          required: true,
+          maxLength: 5000,
+          label: { ar: "تفاصيل الشكوى أو الملاحظة", en: "Complaint or feedback details" },
+        },
+        {
+          name: "status",
+          type: "select",
+          required: true,
+          defaultValue: "new",
+          options: [
+            { label: { ar: "جديدة", en: "New" }, value: "new" },
+            { label: { ar: "قيد المتابعة", en: "In progress" }, value: "in-progress" },
+            { label: { ar: "مغلقة", en: "Closed" }, value: "closed" },
+          ],
+          label: { ar: "حالة الشكوى", en: "Complaint status" },
+        },
+      ],
+    },
+    {
       slug: "customers",
       labels: {
-        singular: { ar: "موظف", en: "Employee" },
-        plural: { ar: "الموظفون", en: "Employees" },
+        singular: { ar: "خدمة العملاء", en: "Employee" },
+        plural: { ar: "خدمة العملاء", en: "Employees" },
       },
       admin: {
         useAsTitle: "nameAr",
@@ -1004,7 +1072,7 @@ export default buildConfig({
       admin: {
         useAsTitle: "nameAr",
         listSearchableFields: ["nameAr", "nameEn", "TagAr", "TagEn", "titleAr", "titleEn"],
-        defaultColumns: ["nameAr", "nameEn", "flag", "map", "showInHome", "showInFooter"],
+        defaultColumns: ["nameAr", "nameEn", "recruitmentPrice", "flag", "map", "showInHome", "showInNavbar", "showInFooter"],
       },
       access: {
         read: () => true,
@@ -1066,6 +1134,18 @@ export default buildConfig({
           localized: true,
         },
         {
+          name: "recruitmentPrice",
+          type: "number",
+          min: 0,
+          label: { ar: "سعر الاستقدام يبدأ من (ريال)", en: "Recruitment price starts from (SAR)" },
+          admin: {
+            placeholder: {
+              ar: "مثال: 14999",
+              en: "Example: 14999",
+            },
+          },
+        },
+        {
           name: "flag",
           type: "upload",
           relationTo: "media",
@@ -1106,6 +1186,12 @@ export default buildConfig({
           type: "checkbox",
           label: { ar: "عرض في الصفحة الرئيسية", en: "Show on homepage" },
           defaultValue: true,
+        },
+        {
+          name: "showInNavbar",
+          type: "checkbox",
+          label: { ar: "عرض في القائمة الرئيسية", en: "Show in navbar" },
+          defaultValue: false,
         },
         {
           name: "showInFooter",
@@ -1238,9 +1324,9 @@ export default buildConfig({
         plural: { ar: "المرشحون", en: "Candidates" },
       },
       admin: {
-        useAsTitle: "nameAr",
+        useAsTitle: "nameEn",
         listSearchableFields: ["nameAr", "nameEn", "jobAr", "jobEn"],
-        defaultColumns: ["nameAr", "nameEn", "jobAr", "country", "service", "isPublished", "order"],
+        defaultColumns: ["nameAr", "nameEn", "jobAr", "country", "service", "listingType", "isPublished", "order"],
         defaultSort: "order",
       },
       access: {
@@ -1253,7 +1339,6 @@ export default buildConfig({
         {
           name: "nameAr",
           type: "text",
-          required: true,
           label: { ar: "الاسم بالعربية", en: "Name (Arabic)" },
           admin: {
             placeholder: {
@@ -1297,6 +1382,17 @@ export default buildConfig({
               en: "Example: Domestic worker",
             },
           },
+        },
+        {
+          name: "listingType",
+          type: "select",
+          required: true,
+          defaultValue: "recruitment",
+          options: [
+            { label: { ar: "استقدام", en: "Recruitment" }, value: "recruitment" },
+            { label: { ar: "إيجار", en: "Rental" }, value: "rental" },
+          ],
+          label: { ar: "نوع العرض", en: "Listing type" },
         },
         {
           name: "service",
@@ -1418,7 +1514,7 @@ export default buildConfig({
           type: "number",
           required: true,
           min: 0,
-          label: { ar: "سعر الاستقدام", en: "Recruitment cost" },
+          label: { ar: "السعر", en: "Price" },
           admin: {
             placeholder: {
               ar: "أدخل السعر بالريال السعودي",
@@ -1630,6 +1726,7 @@ export default buildConfig({
           "titleEn",
           "slugEn",
           "category",
+          "author",
           "isFeature",
           "createdAt",
         ],
@@ -1725,6 +1822,17 @@ export default buildConfig({
           name: "descEn",
           type: "textarea",
           label: { ar: "الوصف بالإنجليزية", en: "Description (English)" },
+        },
+        {
+          name: "author",
+          type: "text",
+          label: { ar: "كاتب المقالة", en: "Article author" },
+          admin: {
+            placeholder: {
+              ar: "اكتب اسم كاتب المقالة",
+              en: "Enter the article author's name",
+            },
+          },
         },
         {
           name: "img",
@@ -1896,6 +2004,149 @@ export default buildConfig({
       ],
     },
     {
+      slug: "seo",
+      label: { ar: "إعدادات SEO", en: "SEO settings" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "siteName",
+          type: "text",
+          localized: true,
+          label: { ar: "اسم الموقع", en: "Site name" },
+          admin: {
+            placeholder: {
+              ar: "مثال: شركة رازان",
+              en: "Example: Razan Company",
+            },
+          },
+        },
+        {
+          name: "defaultTitle",
+          type: "text",
+          localized: true,
+          label: { ar: "العنوان الافتراضي", en: "Default title" },
+          admin: {
+            placeholder: {
+              ar: "مثال: شركة رازان لاستقدام العمالة",
+              en: "Example: Razan Recruitment Company",
+            },
+          },
+        },
+        {
+          name: "titleTemplate",
+          type: "text",
+          localized: true,
+          label: { ar: "قالب العنوان", en: "Title template" },
+          admin: {
+            description: {
+              ar: "استخدم %s مكان عنوان الصفحة، مثال: %s | شركة رازان.",
+              en: "Use %s for the page title, e.g. %s | Razan Company.",
+            },
+            placeholder: {
+              ar: "%s | شركة رازان",
+              en: "%s | Razan Company",
+            },
+          },
+          validate: (value) =>
+            !value || value.includes("%s") || "Include %s in the title template.",
+        },
+        {
+          name: "defaultDescription",
+          type: "textarea",
+          localized: true,
+          label: { ar: "الوصف الافتراضي", en: "Default description" },
+          admin: {
+            placeholder: {
+              ar: "اكتب وصفًا مختصرًا للموقع يظهر عند عدم وجود وصف خاص بالصفحة.",
+              en: "Write a short site description used when a page has no specific description.",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "keywords",
+          type: "textarea",
+          localized: true,
+          label: { ar: "الكلمات المفتاحية", en: "Keywords" },
+          admin: {
+            description: {
+              ar: "افصل بين الكلمات المفتاحية بفواصل.",
+              en: "Separate keywords with commas.",
+            },
+            placeholder: {
+              ar: "مثال: الاستقدام، العمالة المنزلية، شركة رازان",
+              en: "Example: recruitment, domestic workers, Razan Company",
+            },
+            rows: 3,
+          },
+        },
+        {
+          name: "socialImage",
+          type: "upload",
+          relationTo: "media",
+          label: { ar: "صورة المشاركة الافتراضية", en: "Default social image" },
+          admin: {
+            description: {
+              ar: "تظهر عند مشاركة صفحات الموقع. يفضل استخدام صورة بنسبة 1200×630.",
+              en: "Used when sharing site pages. A 1200×630 image is recommended.",
+            },
+          },
+          filterOptions: {
+            mimeType: { contains: "image/" },
+          },
+        },
+        {
+          name: "allowIndexing",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "السماح بفهرسة الموقع", en: "Allow search indexing" },
+          admin: {
+            description: {
+              ar: "عند إيقافه، يمنع فهرسة صفحات الموقع من محركات البحث.",
+              en: "When disabled, search engines are instructed not to index the site.",
+            },
+          },
+        },
+        {
+          name: "allowFollowing",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "السماح بتتبع الروابط", en: "Allow link following" },
+          admin: {
+            description: {
+              ar: "عند إيقافه، تطلب إعدادات SEO من محركات البحث عدم تتبع الروابط.",
+              en: "When disabled, SEO metadata asks search engines not to follow links.",
+            },
+          },
+        },
+        {
+          name: "googleSiteVerification",
+          type: "text",
+          label: { ar: "رمز التحقق من Google", en: "Google verification token" },
+          admin: {
+            placeholder: {
+              ar: "الصق رمز التحقق من Google",
+              en: "Paste the Google verification token",
+            },
+          },
+        },
+        {
+          name: "bingSiteVerification",
+          type: "text",
+          label: { ar: "رمز التحقق من Bing", en: "Bing verification token" },
+          admin: {
+            placeholder: {
+              ar: "الصق رمز التحقق من Bing",
+              en: "Paste the Bing verification token",
+            },
+          },
+        },
+      ],
+    },
+    {
       slug: "footer",
       label: { ar: "الفوتر", en: "Footer" },
       access: {
@@ -2002,8 +2253,8 @@ export default buildConfig({
                   type: "richText",
                   label: { ar: "الشروط والأحكام بالإنجليزية", en: "Terms and conditions (English)" },
                 },
-                { name: "copyrightAr", type: "text", label: { ar: "نص حقوق النشر بالعربية", en: "Copyright text (Arabic)" }, admin: { placeholder: { ar: "جميع الحقوق محفوظة © مكتب رازان للاستقدام", en: "All rights reserved © Razan Recruitment Office" } } },
-                { name: "copyrightEn", type: "text", label: { ar: "نص حقوق النشر بالإنجليزية", en: "Copyright text (English)" }, admin: { placeholder: { ar: "All rights reserved © Razan Recruitment Office", en: "All rights reserved © Razan Recruitment Office" } } },
+                { name: "copyrightAr", type: "text", label: { ar: "نص حقوق النشر بالعربية", en: "Copyright text (Arabic)" }, admin: { placeholder: { ar: "جميع الحقوق محفوظة © شركة رازان للاستقدام", en: "All rights reserved © Razan Recruitment Company" } } },
+                { name: "copyrightEn", type: "text", label: { ar: "نص حقوق النشر بالإنجليزية", en: "Copyright text (English)" }, admin: { placeholder: { ar: "All rights reserved © Razan Recruitment Company", en: "All rights reserved © Razan Recruitment Company" } } },
               ],
             },
           ],

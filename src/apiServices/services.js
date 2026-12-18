@@ -39,7 +39,7 @@ const validateLocale = (locale) => {
   }
 };
 
-export const GetServices = async ({ locale = "ar" } = {}) => {
+export const GetServices = async ({ locale = "ar", navbarOnly = false } = {}) => {
   validateLocale(locale);
 
   const payload = await getPayload({ config });
@@ -47,7 +47,12 @@ export const GetServices = async ({ locale = "ar" } = {}) => {
     collection: "services",
     depth: 1,
     locale: "all",
-    where: { isPublished: { equals: true } },
+    where: {
+      and: [
+        { isPublished: { equals: true } },
+        ...(navbarOnly ? [{ showInNavbar: { equals: true } }] : []),
+      ],
+    },
     limit: 0,
     pagination: false,
     sort: "order",

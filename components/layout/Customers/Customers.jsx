@@ -4,7 +4,7 @@ import { ScrollReveal } from "../../shared/ScrollMotion";
 import { GetCustomers } from "@/apiServices/customers";
 import { CustomersPagination } from "./CustomersPagination";
 
-export async function Customers({ homeOnly = false }) {
+export async function Customers({ homeOnly = true }) {
   const locale = await getLocale();
   const t = await getTranslations("Customers");
   const isRtl = locale === "ar";

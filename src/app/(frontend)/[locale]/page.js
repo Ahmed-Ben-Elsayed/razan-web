@@ -42,6 +42,8 @@ export default async function HomePage({ params }) {
     title: countriesT("title"),
     description: countriesT("description"),
     browse: countriesT("browse"),
+    priceStartsFrom: countriesT("priceStartsFrom"),
+    currency: countriesT("currency"),
     primaryCta: countriesT("primaryCta"),
     secondaryCta: countriesT("secondaryCta"),
     paginationLabel: countriesT("paginationLabel"),
@@ -77,7 +79,6 @@ export default async function HomePage({ params }) {
     ctaDescription: faqT("ctaDescription"),
     ctaButton: faqT("ctaButton"),
   };
-  
   return (
     <main className="flex-1">
       <Hero />
@@ -87,7 +88,7 @@ export default async function HomePage({ params }) {
       <CountriesData locale={locale} content={countriesContent} />
       <Comments locale={locale} content={commentsContent} homeOnly />
       <RecruitmentBanner />
-      <Customers homeOnly />
+      <Customers />
       <FAQ locale={locale} content={faqContent} />
       <Partners/>
       <Blog />

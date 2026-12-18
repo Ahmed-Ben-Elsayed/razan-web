@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 export default function CountryDropdown({
   label,
   pageHref,
-  countries,
+  countries = [],
   isActive = false,
   variant = "desktop",
   onSelect,
@@ -52,7 +52,7 @@ export default function CountryDropdown({
             ? `flex min-h-10 items-center rounded-lg border ps-3 pe-1 text-sm transition-colors hover:bg-[#faf8f3] ${
                 isActive ? "border-[#b38b56] font-semibold" : "border-[#eee9e5]"
               }`
-            : "flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium"
+            : "flex items-center gap-1.5 whitespace-nowrap text-[14px] font-medium"
         }
       >
         <Link
@@ -71,25 +71,27 @@ export default function CountryDropdown({
         >
           {label}
         </Link>
-        <button
-          type="button"
-          aria-label={label}
-          aria-expanded={isOpen}
-          aria-controls={optionsId}
-          onClick={() => setIsOpen((open) => !open)}
-          className="flex size-8 shrink-0 cursor-pointer items-center justify-center"
-        >
-        <Image
-          src="/nav/chevron-up.svg"
-          alt=""
-          width={16}
-          height={16}
-          className={`transition-transform duration-200 ${isOpen ? "" : isMobile ? "rotate-x-180" : "rotate-180"}`}
-        />
-        </button>
+        {countries.length > 0 && (
+          <button
+            type="button"
+            aria-label={label}
+            aria-expanded={isOpen}
+            aria-controls={optionsId}
+            onClick={() => setIsOpen((open) => !open)}
+            className="flex size-8 shrink-0 cursor-pointer items-center justify-center"
+          >
+            <Image
+              src="/nav/chevron-up.svg"
+              alt=""
+              width={16}
+              height={16}
+              className={`transition-transform duration-200 ${isOpen ? "" : isMobile ? "rotate-x-180" : "rotate-180"}`}
+            />
+          </button>
+        )}
       </div>
       <AnimatePresence initial={false}>
-        {isOpen && (
+        {isOpen && countries.length > 0 && (
           <motion.ul
             id={optionsId}
             key={optionsId}

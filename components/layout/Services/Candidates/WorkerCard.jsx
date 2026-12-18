@@ -81,6 +81,7 @@ export default function WorkerCard({ worker, locale }) {
   const [videoOpen, setVideoOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const english = locale === "en";
+  const isRental = worker.listingType === "rental";
   const ServiceIcon = serviceIcons[worker.serviceSlug] || BriefcaseBusiness;
   const serviceLabel =
     worker.serviceName || (english ? "Service" : "الخدمة");
@@ -125,7 +126,13 @@ export default function WorkerCard({ worker, locale }) {
       BriefcaseBusiness,
     ],
     [
-      english ? "Recruitment cost" : "سعر الاستقدام",
+      isRental
+        ? english
+          ? "Rental price"
+          : "سعر الإيجار"
+        : english
+          ? "Recruitment cost"
+          : "سعر الاستقدام",
       `${worker.price} ${english ? "SAR" : "ر.س"}`,
       UserRoundPlus,
     ],
@@ -179,6 +186,15 @@ export default function WorkerCard({ worker, locale }) {
           title={serviceLabel}
         >
           <ServiceIcon size={15} aria-hidden="true" />
+        </span>
+        <span className="absolute end-2 top-2 rounded bg-white/90 px-2 py-1 text-[10px] font-semibold text-[#765a3e]">
+          {isRental
+            ? english
+              ? "Rental"
+              : "إيجار"
+            : english
+              ? "Recruitment"
+              : "استقدام"}
         </span>
         {images.length > 1 ? <button
           type="button"

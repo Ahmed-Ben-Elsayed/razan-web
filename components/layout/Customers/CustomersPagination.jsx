@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Headset } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ScrollReveal } from "../../shared/ScrollMotion";
@@ -20,6 +20,19 @@ export function CustomersPagination({
     page * pageSize,
     (page + 1) * pageSize,
   );
+
+  useEffect(() => {
+    if (shouldReduceMotion || pageCount < 2) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setDirection(1);
+      setPage((currentPage) => (currentPage + 1) % pageCount);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [pageCount, shouldReduceMotion]);
 
   function goToPage(nextPage) {
     setDirection(nextPage > page ? 1 : -1);

@@ -107,8 +107,11 @@ const mapCandidate = (candidate, locale) => {
 
   return {
     id: String(candidate.id),
-    name: isArabic ? candidate.nameAr || "" : candidate.nameEn || "",
+    name: isArabic
+      ? candidate.nameAr?.trim() || candidate.nameEn?.trim() || ""
+      : candidate.nameEn?.trim() || candidate.nameAr?.trim() || "",
     job: isArabic ? candidate.jobAr || "" : candidate.jobEn || "",
+    listingType: candidate.listingType === "rental" ? "rental" : "recruitment",
     nationality: getLocalizedValue(
       isArabic ? country?.nameAr : country?.nameEn,
       locale,

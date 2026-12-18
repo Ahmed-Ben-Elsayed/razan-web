@@ -1,6 +1,5 @@
 import React from "react";
 import { StatsBanner } from "../../../../../components/shared/StatsBanner";
-import { CountriesData } from "../../../../../components/layout/Countries/CountriesData";
 import { getTranslations } from "next-intl/server";
 import { Customers } from "../../../../../components/layout/Customers/Customers";
 import { RecruitmentBanner } from "../../../../../components/shared/RecruitmentBanner";
@@ -22,7 +21,6 @@ const services = async ({ params, searchParams }) => {
     Number.isSafeInteger(requestedPage) && requestedPage > 0
       ? requestedPage
       : 1;
-  const countriesT = await getTranslations("Countries");
   const commentsT = await getTranslations("Comments");
   const commentsContent = {
     title: commentsT("title"),
@@ -35,31 +33,11 @@ const services = async ({ params, searchParams }) => {
     next: commentsT("next"),
     page: commentsT("page"),
   };
-  const countriesContent = {
-    title: countriesT("title"),
-    description: countriesT("description"),
-    browse: countriesT("browse"),
-    paginationLabel: countriesT("paginationLabel"),
-    previous: countriesT("previous"),
-    next: countriesT("next"),
-    page: countriesT("page"),
-    primaryCta: countriesT("primaryCta"),
-    secondaryCta: countriesT("secondaryCta"),
-    paginationLabel: countriesT("paginationLabel"),
-    previous: countriesT("previous"),
-    next: countriesT("next"),
-    page: countriesT("page"),
-    chooseCountry: countriesT("chooseCountry"),
-    jobsTitle: countriesT("jobsTitle"),
-    galleryTitle: countriesT("galleryTitle"),
-    emptyState: countriesT("emptyState"),
-  };
   return (
     <>
       <Hero />
       <StatsBanner />
       <Services page={page} />
-      <CountriesData locale={locale} content={countriesContent} />
       <Customers />
       <RecruitmentBanner />
       <Comments locale={locale} content={commentsContent} />

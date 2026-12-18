@@ -315,6 +315,11 @@ export function BlogPageContent({
                   <p className="mt-2 text-sm leading-6 text-[#687386] sm:text-sm sm:leading-7">
                     {featuredArticle.description}
                   </p>
+                  {featuredArticle.author ? (
+                    <p className="mt-2 text-xs font-semibold text-[#73583e]">
+                      {content.authorLabel}: {featuredArticle.author}
+                    </p>
+                  ) : null}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-xs font-semibold text-[black] sm:text-sm">
                     <time
                       dateTime={featuredArticle.dateTime}
@@ -379,6 +384,11 @@ export function BlogPageContent({
                         <p className="mt-2 line-clamp-3 text-xs leading-5 text-[#737373]">
                           {article.description}
                         </p>
+                        {article.author ? (
+                          <p className="mt-2 text-xs font-semibold text-[#73583e]">
+                            {content.authorLabel}: {article.author}
+                          </p>
+                        ) : null}
                         <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-[11px] font-semibold text-[black]">
                           <time
                             dateTime={article.dateTime}

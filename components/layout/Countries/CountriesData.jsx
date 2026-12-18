@@ -8,10 +8,11 @@ export async function CountriesData({
   mode = "home",
   selectedCountryId,
   showCandidates = true,
+  homeOnly = mode === "home",
 }) {
   const countries = await GetCountries({
     locale,
-    homeOnly: mode === "home",
+    homeOnly,
   });
 
   if (mode === "catalog") {

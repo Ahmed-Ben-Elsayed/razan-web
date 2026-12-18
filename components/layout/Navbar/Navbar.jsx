@@ -23,13 +23,14 @@ export async function Navbar() {
   const t = await getTranslations("Nav");
   const tHome = await getTranslations("HomePage");
   const [countryData, serviceData] = await Promise.all([
-    GetCountries({ locale }),
-    GetServices({ locale }),
+    GetCountries({ locale, navbarOnly: true }),
+    GetServices({ locale, navbarOnly: true }),
   ]);
   const countries = countryData.map((country) => ({
     id: country.id,
+    slug: country.slug,
     label: country.name,
-    href: `/countries?country=${encodeURIComponent(country.id)}#country-details`,
+    href: `/countries?country=${encodeURIComponent(country.slug)}#country-${encodeURIComponent(country.slug)}`,
   }));
   const services = serviceData.map((service) => ({
     id: service.id,
@@ -59,6 +60,7 @@ export async function Navbar() {
       <DesktopNavigation
         links={mobileLinks}
         countries={countries}
+        services={services}
         ariaLabel={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
       />
         </div>

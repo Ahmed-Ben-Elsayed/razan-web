@@ -70,6 +70,7 @@ export default function Candidates({
   initialCandidates = [],
   initialPagination = EMPTY_PAGINATION,
   filterOptions = { professions: [], nationalities: [] },
+  onLoadingChange,
 }) {
   const english = locale === "en";
   const shouldReduceMotion = useReducedMotion();
@@ -101,6 +102,10 @@ export default function Candidates({
   const [ageRange, setAgeRange] = useState([20, 70]);
   const [experienceRange, setExperienceRange] = useState([0, 20]);
   const [collapsed, setCollapsed] = useState({});
+
+  useEffect(() => {
+    onLoadingChange?.(loading);
+  }, [loading, onLoadingChange]);
 
   useEffect(() => {
     if (!slug && !countryId) return undefined;

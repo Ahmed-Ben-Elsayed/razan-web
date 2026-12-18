@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { getTranslations } from "next-intl/server";
 
 export const getFaqs = async (
   page = 1,
@@ -117,5 +118,27 @@ export const getFaqs = async (
       hasPrevPage: res.hasPrevPage,
       hasNextPage: res.hasNextPage,
     }),
+  };
+};
+
+export const getFaqSectionContent = async (locale, { homeOnly = false } = {}) => {
+  const [faqT, faqPageT, faqData] = await Promise.all([
+    getTranslations("FAQ"),
+    getTranslations("FAQPage"),
+    getFaqs(1, "", homeOnly, locale),
+  ]);
+
+  return {
+    title: faqT("title"),
+    description: faqT("description"),
+    items: faqData.docs.map((faq) => ({
+      id: String(faq.id),
+      question: locale === "ar" ? faq.QAR : faq.QEN,
+      answer: locale === "ar" ? faq.AnswerAr : faq.AnswerEn,
+    })),
+    emptyState: homeOnly ? faqT("emptyState") : faqPageT("emptyState"),
+    ctaTitle: faqT("ctaTitle"),
+    ctaDescription: faqT("ctaDescription"),
+    ctaButton: faqT("ctaButton"),
   };
 };

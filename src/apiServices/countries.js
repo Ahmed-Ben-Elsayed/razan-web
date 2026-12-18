@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { createSlug } from "../utils/createSlug.js";
 
 const getLocalizedValue = (value, locale) => {
   if (typeof value === "string") return value;
@@ -20,7 +21,11 @@ const getMediaDimension = (media, dimension, fallback) =>
     ? media[dimension]
     : fallback;
 
-export const GetCountries = async ({ locale = "ar", homeOnly = false } = {}) => {
+export const GetCountries = async ({
+  locale = "ar",
+  homeOnly = false,
+  navbarOnly = false,
+} = {}) => {
   if (locale !== "ar" && locale !== "en") {
     throw new TypeError("Country locale must be Arabic or English.");
   }
@@ -34,6 +39,7 @@ export const GetCountries = async ({ locale = "ar", homeOnly = false } = {}) => 
       and: [
         { isActive: { equals: true } },
         ...(homeOnly ? [{ showInHome: { equals: true } }] : []),
+        ...(navbarOnly ? [{ showInNavbar: { equals: true } }] : []),
       ],
     },
     limit: homeOnly ? 8 : 1000,
@@ -45,15 +51,24 @@ export const GetCountries = async ({ locale = "ar", homeOnly = false } = {}) => 
     const jobs = Array.isArray(country.jobs) ? country.jobs : [];
     const gallery = Array.isArray(country.Gallery) ? country.Gallery : [];
     const isArabic = locale === "ar";
+    const englishName =
+      getLocalizedValue(country.nameEn, "en") ||
+      getLocalizedValue(country.nameAr, "ar");
+    const slug = createSlug(englishName) || String(country.id);
 
     return {
       id: String(country.id),
+      slug,
       name:
         getLocalizedValue(isArabic ? country.nameAr : country.nameEn, locale) ||
         getLocalizedValue(isArabic ? country.nameEn : country.nameAr, locale),
       workforce:
         getLocalizedValue(isArabic ? country.TagAr : country.TagEn, locale) ||
         getLocalizedValue(isArabic ? country.TagEn : country.TagAr, locale),
+      recruitmentPrice:
+        typeof country.recruitmentPrice === "number"
+          ? country.recruitmentPrice
+          : null,
       title:
         getLocalizedValue(isArabic ? country.titleAr : country.titleEn, locale) ||
         getLocalizedValue(isArabic ? country.titleEn : country.titleAr, locale),

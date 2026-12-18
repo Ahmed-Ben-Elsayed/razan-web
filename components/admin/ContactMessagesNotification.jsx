@@ -6,26 +6,51 @@ import { Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 
 const pollingInterval = 15000;
+const notificationCollections = [
+  {
+    key: "messages",
+    slug: "contact-messages",
+    arLabel: "الرسائل الواردة",
+    enLabel: "Incoming messages",
+    arNewLabel: "رسائل جديدة",
+    enNewLabel: "new messages",
+    arArrived: "وصلت رسائل جديدة",
+    enArrived: "New messages arrived",
+  },
+  {
+    key: "complaints",
+    slug: "complaints",
+    arLabel: "الشكاوى والملاحظات",
+    enLabel: "Complaints and feedback",
+    arNewLabel: "شكاوى جديدة",
+    enNewLabel: "new complaints",
+    arArrived: "وصلت شكوى أو ملاحظة جديدة",
+    enArrived: "A new complaint or feedback arrived",
+  },
+];
 
 export function ContactMessagesNotification() {
   const { i18n } = useTranslation();
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [notification, setNotification] = useState(0);
-  const [hasError, setHasError] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [unreadCounts, setUnreadCounts] = useState({ messages: 0, complaints: 0 });
+  const [notification, setNotification] = useState(null);
+  const [collectionErrors, setCollectionErrors] = useState({});
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [soundError, setSoundError] = useState(false);
   const audioContext = useRef(null);
-  const previousCount = useRef(null);
-  const previousLatest = useRef(null);
-  const errorWasLogged = useRef(false);
+  const previousCounts = useRef({ messages: null, complaints: null });
+  const previousLatest = useRef({ messages: null, complaints: null });
+  const errorWasLogged = useRef({});
+  const hasError = Object.values(collectionErrors).some(Boolean);
   const isArabic =
     typeof i18n.language === "string" &&
     i18n.language.toLowerCase().startsWith("ar");
 
   async function toggleSound() {
-    if (audioContext.current) {
-      await audioContext.current.close();
-      audioContext.current = null;
+    if (soundEnabled) {
+      if (audioContext.current) {
+        await audioContext.current.close();
+        audioContext.current = null;
+      }
       setSoundEnabled(false);
       setSoundError(false);
       return;
@@ -56,6 +81,46 @@ export function ContactMessagesNotification() {
     }
   }
 
+  useEffect(() => {
+    if (!soundEnabled || audioContext.current) return undefined;
+
+    async function unlockNotificationSound() {
+      window.removeEventListener("pointerdown", unlockNotificationSound);
+      window.removeEventListener("keydown", unlockNotificationSound);
+
+      const AudioContextConstructor =
+        window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        setSoundEnabled(false);
+        setSoundError(true);
+        return;
+      }
+
+      try {
+        const context = new AudioContextConstructor();
+        audioContext.current = context;
+        await context.resume();
+        if (context.state !== "running") {
+          throw new Error("The browser did not allow notification audio.");
+        }
+        setSoundError(false);
+      } catch (error) {
+        console.error("Unable to start notification sound.", error);
+        await audioContext.current?.close();
+        audioContext.current = null;
+        setSoundEnabled(false);
+        setSoundError(true);
+      }
+    }
+
+    window.addEventListener("pointerdown", unlockNotificationSound, { once: true });
+    window.addEventListener("keydown", unlockNotificationSound, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlockNotificationSound);
+      window.removeEventListener("keydown", unlockNotificationSound);
+    };
+  }, [soundEnabled]);
+
   function playNotificationSound() {
     const context = audioContext.current;
     if (!context || context.state !== "running") return;
@@ -80,10 +145,10 @@ export function ContactMessagesNotification() {
   useEffect(() => {
     let active = true;
 
-    async function checkForMessages() {
+    async function checkCollection(collection) {
       try {
         const response = await fetch(
-          "/api/contact-messages?where%5Bstatus%5D%5Bequals%5D=new&limit=1&depth=0&sort=-createdAt",
+          `/api/${collection.slug}?where%5Bstatus%5D%5Bequals%5D=new&limit=1&depth=0&sort=-createdAt`,
           {
             cache: "no-store",
             credentials: "same-origin",
@@ -92,17 +157,21 @@ export function ContactMessagesNotification() {
         );
 
         if (!response.ok) {
-          throw new Error(`Contact message count request failed (${response.status}).`);
+          throw new Error(
+            `${collection.slug} notification request failed (${response.status}).`,
+          );
         }
 
         const result = await response.json();
         if (typeof result.totalDocs !== "number" || !Array.isArray(result.docs)) {
-          throw new TypeError("Contact message count response has an invalid shape.");
+          throw new TypeError(
+            `${collection.slug} notification response has an invalid shape.`,
+          );
         }
         if (!active) return;
 
         const latest = result.docs[0];
-        const previous = previousLatest.current;
+        const previous = previousLatest.current[collection.key];
         const hasNewLatest =
           latest &&
           previous &&
@@ -110,34 +179,44 @@ export function ContactMessagesNotification() {
           new Date(latest.createdAt).getTime() >
             new Date(previous.createdAt).getTime();
         const countDelta =
-          previousCount.current === null
+          previousCounts.current[collection.key] === null
             ? 0
-            : result.totalDocs - previousCount.current;
+            : result.totalDocs - previousCounts.current[collection.key];
 
         if (countDelta > 0 || hasNewLatest) {
-          setNotification(Math.max(countDelta, 1));
+          const newCount = Math.max(countDelta, 1);
+          setNotification((current) => ({
+            ...current,
+            [collection.key]: (current?.[collection.key] || 0) + newCount,
+          }));
           playNotificationSound();
         }
 
-        previousCount.current = result.totalDocs;
-        previousLatest.current = latest
+        previousCounts.current[collection.key] = result.totalDocs;
+        previousLatest.current[collection.key] = latest
           ? { id: latest.id, createdAt: latest.createdAt }
           : null;
-        setUnreadCount(result.totalDocs);
-        setHasError(false);
-        errorWasLogged.current = false;
+        setUnreadCounts((current) => ({
+          ...current,
+          [collection.key]: result.totalDocs,
+        }));
+        setCollectionErrors((current) => ({ ...current, [collection.key]: false }));
+        errorWasLogged.current[collection.key] = false;
       } catch (error) {
         if (!active) return;
-        setHasError(true);
-        if (!errorWasLogged.current) {
-          console.error("Unable to refresh contact message notifications.", error);
-          errorWasLogged.current = true;
+        setCollectionErrors((current) => ({ ...current, [collection.key]: true }));
+        if (!errorWasLogged.current[collection.key]) {
+          console.error(`Unable to refresh ${collection.slug} notifications.`, error);
+          errorWasLogged.current[collection.key] = true;
         }
       }
     }
 
-    checkForMessages();
-    const intervalId = window.setInterval(checkForMessages, pollingInterval);
+    const checkCollections = () =>
+      Promise.all(notificationCollections.map(checkCollection));
+
+    checkCollections();
+    const intervalId = window.setInterval(checkCollections, pollingInterval);
     return () => {
       active = false;
       window.clearInterval(intervalId);
@@ -149,49 +228,53 @@ export function ContactMessagesNotification() {
   }, []);
 
   useEffect(() => {
-    if (!notification) return undefined;
-    const timeoutId = window.setTimeout(() => setNotification(0), 8000);
+    if (!notification || !Object.values(notification).some(Boolean)) return undefined;
+    const timeoutId = window.setTimeout(() => setNotification(null), 8000);
     return () => window.clearTimeout(timeoutId);
   }, [notification]);
 
   return (
     <div style={{ padding: "8px 12px" }}>
-      <Link
-        href="/admin/collections/contact-messages"
-        aria-label={
-          isArabic
-            ? `الرسائل الواردة، ${unreadCount} رسائل جديدة`
-            : `Incoming messages, ${unreadCount} new`
-        }
-        style={{
-          alignItems: "center",
-          color: "var(--theme-text)",
-          display: "flex",
-          fontSize: 13,
-          gap: 8,
-          justifyContent: "space-between",
-          textDecoration: "none",
-        }}
-      >
-        <span>{isArabic ? "الرسائل الواردة" : "Incoming messages"}</span>
-        {unreadCount > 0 ? (
-          <span
-            aria-label={isArabic ? "رسائل جديدة" : "New messages"}
+      {notificationCollections.map((collection) => {
+        const unreadCount = unreadCounts[collection.key];
+        const label = isArabic ? collection.arLabel : collection.enLabel;
+        const newLabel = isArabic ? collection.arNewLabel : collection.enNewLabel;
+        return (
+          <Link
+            key={collection.key}
+            href={`/admin/collections/${collection.slug}`}
+            aria-label={`${label}, ${unreadCount} ${newLabel}`}
             style={{
-              background: "#a33b2f",
-              borderRadius: 999,
-              color: "#fff",
-              fontSize: 11,
-              lineHeight: "20px",
-              minWidth: 22,
-              padding: "0 6px",
-              textAlign: "center",
+              alignItems: "center",
+              color: "var(--theme-text)",
+              display: "flex",
+              fontSize: 13,
+              gap: 8,
+              justifyContent: "space-between",
+              textDecoration: "none",
             }}
           >
-            {unreadCount > 99 ? "99+" : unreadCount}
-          </span>
-        ) : null}
-      </Link>
+            <span>{label}</span>
+            {unreadCount > 0 ? (
+              <span
+                aria-label={`${unreadCount} ${newLabel}`}
+                style={{
+                  background: "#a33b2f",
+                  borderRadius: 999,
+                  color: "#fff",
+                  fontSize: 11,
+                  lineHeight: "20px",
+                  minWidth: 22,
+                  padding: "0 6px",
+                  textAlign: "center",
+                }}
+              >
+                {unreadCount > 99 ? "99+" : unreadCount}
+              </span>
+            ) : null}
+          </Link>
+        );
+      })}
       <button
         type="button"
         onClick={toggleSound}
@@ -228,7 +311,7 @@ export function ContactMessagesNotification() {
           {isArabic ? "تعذر تحديث الإشعارات" : "Notifications could not refresh"}
         </p>
       ) : null}
-      {notification > 0 ? (
+      {notification && Object.values(notification).some(Boolean) ? (
         <div
           aria-live="assertive"
           role="alert"
@@ -249,24 +332,39 @@ export function ContactMessagesNotification() {
             zIndex: 10000,
           }}
         >
-          <span>
-            {isArabic
-              ? notification === 1
-                ? "وصلت رسالة جديدة"
-                : `وصلت ${notification} رسائل جديدة`
-              : notification === 1
-                ? "A new message arrived"
-                : `${notification} new messages arrived`}
-          </span>
-          <Link
-            href="/admin/collections/contact-messages"
-            style={{ color: "var(--theme-text)", fontWeight: 600, whiteSpace: "nowrap" }}
-          >
-            {isArabic ? "عرض" : "View"}
-          </Link>
+          <div style={{ display: "grid", gap: 6 }}>
+            {notificationCollections.map((collection) => {
+              const count = notification[collection.key];
+              if (!count) return null;
+              const label = isArabic ? collection.arArrived : collection.enArrived;
+              return (
+                <div key={collection.key}>
+                  <span>
+                    {isArabic && collection.key === "messages"
+                      ? count === 1
+                        ? "وصلت رسالة جديدة"
+                        : `وصلت ${count} رسائل جديدة`
+                      : isArabic
+                        ? label
+                        : count === 1 && collection.key === "messages"
+                          ? "A new message arrived"
+                          : collection.key === "messages"
+                            ? `${count} new messages arrived`
+                            : label}
+                  </span>{" "}
+                  <Link
+                    href={`/admin/collections/${collection.slug}`}
+                    style={{ color: "var(--theme-text)", fontWeight: 600, whiteSpace: "nowrap" }}
+                  >
+                    {isArabic ? "عرض" : "View"}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
           <button
             type="button"
-            onClick={() => setNotification(0)}
+            onClick={() => setNotification(null)}
             aria-label={isArabic ? "إغلاق الإشعار" : "Dismiss notification"}
             style={{
               background: "transparent",

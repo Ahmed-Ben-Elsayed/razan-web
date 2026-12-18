@@ -18,12 +18,12 @@ export async function Partners() {
       <svg
         width="268"
         height="327"
-        viewBox="0 0 268 327"
+        viewBox="0 0 268 150"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`absolute hidden md:flex z-20 inset-e-0 -bottom-11 ${locale === "en" ? "rotate-180" : ""}`}
+        className={`absolute hidden md:flex z-20 inset-e-0 -bottom-22 ${locale === "en" ? "rotate-180" : ""}`}
       >
-        <rect width="268" height="327" fill="url(#paint0_linear_35_15660)" />
+        <rect width="268" height="150" fill="url(#paint0_linear_35_15660)" />
         <defs>
           <linearGradient
             id="paint0_linear_35_15660"
@@ -41,12 +41,12 @@ export async function Partners() {
       <svg
         width="268"
         height="327"
-        viewBox="0 0 268 327"
+        viewBox="0 0 268 150"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`absolute z-10 hidden md:flex opacity-75 inset-s-0 -bottom-11 ${locale === "en" ? "rotate-180" : ""}`}
+        className={`absolute  z-10 hidden md:flex opacity-75 inset-s-0 -bottom-22 ${locale === "en" ? "rotate-180" : ""}`}
       >
-        <rect width="268" height="327" fill="url(#paint0_linear_35_15659)" />
+        <rect width="268" height="150" fill="url(#paint0_linear_35_15659)" />
         <defs>
           <linearGradient
             id="paint0_linear_35_15659"
@@ -104,50 +104,43 @@ export async function Partners() {
           </header>
         </ScrollReveal>
 
-        <div className="space-y-3">
-          {[0, 1].map((row) => (
-            <div
-              key={row}
-              className="partners-marquee-viewport overflow-hidden"
-              dir="ltr"
-              role="list"
-              aria-label={t("logosLabel")}
-            >
-              <div
-                className={`partners-marquee-track flex w-max ${row === 0 ? "partners-marquee-left" : "partners-marquee-right"}`}
-              >
-                <div className="flex shrink-0 gap-3 mt-3 pe-3">
-                  {logos.map((partner) => (
-                    <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
-                      <Image
-                        alt={locale === "ar" ? partner.nameAr : partner.nameEn}
-                        src={`${partner.logo.url}`}
-                        height={100}
-                        width={100}
-                        className="size-28 object-contain"
-                      />
-                    </div>
-                  ))}
+        <div
+          className="partners-marquee-viewport overflow-hidden"
+          dir="ltr"
+          role="list"
+          aria-label={t("logosLabel")}
+        >
+          <div className="partners-marquee-track partners-marquee-left flex w-max">
+            <div className="flex shrink-0 gap-3 mt-3 pe-3">
+              {logos.map((partner) => (
+                <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
+                  <Image
+                    alt={locale === "ar" ? partner.nameAr : partner.nameEn}
+                    src={`${partner.logo.url}`}
+                    height={100}
+                    width={100}
+                    className="size-28 object-contain"
+                  />
                 </div>
-                <div
-                  className="flex shrink-0 gap-3 mt-3 pe-3"
-                  aria-hidden="true"
-                >
-                  {logos.map((partner) => (
-                    <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
-                      <Image
-                        alt={locale === "ar" ? partner.nameAr : partner.nameEn}
-                        src={`${partner.logo.url}`}
-                        height={100}
-                        width={100}
-                        className="size-28 object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
-          ))}
+            <div
+              className="flex shrink-0 gap-3 mt-3 pe-3"
+              aria-hidden="true"
+            >
+              {logos.map((partner) => (
+                <div key={partner.id} className="flex justify-center items-center border py-3 px-10 border-gray-200 rounded-2xl ">
+                  <Image
+                    alt={locale === "ar" ? partner.nameAr : partner.nameEn}
+                    src={`${partner.logo.url}`}
+                    height={100}
+                    width={100}
+                    className="size-28 object-contain"
+                  />
+                </div>
+              ))}
+              </div>
+          </div>
         </div>
       </div>
     </section>

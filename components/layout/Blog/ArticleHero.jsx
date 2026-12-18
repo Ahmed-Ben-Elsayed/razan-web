@@ -1,6 +1,13 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { CalendarDays, Filter, Facebook, Linkedin, XIcon } from "lucide-react";
+import {
+  CalendarDays,
+  Filter,
+  Facebook,
+  Linkedin,
+  UserRound,
+  XIcon,
+} from "lucide-react";
 
 export function ArticleHero({ article, content, locale }) {
   return (
@@ -83,6 +90,15 @@ export function ArticleHero({ article, content, locale }) {
                 {content.categoryPrefix} : {article.categoryLabel}
                 <Filter size={18} className="text-[#d4ad67] me-1" />
               </span>
+              {article.author ? (
+                <span
+                  dir={locale === "ar" ? "rtl" : "ltr"}
+                  className="inline-flex flex-row-reverse items-center gap-1"
+                >
+                  {content.authorLabel}: {article.author}
+                  <UserRound size={17} className="text-[#d4ad67] me-1" />
+                </span>
+              ) : null}
             </div>
             <div
               dir={locale === "ar" ? "rtl" : "ltr"}

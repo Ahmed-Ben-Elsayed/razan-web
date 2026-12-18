@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
+import { useTopLoader } from "nextjs-toploader";
 import { ScrollReveal } from "./ScrollMotion";
 import Candidates from "../layout/Services/Candidates/Candidates";
 
@@ -30,14 +33,59 @@ export function CountryDetails({
   showCandidates = true,
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const topLoader = useTopLoader();
+  const pendingCountryId = useRef(null);
+  const requestedCountrySlug = searchParams.get("country") || selectedCountryId;
   const requestedCountry = countries.find(
-    (country) => country.id === selectedCountryId,
+    (country) =>
+      country.id === requestedCountrySlug ||
+      country.slug === requestedCountrySlug,
   );
-  const [selectedId, setSelectedId] = useState(
-    requestedCountry?.id || countries[0]?.id,
-  );
-  const selectedCountry =
-    countries.find((country) => country.id === selectedId) || countries[0];
+  const selectedCountry = requestedCountry || countries[0];
+
+  function selectCountry(country) {
+    const slug = country.slug || country.id;
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("country", slug);
+    if (country.id !== selectedCountry.id) {
+      pendingCountryId.current = country.id;
+      topLoader.start();
+    } else if (pendingCountryId.current) {
+      pendingCountryId.current = null;
+      topLoader.done();
+    }
+    router.push(
+      `${pathname}?${params.toString()}#country-${slug}`,
+      { scroll: false },
+    );
+  }
+
+  const handleCandidatesLoadingChange = useCallback((isLoading) => {
+    if (
+      isLoading ||
+      pendingCountryId.current !== selectedCountry?.id
+    ) {
+      return;
+    }
+
+    pendingCountryId.current = null;
+    topLoader.done();
+  }, [selectedCountry?.id, topLoader]);
+
+  useEffect(() => {
+    if (
+      showCandidates ||
+      pendingCountryId.current !== selectedCountry?.id
+    ) {
+      return;
+    }
+
+    pendingCountryId.current = null;
+    topLoader.done();
+  }, [selectedCountry?.id, showCandidates, topLoader]);
 
   return (
     <section
@@ -65,7 +113,7 @@ export function CountryDetails({
                     <button
                       key={country.id}
                       type="button"
-                      onClick={() => setSelectedId(country.id)}
+                      onClick={() => selectCountry(country)}
                       aria-pressed={isSelected}
                       dir={locale === "ar" ? "rtl" : "ltr"}
                       className={`relative isolate inline-flex h-12 min-w-27 shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-sm transition-colors ${
@@ -105,6 +153,7 @@ export function CountryDetails({
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={selectedCountry.id}
+                  id={`country-${selectedCountry.slug || selectedCountry.id}`}
                   dir={locale==='en' ? 'rtl' : 'ltr'}
                   className="grid items-center gap-7 lg:min-h-[354px] lg:grid-cols-[minmax(0,1fr)_minmax(17rem,1.6fr)_minmax(0,1fr)] lg:gap-8"
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
@@ -130,6 +179,17 @@ export function CountryDetails({
                         {selectedCountry.description}
                       </p>
                     )}
+                    {selectedCountry.recruitmentPrice !== null ? (
+                      <p className="mt-3 font-semibold text-sm text-[#73583e]">
+                        <span>{content.priceStartsFrom}</span>
+                        <strong className="ms-1 font-semibold">
+                          {new Intl.NumberFormat("en-US").format(
+                            selectedCountry.recruitmentPrice,
+                          )}
+                        </strong>
+                        <span className="ms-1">{content.currency}</span>
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="grid grid-cols-2 items-center gap-3 sm:gap-4 lg:col-start-2 lg:row-start-1 lg:w-full lg:max-w-[474px] lg:gap-6 lg:justify-self-center">
@@ -198,6 +258,7 @@ export function CountryDetails({
           key={selectedCountry.id}
           countryId={selectedCountry.id}
           locale={locale}
+          onLoadingChange={handleCandidatesLoadingChange}
         />
       ) : null}
     </section>

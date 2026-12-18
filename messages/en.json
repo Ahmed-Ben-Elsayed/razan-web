@@ -1,13 +1,13 @@
 {
   "Metadata": {
-    "title": "Razan Recruitment Office",
-    "description": "Razan Recruitment Office provides reliable domestic and professional labor recruitment services with fast procedures and clear contracts in line with official regulations.",
+    "title": "Razan Recruitment Company",
+    "description": "Razan Recruitment Company provides reliable domestic and professional labor recruitment services with fast procedures and clear contracts in line with official regulations.",
     "pages": {
-      "home": { "title": "Razan Recruitment Office | Trusted Recruitment Solutions", "description": "Explore domestic and professional recruitment services from Razan, with varied options, clear procedures, and ongoing support across Saudi Arabia." },
-      "about": { "title": "About Razan | Recruitment Expertise", "description": "Learn about Razan's vision and experience providing integrated recruitment solutions for individuals and businesses across Saudi Arabia." },
+      "home": { "title": "Razan Recruitment Company | Trusted Recruitment Solutions", "description": "Explore domestic and professional recruitment services from Razan, with varied options, clear procedures, and ongoing support across Saudi Arabia." },
+      "about": { "title": "About us | Razan Recruitment Expertise", "description": "Learn about Razan's vision and experience providing integrated recruitment solutions for individuals and businesses across Saudi Arabia." },
       "services": { "title": "Recruitment Services | Razan", "description": "Explore Razan's domestic and professional recruitment services and workforce solutions for individuals and businesses." },
       "countries": { "title": "Available Recruitment Countries | Razan", "description": "Explore available countries, worker options, and specialties at Razan to find talent suited to your needs." },
-      "contact": { "title": "Contact Us | Razan Recruitment Office", "description": "Contact the Razan team with questions about recruitment services or to get help and support." },
+      "contact": { "title": "Contact Us | Razan Recruitment Company", "description": "Contact the Razan team with questions about recruitment services or to get help and support." },
       "feedback": { "title": "Complaints and Suggestions | Razan", "description": "Share a complaint or suggestion with Razan and help us improve our services and your experience." },
       "review": { "title": "Leave a Comment | Razan", "description": "Share your experience with Razan and help us improve our services." },
       "customerService": { "title": "Customer Service | Razan", "description": "Contact Razan customer service for help choosing suitable workers and following up on your request." },
@@ -31,12 +31,12 @@
     "home": "Home",
     "services": "Our services",
     "countries": "Available countries",
-    "about": "About the office",
+    "about": "About us",
     "faq": "FAQ",
     "blog": "Blog",
     "menuTitle": "Where do you want to go?",
     "menuSubtitle": "Choose from the list below",
-    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Office",
+    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Company",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "countriesList": {
@@ -52,7 +52,7 @@
     }
   },
   "HomePage": {
-    "eyebrow": "Razan Recruitment Office",
+    "eyebrow": "Razan Recruitment Company",
     "title": "Reliable Labor Recruitment Services",
     "description": "We provide domestic and professional labor recruitment solutions with fast procedures and clear contracts in line with official regulations.",
     "switchLanguage": "العربية",
@@ -67,12 +67,12 @@
     "contactNotSent": "Your message was not sent; the contact form is not connected to a recipient yet."
   },
   "AboutPage": {
-    "title": "About the Office",
+    "title": "About us",
     "description": "With more than 15 years of experience, Razan is proud to provide integrated and innovative recruitment solutions, connecting outstanding talent with the needs of individuals and businesses across the Kingdom, according to the highest standards of quality and transparency.",
     "primaryCta": "Request your worker now",
     "secondaryCta": "Learn more about us!",
-    "heroImageAlt": "About Razan Recruitment Office",
-    "principlesLabel": "Razan Office mission and vision",
+    "heroImageAlt": "About Razan Recruitment Company",
+    "principlesLabel": "Razan Company's mission and vision",
     "missionTitle": "Our mission",
     "missionDescription": "We provide professional and timely recruitment services designed to fully meet our clients' expectations. We carefully select and train qualified talent, uphold transparency and efficient procedures, and provide ongoing support to help ensure successful placements. We believe our success depends on our clients' success, and work hard to deliver solutions that meet their needs.",
     "missionImageAlt": "Workers providing cleaning and household services",
@@ -83,7 +83,7 @@
   "ContactPage": {
     "title": "We are here to help. Contact us today",
     "description": "Our recruitment specialists are ready to answer your questions and provide the support you need.",
-    "imageAlt": "Razan office and customer support team",
+    "imageAlt": "Razan company and customer support team",
     "directTitle": "Contact us directly",
     "phoneTitle": "Call us",
     "emailTitle": "Email us",
@@ -139,7 +139,7 @@
   },
   "ServicesIntro": {
     "title": "Our integrated services",
-    "description": "At Razan Office, we provide complete workforce solutions for your needs. Whether you are looking for staff for your home or specialized professionals for your business, we offer flexible, reliable options tailored to your requirements.",
+    "description": "At Razan Company, we provide complete workforce solutions for your needs. Whether you are looking for staff for your home or specialized professionals for your business, we offer flexible, reliable options tailored to your requirements.",
     "primaryCta": "Request your worker now",
     "secondaryCta": "Learn more about us",
     "imageAlt": "A group of professionals from different fields"
@@ -195,12 +195,12 @@
   "Hero": {
     "titleStart": "Your trusted partner for recruiting",
     "titleAccent": "the world's best talent",
-    "description": "Razan Abdul Fattah Sharaf Office is a leader in recruitment in Saudi Arabia. We bring you the best talent from around the world with quality and integrity.",
+    "description": "Razan Abdul Fattah Sharaf Company is a leader in recruitment in Saudi Arabia. We bring you the best talent from around the world with quality and integrity.",
     "primaryCta": "Request your worker now",
     "secondaryCta": "Browse our services",
     "switchLanguage": "Change language to Arabic",
     "openMenu": "Open menu",
-    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Office",
+    "logoAlt": "Razan Abdulfattah Sharaf Recruitment Company",
     "galleryAlt": "Recruitment service photos",
     "photo1Alt": "Professional domestic worker",
     "photo2Alt": "Two professional domestic workers",
@@ -264,7 +264,7 @@
     }
   },
   "Stats": {
-    "sectionLabel": "Razan office statistics",
+    "sectionLabel": "Razan company statistics",
     "support": "Fast support",
     "countries": "Trusted countries",
     "license": "Licensed and compliant"
@@ -273,6 +273,8 @@
     "title": "Available recruitment countries",
     "description": "A broad network of international partners to bring you the best talent.",
     "browse": "View country profile",
+    "priceStartsFrom": "Starting from",
+    "currency": "SAR",
     "paginationLabel": "Country pages",
     "previous": "Previous page",
     "next": "Next page",
@@ -333,7 +335,7 @@
   "CustomerServicePage": {
     "title": "Customer service. We are here for you",
     "description": "Our dedicated team is ready to help you choose the right talent and manage your requests with care and professionalism.",
-    "imageAlt": "Customer service team at Razan Recruitment Office",
+    "imageAlt": "Customer service team at Razan Recruitment Company",
     "searchLabel": "Search the customer service team",
     "searchPlaceholder": "Search by name or job title",
     "emptyState": "No matching results found.",
@@ -344,7 +346,7 @@
   "FAQPage": {
     "title": "Have a question? Find your answer here",
     "description": "Browse answers to common questions about our recruitment services and procedures.",
-    "imageAlt": "Razan office and customer service team",
+    "imageAlt": "Razan company and customer service team",
     "primaryCta": "Contact us now",
     "secondaryCta": "Browse questions",
     "questionsLabel": "Questions and answers",
@@ -411,6 +413,7 @@
     "browseMore": "Browse more",
     "newLabel": "New",
     "readMore": "Read more",
+    "authorLabel": "By",
     "articleUi": {
       "breadcrumbLabel": "Article breadcrumb",
       "blogLabel": "Blog",
@@ -427,7 +430,7 @@
   "BlogPage": {
     "title": "Razan Recruitment Blog and Latest News",
     "description": "Explore the latest news, insights, and advice to guide you through the recruitment process.",
-    "imageAlt": "Razan office and its team",
+    "imageAlt": "Razan company and its team",
     "primaryCta": "Contact us now",
     "secondaryCta": "Browse articles",
     "articlesTitle": "Recruitment articles and news",
@@ -456,14 +459,15 @@
     },
     "countriesTitle": "Available countries",
     "countries": ["Philippines", "Kenya", "Ethiopia", "Bangladesh", "Pakistan", "Sudan", "Morocco", "Tunisia"],
-    "aboutTitle": "About the office",
+    "aboutTitle": "About us",
     "about": {
       "about": "About us",
       "blog": "Blog",
       "faq": "Frequently asked questions",
       "office": "Learn more about us",
       "support": "Customer support",
-      "feedback": "Feedback and suggestions"
+      "feedback": "Feedback and suggestions",
+      "review": "Add your comment"
     },
     "contactTitle": "Contact us",
     "customerServiceSection": "Customer service:",
@@ -472,7 +476,7 @@
     "workingHoursSection": "Working hours:",
     "mainAddress": "Kingdom of Saudi Arabia",
     "socialLabel": "Social media accounts",
-    "copyright": "All rights reserved © {year} Razan Abdulfattah Sharaf Recruitment Office.",
+    "copyright": "All rights reserved © {year} Razan Abdulfattah Sharaf Recruitment Company.",
     "privacy": "Privacy policy",
     "terms": "Terms and conditions",
     "contentUnavailable": "The terms and conditions are being prepared. Please contact us if you need information about our services."

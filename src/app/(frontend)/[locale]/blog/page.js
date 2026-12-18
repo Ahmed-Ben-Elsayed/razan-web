@@ -10,6 +10,7 @@ import {
   getBlogPosts,
   getFeaturedBlogPost,
 } from "@/apiServices/blogs";
+import { getFaqSectionContent } from "@/apiServices/faqs";
 
 const blogPageSize = 6;
 
@@ -22,7 +23,7 @@ export default async function BlogRoutePage({ searchParams }) {
   const params = await searchParams;
   const pageT = await getTranslations("BlogPage");
   const blogT = await getTranslations("Blog");
-  const faqT = await getTranslations("FAQ");
+  const faqContent = await getFaqSectionContent(locale);
   const categories = await getBlogCategories(locale);
   const requestedCategory =
     typeof params.category === "string" ? params.category : "";
@@ -67,16 +68,8 @@ export default async function BlogRoutePage({ searchParams }) {
     previousPage: pageT("previousPage"),
     nextPage: pageT("nextPage"),
     readMore: blogT("readMore"),
+    authorLabel: blogT("authorLabel"),
   };
-  const faqContent = {
-    title: faqT("title"),
-    description: faqT("description"),
-    items: faqT.raw("items"),
-    ctaTitle: faqT("ctaTitle"),
-    ctaDescription: faqT("ctaDescription"),
-    ctaButton: faqT("ctaButton"),
-  };
-
   return (
     <main className="flex-1">
       <Hero

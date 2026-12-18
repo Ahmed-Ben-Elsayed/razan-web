@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, MessageSquarePlus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,19 @@ export function CommentsClient({ locale, content, comments }) {
     activePage * commentsPerPage,
     (activePage + 1) * commentsPerPage,
   );
+
+  useEffect(() => {
+    if (shouldReduceMotion || pageCount < 2) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setDirection(1);
+      setActivePage((currentPage) => (currentPage + 1) % pageCount);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [pageCount, shouldReduceMotion]);
 
   function goToPage(nextPage) {
     const nextPageIndex = (nextPage + pageCount) % pageCount;

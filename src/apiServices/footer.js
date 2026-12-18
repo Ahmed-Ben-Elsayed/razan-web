@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { createSlug } from "../utils/createSlug.js";
 
 export const GetFooter = async ({ locale = "ar" } = {}) => {
   if (locale !== "ar" && locale !== "en") {
@@ -43,14 +44,24 @@ export const GetFooterCountries = async ({ locale = "ar" } = {}) => {
       },
     });
 
-    return result.docs.map((country) => ({
-      id: String(country.id),
-      label:
-        locale === "ar"
-          ? country.nameAr || country.nameEn
-          : country.nameEn || country.nameAr,
-      href: `/countries?country=${encodeURIComponent(country.id)}#country-details`,
-    })).filter((country) => country.label);
+    return result.docs
+      .map((country) => {
+        const getName = (value) =>
+          typeof value === "string"
+            ? value
+            : value?.[locale] || value?.en || value?.ar || "";
+        const nameEn = getName(country.nameEn);
+        const nameAr = getName(country.nameAr);
+        const slug = createSlug(nameEn || nameAr) || String(country.id);
+        const label = locale === "ar" ? nameAr || nameEn : nameEn || nameAr;
+
+        return {
+          id: String(country.id),
+          label,
+          href: `/countries?country=${encodeURIComponent(slug)}#country-${encodeURIComponent(slug)}`,
+        };
+      })
+      .filter((country) => country.label);
   } catch (error) {
     console.error("Unable to load footer countries.", error);
     return [];

@@ -67,6 +67,11 @@ export async function Blog() {
                 <Link href={`/blog/${article.categorySlug}/${article.slug}`} className="text-md font-normal leading-6 text-[#171411] transition-colors hover:text-[#73583e] sm:text-[18px]">
                   {article.title}
                 </Link>
+                {article.author ? (
+                  <p className="mt-2 text-xs text-[#737373]">
+                    {t("authorLabel")}: {article.author}
+                  </p>
+                ) : null}
                 <p className="mt-2 line-clamp-3 text-sm font-medium leading-[1.7] text-[#737373]">
                   {article.description}
                 </p>

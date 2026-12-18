@@ -26,6 +26,7 @@ const aboutLinks = [
   ["office", "/about"],
   ["support", "/customer-service"],
   ["feedback", "/feedback"],
+  ["review", "/review"],
 ];
 
 function FooterLink({ href, children }) {

@@ -6,7 +6,9 @@ import { routing } from "@/i18n/routing";
 import "../../globals.css";
 import { Navbar } from "../../../../components/layout/Navbar/Navbar";
 import { Footer } from "../../../../components/layout/Footer/Footer";
+import { FloatingContact } from "../../../../components/layout/FloatingContact";
 import NextTopLoader from "nextjs-toploader";
+import { getSiteMetadata } from "@/i18n/metadata";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -15,11 +17,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 export async function generateMetadata() {
-  const messages = await getMessages();
-  return {
-    title: messages.Metadata.title,
-    description: messages.Metadata.description,
-  };
+  return getSiteMetadata();
 }
 
 export function generateStaticParams() {
@@ -46,6 +44,7 @@ export default async function LocaleLayout({ children, params }) {
           <Navbar />
           {children}
           <Footer />
+          <FloatingContact />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -103,6 +103,7 @@ const mapPost = (post, locale) => {
     slug,
     title,
     description: getText(isArabic ? post.descAr : post.descEn),
+    author: getText(post.author).trim(),
     image:
       post.img &&
       typeof post.img === "object" &&

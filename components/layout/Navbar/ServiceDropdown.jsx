@@ -11,11 +11,13 @@ export default function ServiceDropdown({
   services,
   isActive = false,
   onSelect,
+  variant = "mobile",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const isMobile = variant === "mobile";
   const shouldReduceMotion = useReducedMotion();
-  const optionsId = "mobile-service-options";
+  const optionsId = `service-options-${variant}`;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,17 +42,32 @@ export default function ServiceDropdown({
   }, [isOpen]);
 
   return (
-    <div ref={dropdownRef} className="w-full">
+    <div
+      ref={dropdownRef}
+      className={isMobile ? "w-full" : "relative"}
+    >
       <div
-        className={`flex min-h-10 items-center rounded-lg border ps-3 pe-1 text-sm transition-colors hover:bg-[#faf8f3] ${
-          isActive ? "border-[#b38b56] font-semibold" : "border-[#eee9e5]"
-        }`}
+        className={
+          isMobile
+            ? `flex min-h-10 items-center rounded-lg border ps-3 pe-1 text-sm transition-colors hover:bg-[#faf8f3] ${
+                isActive ? "border-[#b38b56] font-semibold" : "border-[#eee9e5]"
+              }`
+            : "flex items-center gap-1.5 whitespace-nowrap text-[14px] font-medium"
+        }
       >
         <Link
           href={pageHref}
           onClick={onSelect}
           aria-current={isActive ? "page" : undefined}
-          className="flex-1"
+          className={
+            isMobile
+              ? "flex-1"
+              : `relative flex-1 ${
+                  isActive
+                    ? "font-bold after:absolute after:-bottom-3.5 after:inset-s-0 after:h-0.5 after:w-full after:bg-[#d4b06e]"
+                    : ""
+                }`
+          }
         >
           {label}
         </Link>
@@ -68,7 +85,7 @@ export default function ServiceDropdown({
             width={16}
             height={16}
             className={`transition-transform duration-200 ${
-              isOpen ? "" : "rotate-x-180"
+              isOpen ? "" : isMobile ? "rotate-x-180" : "rotate-180"
             }`}
           />
         </button>
@@ -77,18 +94,42 @@ export default function ServiceDropdown({
         {isOpen && (
           <motion.ul
             id={optionsId}
-            initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : isMobile
+                  ? { height: 0, opacity: 0 }
+                  : { opacity: 0, y: -4 }
+            }
+            animate={
+              isMobile
+                ? { height: "auto", opacity: 1 }
+                : { opacity: 1, y: 0 }
+            }
+            exit={
+              shouldReduceMotion
+                ? undefined
+                : isMobile
+                  ? { height: 0, opacity: 0 }
+                  : { opacity: 0, y: -4 }
+            }
             transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-            className="space-y-0.5 overflow-hidden pb-2 ps-4 pt-1"
+            className={
+              isMobile
+                ? "space-y-0.5 overflow-hidden pb-2 ps-4 pt-1"
+                : "absolute inset-s-0 top-full z-30 mt-3 min-w-36 rounded-lg border border-[#eee7da] bg-white py-2 shadow-lg"
+            }
           >
             {services.map(({ id, label: serviceLabel, href }) => (
               <li key={id}>
                 <Link
                   href={href}
                   onClick={onSelect}
-                  className="block rounded-lg px-3 py-1.5 text-sm text-[#777] transition-colors hover:bg-[#faf8f3] hover:text-[#705234]"
+                  className={
+                    isMobile
+                      ? "block rounded-lg px-3 py-1.5 text-sm text-[#777] transition-colors hover:bg-[#faf8f3] hover:text-[#705234]"
+                      : "block whitespace-nowrap px-4 py-2 text-sm hover:bg-[#faf8f3]"
+                  }
                 >
                   {serviceLabel}
                 </Link>

@@ -20,7 +20,7 @@ function CountryImage({ src, alt, className, ...props }) {
 }
 
 function CountryCard({ country, content, locale }) {
-  const countryHref = `/countries?country=${encodeURIComponent(country.id)}#country-details`;
+  const countryHref = `/countries?country=${encodeURIComponent(country.slug)}#country-${encodeURIComponent(country.slug)}`;
 
   return (
     <article
@@ -54,6 +54,15 @@ function CountryCard({ country, content, locale }) {
           <p className="text-xs font-medium leading-5 text-[#8c8c8c]">
             {country.workforce}
           </p>
+          {country.recruitmentPrice !== null ? (
+            <p className="mt-2 text-[12px] font-semibold leading-5 text-[#73583e]">
+              <span>{content.priceStartsFrom}</span>
+              <strong className="ms-1 font-semibold">
+                {new Intl.NumberFormat("en-US").format(country.recruitmentPrice)}
+              </strong>
+              <span className="ms-1">{content.currency}</span>
+            </p>
+          ) : null}
           <Link
             href={countryHref}
             className="mt-1 inline-flex items-center gap-1 text-xs font-bold leading-6 text-[#6c5136] hover:text-[#4b3828]"

@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { sendComplaint } from "@/app/actions/contactMessages";
 import { Hero } from "../../../../../components/shared/Hero";
 import { ContactContent } from "../../../../../components/layout/Contact/ContactContent";
 import { Customers } from "../../../../../components/layout/Customers/Customers";
@@ -7,7 +8,6 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { GetContactData } from "@/apiServices/contact";
 import { getFaqs } from "@/apiServices/faqs";
 import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
-import { GetServices } from "@/apiServices/services";
 
 export async function generateMetadata() {
   return getPageMetadata("feedback");
@@ -15,17 +15,13 @@ export async function generateMetadata() {
 
 export default async function FeedbackPage() {
   const locale = await getLocale();
-  const [t, faqT, faqPageT, footerT, contact, faqData, cmsServices] = await Promise.all([
+  const [t, faqT, faqPageT, footerT, contact, faqData] = await Promise.all([
     getTranslations("FeedbackPage"),
     getTranslations("FAQ"),
     getTranslations("FAQPage"),
     getTranslations("Footer"),
     GetContactData({ locale }),
     getFaqs(1, "", false, locale),
-    GetServices({ locale }).catch((error) => {
-      console.error("Unable to load feedback services.", error);
-      return [];
-    }),
   ]);
   const phoneCountries = getPhoneCountries(locale);
   const getPhones = (group) =>
@@ -82,7 +78,7 @@ export default async function FeedbackPage() {
     phonePlaceholder: t("phonePlaceholder"),
     service: t("service"),
     servicePlaceholder: t("servicePlaceholder"),
-    services: cmsServices.map((service) => service.title).filter(Boolean),
+    services: t.raw("services"),
     message: t("message"),
     messagePlaceholder: t("messagePlaceholder"),
     submit: t("submit"),
@@ -108,6 +104,8 @@ export default async function FeedbackPage() {
         locale={locale}
         content={content}
         phoneCountries={phoneCountries}
+        submitAction={sendComplaint}
+        messageRequired
       />
       <Customers homeOnly />
       <FAQ locale={locale} content={faqContent} />

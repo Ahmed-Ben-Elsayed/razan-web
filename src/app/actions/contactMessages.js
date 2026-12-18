@@ -10,7 +10,7 @@ import {
 const getFormText = (value) =>
   typeof value === "string" ? value.trim() : "";
 
-export async function sendContactMessage(_previousState, formData) {
+async function saveContactSubmission(collection, formData) {
   const name = getFormText(formData.get("name"));
   const email = getFormText(formData.get("email"));
   const phone = getFormText(formData.get("phone"));
@@ -29,7 +29,8 @@ export async function sendContactMessage(_previousState, formData) {
     !/^[\d\s().-]+$/.test(phone) ||
     phone.replace(/\D/g, "").length < 4 ||
     phone.replace(/\D/g, "").length > 15 ||
-    !service ||
+    (collection === "complaints" && !service) ||
+    !message ||
     service.length > 120 ||
     message.length > 5000
   ) {
@@ -41,14 +42,15 @@ export async function sendContactMessage(_previousState, formData) {
 
   try {
     const payload = await getPayload({ config });
+    const typeField =
+      collection === "complaints" ? "feedbackType" : "service";
     await payload.create({
-      collection: "contact-messages",
+      collection,
       data: {
         name,
         email,
         phone: normalizedPhone,
-        phoneCountry,
-        service,
+        [typeField]: service,
         message,
         status: "new",
       },
@@ -57,7 +59,20 @@ export async function sendContactMessage(_previousState, formData) {
 
     return { status: "success" };
   } catch (error) {
-    console.error("Unable to save contact form message.", error);
+    console.error(
+      collection === "complaints"
+        ? "Unable to save complaint or feedback."
+        : "Unable to save contact form message.",
+      error,
+    );
     return { status: "error" };
   }
+}
+
+export async function sendContactMessage(_previousState, formData) {
+  return saveContactSubmission("contact-messages", formData);
+}
+
+export async function sendComplaint(_previousState, formData) {
+  return saveContactSubmission("complaints", formData);
 }

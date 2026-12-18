@@ -5,6 +5,7 @@ import { FAQ } from "../../../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../../../components/layout/Blog/Blog";
 import { getPageMetadata } from "@/i18n/metadata";
 import { getBlogPost } from "@/apiServices/blogs";
+import { getFaqSectionContent } from "@/apiServices/faqs";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
@@ -16,8 +17,11 @@ export default async function BlogArticlePage({ params }) {
   const article = await getBlogPost(locale, category, slug);
   if (!article) notFound();
 
-  const t = await getTranslations("Blog.articleUi");
-  const faqT = await getTranslations("FAQ");
+  const [t, faqContent, blogT] = await Promise.all([
+    getTranslations("Blog.articleUi"),
+    getFaqSectionContent(locale),
+    getTranslations("Blog"),
+  ]);
   const content = {
     breadcrumbLabel: t("breadcrumbLabel"),
     blogLabel: t("blogLabel"),
@@ -29,14 +33,7 @@ export default async function BlogArticlePage({ params }) {
     ctaTitle: t("ctaTitle"),
     ctaDescription: t("ctaDescription"),
     ctaButton: t("ctaButton"),
-  };
-  const faqContent = {
-    title: faqT("title"),
-    description: faqT("description"),
-    items: faqT.raw("items"),
-    ctaTitle: faqT("ctaTitle"),
-    ctaDescription: faqT("ctaDescription"),
-    ctaButton: faqT("ctaButton"),
+    authorLabel: blogT("authorLabel"),
   };
   return (
     <main className="flex-1">
