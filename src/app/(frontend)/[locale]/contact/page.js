@@ -9,6 +9,8 @@ import { GetContactData } from "@/apiServices/contact";
 import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
 import { GetServices } from "@/apiServices/services";
 import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
+import { getPayload } from "payload";
+import config from "@payload-config";
 
 export async function generateMetadata() {
   return getPageMetadata("contact");
@@ -17,6 +19,11 @@ export async function generateMetadata() {
 export default async function ContactPage({ searchParams }) {
   const params = await searchParams;
   const locale = await getLocale();
+  const payload = await getPayload({ config });
+  const settings = await payload.findGlobal({ slug: "contact-page", depth: 2 }).catch(() => ({}));
+  const hero = settings.hero || {};
+  const pageText = (key) => hero?.[`${key}Bilingual`]?.[locale] || "";
+  const text = (group,key) => group?.[`${key}Bilingual`]?.[locale] || "";
   const t = await getTranslations("ContactPage");
   const footerT = await getTranslations("Footer");
   const contact = await GetContactData({ locale });
@@ -93,29 +100,18 @@ export default async function ContactPage({ searchParams }) {
     privacy: t("privacy"),
   };
 
+  const blocks = {
+    hero: <Hero sectionId="contact-intro" image={hero.image?.url || "/about/about.svg"} imageWidth={1296} imageHeight={454} imageAlt={pageText("imageAlt") || t("imageAlt")} title={pageText("title") || t("title")} description={pageText("description") || t("description")} showActions={false} />,
+    form: <ContactContent locale={locale} content={content} phoneCountries={phoneCountries} submitAction={sendContactMessage} serviceRequired={false} messageRequired />,
+    customers: <Customers content={{...settings.customers,title:text(settings.customers,"title"),description:text(settings.customers,"description")}} />,
+    recruitmentBanner: <RecruitmentBanner content={{...settings.recruitmentBanner,title:text(settings.recruitmentBanner,"title"),description:text(settings.recruitmentBanner,"description"),image:settings.recruitmentBanner?.image?.url,imageAlt:text(settings.recruitmentBanner,"imageAlt")}} />,
+  };
+  const fallback = ["hero","form","customers","recruitmentBanner"];
+  const order = Array.isArray(settings.sections) && settings.sections.length ? [...new Map(settings.sections.filter(x=>x.enabled!==false&&blocks[x.sectionKey]).sort((a,b)=>(a.order||999)-(b.order||999)).map(x=>[x.sectionKey,x])).values()].map(x=>x.sectionKey) : fallback;
   return (
     <main className="flex-1">
       <PageStructuredData locale={locale} pageKey="contact" />
-      <Hero
-        sectionId="contact-intro"
-        image="/about/about.svg"
-        imageWidth={1296}
-        imageHeight={454}
-        imageAlt={t("imageAlt")}
-        title={t("title")}
-        description={t("description")}
-        showActions={false}
-      />
-      <ContactContent
-        locale={locale}
-        content={content}
-        phoneCountries={phoneCountries}
-        submitAction={sendContactMessage}
-        serviceRequired={false}
-        messageRequired
-      />
-      <Customers />
-      <RecruitmentBanner />
+      {order.map(key=><span key={key} className="contents">{blocks[key]}</span>)}
     </main>
   );
 }

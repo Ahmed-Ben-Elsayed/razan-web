@@ -70,16 +70,21 @@ export function CustomerServiceTeam({ locale, content, initialCustomers }) {
       aria-busy={isLoading}
     >
       <div className="mx-auto max-w-6xl">
-        <label className="mx-auto mb-7 flex max-w-md items-center gap-2 rounded-md border border-[#eee9e5] bg-white px-3 py-2 text-[#8c8279]">
-          <Search size={15} aria-hidden="true" />
-          <input
-            value={query}
-            onChange={(event) => updateQuery(event.target.value)}
-            placeholder={content.searchPlaceholder}
-            aria-label={content.searchLabel}
-            className="w-full bg-transparent text-xs outline-none"
-          />
-        </label>
+        <div className="mx-auto mb-7 max-w-md">
+          <label htmlFor="customer-service-search" className="mb-1.5 block text-xs font-semibold text-[#171411] sm:text-sm">
+            {content.searchLabel}
+          </label>
+          <div className="flex min-h-9 items-center gap-2 rounded-lg border border-[#eee9e5] bg-white px-3 py-1.5 text-[#8c8279] sm:min-h-10 sm:px-4">
+            <Search size={19} aria-hidden="true" />
+            <input
+              id="customer-service-search"
+              value={query}
+              onChange={(event) => updateQuery(event.target.value)}
+              placeholder={content.searchPlaceholder}
+              className="w-full bg-transparent text-sm outline-none placeholder:text-xs sm:text-base sm:placeholder:text-sm"
+            />
+          </div>
+        </div>
 
         {error && (
           <p role="alert" className="mb-4 text-center text-sm text-red-600">

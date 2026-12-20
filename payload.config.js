@@ -127,6 +127,12 @@ const homeTextLabelsEn = {
   logosLabel: "Partner logos description",
   browseMore: "Browse more link text",
   readMore: "Read article link text",
+  missionTitle: "Mission title",
+  missionDescription: "Mission description",
+  visionTitle: "Vision title",
+  visionDescription: "Vision description",
+  searchLabel: "Search label",
+  searchPlaceholder: "Search placeholder",
 };
 
 const homeTextDescriptions = {
@@ -137,6 +143,27 @@ const homeTextDescriptions = {
 };
 
 const homeGroupLabelsEn = {
+  license: "License card",
+  quality: "Quality card",
+  experience: "Experience card",
+  "مقدمة من نحن": "About page introduction",
+  "مقدمة صفحة الدول": "Countries page introduction",
+  "مقدمة صفحة خدمة العملاء": "Customer service page introduction",
+  "مقدمة صفحة الشكاوى والمقترحات": "Complaints and suggestions page introduction",
+  "الرؤية والرسالة": "Vision and mission",
+  "قسم فريق خدمة العملاء": "Customer service team section",
+  "أسئلة الصفحة": "Page questions",
+  "قسم المقالات": "Articles section",
+  "بانر التواصل": "Contact banner",
+  "محتوى قسم الدول": "Countries section content",
+  customers: "Customers section",
+  comments: "Customer reviews section",
+  faq: "FAQ section",
+  partners: "Partners section",
+  blog: "Blog section",
+  office: "Vision and mission section",
+  features: "Features section",
+  solutions: "Solutions section",
   "مقدمة الصفحة": "Page introduction",
   "قسم المميزات": "Features section",
   "الحلول": "Solutions",
@@ -2512,6 +2539,177 @@ export default buildConfig({
         },
       ],
     },
+    {
+      slug: "services-page",
+      label: { ar: "محتوى صفحة الخدمات", en: "Services page content" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "sections",
+          type: "array",
+          label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" },
+          defaultValue: ["hero", "stats", "services", "customers", "recruitmentBanner", "comments", "blog"].map((sectionKey, index) => ({ sectionKey, enabled: true, order: index + 1 })),
+          fields: [
+            { name: "sectionKey", type: "select", required: true, options: [
+              { label: { ar: "المقدمة", en: "Hero" }, value: "hero" },
+              { label: { ar: "الإحصائيات", en: "Statistics" }, value: "stats" },
+              { label: { ar: "الخدمات", en: "Services" }, value: "services" },
+              { label: { ar: "العملاء", en: "Customers" }, value: "customers" },
+              { label: { ar: "بانر طلب العمالة", en: "Recruitment banner" }, value: "recruitmentBanner" },
+              { label: { ar: "آراء العملاء", en: "Customer reviews" }, value: "comments" },
+              { label: { ar: "المقالات", en: "Articles" }, value: "blog" },
+            ], label: { ar: "القسم", en: "Section" } },
+            { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } },
+            { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+          ],
+        },
+        homeCopyGroup("hero", "مقدمة صفحة الخدمات", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+          {
+            name: "image",
+            type: "upload",
+            relationTo: "media",
+            label: { ar: "صورة المقدمة", en: "Intro image" },
+          },
+          ...localizedHomeText("imageAlt", "وصف الصورة"),
+        ]),
+        homeCopyGroup("customers", "قسم العملاء", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+        ]),
+        homeCopyGroup("blog", "قسم المقالات", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+          { name: "postLimit", type: "number", min: 1, max: 12, defaultValue: 3, label: { ar: "عدد المقالات المعروضة", en: "Number of articles" } },
+        ]),
+        homeCopyGroup("stats", "قسم الإحصائيات", [
+          ...homeLegacyTextFields("sectionLabel"),
+          { name: "backgroundImage", type: "upload", relationTo: "media", label: { ar: "خلفية الإحصائيات", en: "Statistics background" }, admin: { hidden: true } },
+          ...localizedHomeText("supportLabel", "وصف دعم العملاء"),
+          { name: "supportValue", type: "number", min: 0, label: { ar: "قيمة دعم العملاء القديمة", en: "Legacy support value" }, admin: { hidden: true } },
+          ...homeLegacyTextFields("supportSuffix"),
+          ...localizedHomeText("supportDisplay", "القيمة المعروضة"),
+          ...localizedHomeText("countriesLabel", "وصف الدول"),
+          ...homeLegacyTextFields("countriesPrefix"),
+          ...homeLegacyTextFields("countriesSuffix"),
+          ...localizedHomeText("countriesFormat", "تنسيق عدد الدول"),
+          ...localizedHomeText("licenseLabel", "وصف الترخيص"),
+          { name: "licenseValue", type: "number", min: 0, max: 100, label: { ar: "نسبة الترخيص", en: "License percentage" }, admin: { placeholder: { ar: "100", en: "100" } } },
+        ]),
+        homeCopyGroup("recruitmentBanner", "بانر طلب العمالة", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+          { name: "image", type: "upload", relationTo: "media", label: { ar: "الصورة", en: "Image" } },
+          ...localizedHomeText("imageAlt", "وصف الصورة"),
+        ]),
+        homeCopyGroup("comments", "قسم آراء العملاء", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+        ]),
+      ],
+    },
+    {
+      slug: "countries-page",
+      label: { ar: "محتوى صفحة الدول", en: "Countries page content" },
+      access: { read: () => true, update: ({ req }) => ["admin", "editor"].includes(req.user?.role) },
+      fields: [
+        { name: "sections", type: "array", label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" },
+          defaultValue: ["hero", "countries", "stats", "customers", "comments", "faq", "blog"].map((sectionKey, index) => ({ sectionKey, enabled: true, order: index + 1 })),
+          fields: [
+            { name: "sectionKey", type: "select", required: true, label: { ar: "القسم", en: "Section" }, options: [
+              { label: { ar: "المقدمة", en: "Hero" }, value: "hero" }, { label: { ar: "الدول", en: "Countries" }, value: "countries" },
+              { label: { ar: "الإحصائيات", en: "Statistics" }, value: "stats" }, { label: { ar: "العملاء", en: "Customers" }, value: "customers" },
+              { label: { ar: "آراء العملاء", en: "Customer reviews" }, value: "comments" }, { label: { ar: "الأسئلة الشائعة", en: "FAQ" }, value: "faq" },
+              { label: { ar: "المقالات", en: "Articles" }, value: "blog" },
+            ] },
+            { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } },
+            { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+          ] },
+        homeCopyGroup("hero", "مقدمة صفحة الدول", [
+          ...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }),
+          { name: "image", type: "upload", relationTo: "media", label: { ar: "صورة المقدمة", en: "Intro image" } }, ...localizedHomeText("imageAlt", "وصف الصورة"),
+        ]),
+        homeCopyGroup("countries", "محتوى قسم الدول", [
+          ...localizedHomeText("title", "العنوان"),
+          ...localizedHomeText("description", "الوصف", { textarea: true }),
+        ]),
+        homeCopyGroup("stats", "قسم الإحصائيات", [
+          ...homeLegacyTextFields("sectionLabel"), { name: "backgroundImage", type: "upload", relationTo: "media", label: { ar: "خلفية الإحصائيات", en: "Statistics background" }, admin: { hidden: true } },
+          ...localizedHomeText("supportLabel", "وصف دعم العملاء"), { name: "supportValue", type: "number", min: 0, admin: { hidden: true } }, ...homeLegacyTextFields("supportSuffix"),
+          ...localizedHomeText("supportDisplay", "القيمة المعروضة"), ...localizedHomeText("countriesLabel", "وصف الدول"), ...homeLegacyTextFields("countriesPrefix"), ...homeLegacyTextFields("countriesSuffix"),
+          ...localizedHomeText("countriesFormat", "تنسيق عدد الدول"), ...localizedHomeText("licenseLabel", "وصف الترخيص"), { name: "licenseValue", type: "number", min: 0, max: 100, label: { ar: "نسبة الترخيص", en: "License percentage" } },
+        ]),
+        ...["customers", "comments", "faq"].map((key) => homeCopyGroup(key, key === "faq" ? "الأسئلة الشائعة" : key === "comments" ? "آراء العملاء" : "قسم العملاء", [
+          ...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }),
+        ])),
+        homeCopyGroup("blog", "قسم المقالات", [ ...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }), { name: "postLimit", type: "number", min: 1, max: 12, defaultValue: 3, label: { ar: "عدد المقالات المعروضة", en: "Number of articles" } } ]),
+      ],
+    },
+    {
+      slug: "customer-service-page",
+      label: { ar: "محتوى صفحة خدمة العملاء", en: "Customer service page content" },
+      access: { read: () => true, update: ({ req }) => ["admin", "editor"].includes(req.user?.role) },
+      fields: [
+        { name: "sections", type: "array", label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" }, defaultValue: ["hero", "team", "faq", "blog"].map((sectionKey, index) => ({ sectionKey, enabled: true, order: index + 1 })), fields: [
+          { name: "sectionKey", type: "select", required: true, label: { ar: "القسم", en: "Section" }, options: [{ label: { ar: "المقدمة", en: "Hero" }, value: "hero" }, { label: { ar: "فريق خدمة العملاء", en: "Customer service team" }, value: "team" }, { label: { ar: "الأسئلة الشائعة", en: "FAQ" }, value: "faq" }, { label: { ar: "المقالات", en: "Articles" }, value: "blog" }] },
+          { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } }, { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+        ] },
+        homeCopyGroup("hero", "مقدمة صفحة خدمة العملاء", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }), { name: "image", type: "upload", relationTo: "media", label: { ar: "صورة المقدمة", en: "Intro image" } }, ...localizedHomeText("imageAlt", "وصف الصورة")]),
+        homeCopyGroup("team", "قسم فريق خدمة العملاء", [...localizedHomeText("searchLabel", "عنوان البحث"), ...localizedHomeText("searchPlaceholder", "نص حقل البحث")]),
+        homeCopyGroup("faq", "قسم الأسئلة الشائعة", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true })]),
+        homeCopyGroup("blog", "قسم المقالات", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }), { name: "postLimit", type: "number", min: 1, max: 12, defaultValue: 3, label: { ar: "عدد المقالات المعروضة", en: "Number of articles" } }]),
+      ],
+    },
+    {
+      slug: "feedback-page",
+      label: { ar: "محتوى صفحة الشكاوى والمقترحات", en: "Complaints and suggestions page content" },
+      access: { read: () => true, update: ({ req }) => ["admin", "editor"].includes(req.user?.role) },
+      fields: [
+        { name: "sections", type: "array", label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" }, defaultValue: ["hero", "form", "customers", "faq"].map((sectionKey, index) => ({ sectionKey, enabled: true, order: index + 1 })), fields: [
+          { name: "sectionKey", type: "select", required: true, label: { ar: "القسم", en: "Section" }, options: [{ label: { ar: "المقدمة", en: "Hero" }, value: "hero" }, { label: { ar: "نموذج الشكوى", en: "Feedback form" }, value: "form" }, { label: { ar: "العملاء", en: "Customers" }, value: "customers" }, { label: { ar: "الأسئلة الشائعة", en: "FAQ" }, value: "faq" }] },
+          { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } }, { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+        ] },
+        homeCopyGroup("hero", "مقدمة صفحة الشكاوى والمقترحات", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true }), { name: "image", type: "upload", relationTo: "media", label: { ar: "صورة المقدمة", en: "Intro image" } }, ...localizedHomeText("imageAlt", "وصف الصورة")]),
+        homeCopyGroup("customers", "قسم العملاء", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true })]),
+        homeCopyGroup("faq", "قسم الأسئلة الشائعة", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", { textarea: true })]),
+      ],
+    },
+    {
+      slug: "about-page",
+      label: { ar: "محتوى صفحة من نحن", en: "About page content" },
+      access: { read: () => true, update: ({ req }) => ["admin", "editor"].includes(req.user?.role) },
+      fields: [
+        { name: "sections", type: "array", label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" }, defaultValue: ["hero", "office", "features", "solutions", "customers", "comments", "faq", "partners", "blog"].map((sectionKey, index) => ({ sectionKey, enabled: true, order: index + 1 })), fields: [
+          { name: "sectionKey", type: "select", required: true, label: { ar: "القسم", en: "Section" }, options: [{label:{ar:"المقدمة",en:"Hero"},value:"hero"},{label:{ar:"الرؤية والرسالة",en:"Vision and mission"},value:"office"},{label:{ar:"المميزات",en:"Features"},value:"features"},{label:{ar:"الحلول",en:"Solutions"},value:"solutions"},{label:{ar:"العملاء",en:"Customers"},value:"customers"},{label:{ar:"الآراء",en:"Reviews"},value:"comments"},{label:{ar:"الأسئلة",en:"FAQ"},value:"faq"},{label:{ar:"الشركاء",en:"Partners"},value:"partners"},{label:{ar:"المقالات",en:"Articles"},value:"blog"}] },
+          { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } }, { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+        ] },
+        homeCopyGroup("hero", "مقدمة من نحن", [...localizedHomeText("title", "العنوان"), ...localizedHomeText("description", "الوصف", {textarea:true}), {name:"image",type:"upload",relationTo:"media",label:{ar:"صورة المقدمة",en:"Intro image"}}, ...localizedHomeText("imageAlt","وصف الصورة")]),
+        homeCopyGroup("office", "الرؤية والرسالة", [...localizedHomeText("missionTitle","عنوان الرسالة"), ...localizedHomeText("missionDescription","وصف الرسالة",{textarea:true}), {name:"missionGallery",type:"array",minRows:0,maxRows:3,label:{ar:"معرض صور الرسالة (حتى 3 صور)",en:"Mission gallery (up to 3 images)"},fields:[{name:"image",type:"upload",relationTo:"media",label:{ar:"الصورة",en:"Image"}}]}, ...localizedHomeText("visionTitle","عنوان الرؤية"), ...localizedHomeText("visionDescription","وصف الرؤية",{textarea:true}), {name:"visionGallery",type:"array",minRows:0,maxRows:4,label:{ar:"معرض صور الرؤية (حتى 4 صور)",en:"Vision gallery (up to 4 images)"},fields:[{name:"image",type:"upload",relationTo:"media",label:{ar:"الصورة",en:"Image"}}]}]),
+        homeCopyGroup("features", "قسم المميزات", [...localizedHomeText("title","العنوان"), ...localizedHomeText("description","الوصف",{textarea:true}), ...[["license","بطاقة الترخيص"],["quality","بطاقة الجودة"],["experience","بطاقة الخبرة"]].flatMap(([key,label])=>homeCopyGroup(key,label,[...localizedHomeText("title","العنوان"),...localizedHomeText("description","الوصف",{textarea:true}),...(key==="license"?localizedHomeText("number","رقم الترخيص"):[])]))]),
+        homeCopyGroup("solutions", "قسم الحلول", [...localizedHomeText("title","العنوان"), ...localizedHomeText("description","الوصف",{textarea:true})]),
+        ...[["customers","قسم العملاء"],["comments","آراء العملاء"],["faq","قسم الأسئلة الشائعة"],["partners","قسم الشركاء"],["blog","قسم المدونة"]].map(([key,label])=>homeCopyGroup(key,label,[...localizedHomeText("title","العنوان"),...localizedHomeText("description","الوصف",{textarea:true}),...(key==="blog"?[{name:"postLimit",type:"number",min:1,max:12,defaultValue:3,label:{ar:"عدد المقالات المعروضة",en:"Number of articles"}}]:[])])),
+      ],
+    },
+    ...[
+      { slug: "faq-page", label: { ar: "محتوى صفحة الأسئلة الشائعة", en: "FAQ page content" }, sections: ["hero","questions","customers","blog"] },
+      { slug: "blog-page", label: { ar: "محتوى صفحة المدونة", en: "Blog page content" }, sections: ["hero","articles","customers","faq"] },
+      { slug: "contact-page", label: { ar: "محتوى صفحة اتصل بنا", en: "Contact page content" }, sections: ["hero","form","customers","recruitmentBanner"] },
+      { slug: "review-page", label: { ar: "محتوى صفحة إضافة تعليق", en: "Add a review page content" }, sections: ["hero","form"] },
+    ].map(({ slug, label, sections }) => ({
+      slug, label, access: { read: () => true, update: ({ req }) => ["admin", "editor"].includes(req.user?.role) },
+      fields: [
+        { name: "sections", type: "array", label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" }, defaultValue: sections.map((sectionKey,index)=>({sectionKey,enabled:true,order:index+1})), fields: [
+          { name: "sectionKey", type: "select", required: true, label: { ar: "القسم", en: "Section" }, options: sections.map((value)=>({value,label:{ar:({hero:"المقدمة",questions:"الأسئلة",articles:"المقالات",customers:"العملاء",faq:"الأسئلة الشائعة",blog:"المدونة",form:"النموذج",recruitmentBanner:"بانر التواصل"})[value]||value,en:({hero:"Introduction",questions:"Questions",articles:"Articles",customers:"Customers",faq:"Frequently asked questions",blog:"Blog",form:"Form",recruitmentBanner:"Contact banner"})[value]||value}})) },
+          { name: "enabled", type: "checkbox", defaultValue: true, label: { ar: "ظاهر", en: "Visible" } }, { name: "order", type: "number", min: 1, label: { ar: "ترتيب العرض", en: "Display order" } },
+        ] },
+        homeCopyGroup("hero", "مقدمة الصفحة", [...localizedHomeText("title","العنوان"),...localizedHomeText("description","الوصف",{textarea:true}),{name:"image",type:"upload",relationTo:"media",label:{ar:"صورة المقدمة",en:"Intro image"}},...localizedHomeText("imageAlt","وصف الصورة")]),
+        ...sections.filter((key)=>!["hero","form","questions"].includes(key)).map((key)=>homeCopyGroup(key,({articles:"قسم المقالات",customers:"قسم العملاء",faq:"الأسئلة الشائعة",blog:"قسم المدونة",recruitmentBanner:"بانر التواصل"})[key]||key,[...(key!=="articles"?localizedHomeText("title","العنوان"):[]),...(key!=="articles"?localizedHomeText("description","الوصف",{textarea:true}):[]),...(key==="recruitmentBanner"?[{name:"image",type:"upload",relationTo:"media",label:{ar:"صورة البانر",en:"Banner image"}},...localizedHomeText("imageAlt","وصف الصورة")]:[]),...(key==="blog"||key==="articles"?[{name:"postLimit",type:"number",min:1,max:24,defaultValue:6,label:{ar:"عدد المقالات المعروضة",en:"Number of articles"}}]:[])])),
+      ],
+    })),
     {
       slug: "contact",
       label: { ar: "بيانات التواصل", en: "Contact information" },

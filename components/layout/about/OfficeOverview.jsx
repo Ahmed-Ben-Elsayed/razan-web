@@ -50,7 +50,7 @@ function PrincipleCopy({ title, description, buttonLabel, locale }) {
   );
 }
 
-export async function OfficeOverview() {
+export async function OfficeOverview({ content = {} } = {}) {
   const locale = await getLocale();
   const t = await getTranslations("AboutPage");
 
@@ -67,25 +67,25 @@ export async function OfficeOverview() {
         >
           <ScrollReveal className="order-1 md:order-none">
             <PrincipleCopy
-              title={t("missionTitle")}
-              description={t("missionDescription")}
+              title={content.missionTitle || t("missionTitle")}
+              description={content.missionDescription || t("missionDescription")}
               buttonLabel={t("primaryCta")}
               locale={locale}
             />
           </ScrollReveal>
           <ScrollReveal className="relative order-2 mx-auto aspect-[523/476] w-full max-w-[500px] md:order-none">
             <GalleryImage
-              src={missionImages[0]}
+              src={content.missionImages?.[0] || missionImages[0]}
               alt={t("missionImageAlt")}
               className="left-0 top-0 h-[34.9%] w-[47.8%]"
             />
             <GalleryImage
-              src={missionImages[1]}
+              src={content.missionImages?.[1] || missionImages[1]}
               alt={t("missionImageAlt")}
               className="left-0 top-[38.2%] h-[61.8%] w-[47.8%]"
             />
             <GalleryImage
-              src={missionImages[2]}
+              src={content.missionImages?.[2] || missionImages[2]}
               alt={t("missionImageAlt")}
               className="right-0 top-[17.4%] h-[61.8%] w-[47.8%]"
             />
@@ -98,30 +98,30 @@ export async function OfficeOverview() {
         >
           <ScrollReveal className="relative order-2 mx-auto aspect-[523/534] w-full max-w-[500px] md:order-none">
             <GalleryImage
-              src={visionImages[0]}
+              src={content.visionImages?.[0] || visionImages[0]}
               alt={t("visionImageAlt")}
               className="right-0 top-0 h-[55%] w-[47.8%]"
             />
             <GalleryImage
-              src={visionImages[1]}
+              src={content.visionImages?.[1] || visionImages[1]}
               alt={t("visionImageAlt")}
               className="right-0 top-[60.9%] h-[31.1%] w-[47.8%]"
             />
             <GalleryImage
-              src={visionImages[2]}
+              src={content.visionImages?.[2] || visionImages[2]}
               alt={t("visionImageAlt")}
               className="left-0 top-[10.9%] h-[31.1%] w-[47.8%]"
             />
             <GalleryImage
-              src={visionImages[3]}
+              src={content.visionImages?.[3] || visionImages[3]}
               alt={t("visionImageAlt")}
               className="left-0 top-[44.9%] h-[55.1%] w-[47.8%]"
             />
           </ScrollReveal>
           <ScrollReveal className="order-1 md:order-none">
             <PrincipleCopy
-              title={t("visionTitle")}
-              description={t("visionDescription")}
+              title={content.visionTitle || t("visionTitle")}
+              description={content.visionDescription || t("visionDescription")}
               buttonLabel={t("primaryCta")}
               locale={locale}
             />

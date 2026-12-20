@@ -9,6 +9,8 @@ import { GetContactData } from "@/apiServices/contact";
 import { getFaqs } from "@/apiServices/faqs";
 import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
 import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
+import { getPayload } from "payload";
+import config from "@payload-config";
 
 export async function generateMetadata() {
   return getPageMetadata("feedback");
@@ -16,6 +18,9 @@ export async function generateMetadata() {
 
 export default async function FeedbackPage() {
   const locale = await getLocale();
+  const payload = await getPayload({ config });
+  const settings = await payload.findGlobal({ slug: "feedback-page", depth: 2 }).catch(() => ({}));
+  const text = (group, key) => group?.[`${key}Bilingual`]?.[locale] || group?.[`${key}${locale === "ar" ? "Ar" : "En"}`] || "";
   const [t, faqT, faqPageT, footerT, contact, faqData] = await Promise.all([
     getTranslations("FeedbackPage"),
     getTranslations("FAQ"),
@@ -89,28 +94,22 @@ export default async function FeedbackPage() {
     privacy: t("privacy"),
   };
 
+  const hero = settings.hero || {};
+  const customers = settings.customers || {};
+  const faq = settings.faq || {};
+  const sections = {
+    hero: <Hero sectionId="feedback-intro" image={hero.image?.url || "/about/about.svg"} imageWidth={1296} imageHeight={454} imageAlt={text(hero, "imageAlt") || t("imageAlt")} title={text(hero, "title") || t("title")} description={text(hero, "description") || t("description")} showActions={false} />,
+    form: <ContactContent locale={locale} content={content} phoneCountries={phoneCountries} submitAction={sendComplaint} messageRequired />,
+    customers: <Customers homeOnly content={{...customers, title: text(customers, "title"), description: text(customers, "description")}} />,
+    faq: <FAQ locale={locale} content={{...faqContent, title: text(faq, "title") || faqContent.title, description: text(faq, "description") || faqContent.description}} />,
+  };
+  const defaultOrder = ["hero", "form", "customers", "faq"];
+  const order = Array.isArray(settings.sections) && settings.sections.length ? [...new Map(settings.sections.filter((item) => item.enabled !== false && sections[item.sectionKey]).sort((a, b) => (a.order || 999) - (b.order || 999)).map((item) => [item.sectionKey, item])).values()].map((item) => item.sectionKey) : defaultOrder;
+
   return (
     <main className="flex-1">
       <PageStructuredData locale={locale} pageKey="feedback" />
-      <Hero
-        sectionId="feedback-intro"
-        image="/about/about.svg"
-        imageWidth={1296}
-        imageHeight={454}
-        imageAlt={t("imageAlt")}
-        title={t("title")}
-        description={t("description")}
-        showActions={false}
-      />
-      <ContactContent
-        locale={locale}
-        content={content}
-        phoneCountries={phoneCountries}
-        submitAction={sendComplaint}
-        messageRequired
-      />
-      <Customers homeOnly />
-      <FAQ locale={locale} content={faqContent} />
+      {order.map((key) => <span key={key} className="contents">{sections[key]}</span>)}
     </main>
   );
 }

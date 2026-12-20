@@ -30,27 +30,29 @@ export function ReviewForm({ locale, content }) {
 
   return (
     <section className="bg-[#fcf9f7] px-4 pb-20 sm:px-6 lg:px-10" dir={isArabic ? "rtl" : "ltr"}>
-      <div className="mx-auto max-w-3xl">
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#eee9e5] bg-white p-5 shadow-[0_8px_30px_rgba(48,36,24,0.06)] sm:p-8">
-          <div className="grid gap-y-5">
+      <div className="mx-auto max-w-4xl">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-[#eee9e5] bg-white p-5 shadow-[0_8px_30px_rgba(48,36,24,0.06)] sm:p-8 lg:p-10">
+          <div className="grid gap-y-5 sm:gap-y-6">
+            <div className="grid gap-5 md:grid-cols-2 md:gap-6">
             <Field label={content.name} required>
-              <input required name="name" autoComplete="name" placeholder={content.namePlaceholder} className="w-full rounded-lg border border-[#e8e1d8] px-3.5 py-3 text-sm text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15" />
+              <input required name="name" autoComplete="name" placeholder={content.namePlaceholder} className="min-h-12 w-full rounded-lg border border-[#e8e1d8] px-4 py-3 text-sm text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15" />
             </Field>
             <Field label={content.job} required>
-              <input required name="job" autoComplete="organization-title" placeholder={content.jobPlaceholder} className="w-full rounded-lg border border-[#e8e1d8] px-3.5 py-3 text-sm text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15" />
+              <input required name="job" autoComplete="organization-title" placeholder={content.jobPlaceholder} className="min-h-12 w-full rounded-lg border border-[#e8e1d8] px-4 py-3 text-sm text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15" />
             </Field>
+            </div>
             <Field label={content.image}>
               <input
                 name="image"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => setSelectedImage(event.target.files?.[0]?.name || "")}
-                className="w-full rounded-lg border border-[#e8e1d8] text-sm text-[#6e655c] file:me-4 file:cursor-pointer file:border-0 file:bg-[#f5f0e9] file:px-4 file:py-3 file:text-sm file:font-semibold file:text-[#73583e] hover:file:bg-[#eee5d8]"
+                className="min-h-12 w-full rounded-lg border border-[#e8e1d8] text-sm text-[#6e655c] file:me-4 file:cursor-pointer file:border-0 file:bg-[#f5f0e9] file:px-4 file:py-3 file:text-sm file:font-semibold file:text-[#73583e] hover:file:bg-[#eee5d8]"
               />
               {selectedImage && <span className="mt-2 block truncate text-xs text-[#8c8279]">{selectedImage}</span>}
             </Field>
             <Field label={content.comment} required>
-              <textarea required name="comment" minLength={10} maxLength={2000} placeholder={content.commentPlaceholder} className="min-h-36 w-full resize-y rounded-lg border border-[#e8e1d8] px-3.5 py-3 text-sm text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15" />
+              <textarea required name="comment" minLength={10} maxLength={2000} placeholder={content.commentPlaceholder} className="min-h-48 w-full resize-y rounded-lg border border-[#e8e1d8] px-4 py-3 text-sm leading-7 text-[#33271c] outline-none transition placeholder:text-[#aaa199] focus:border-[#a98a60] focus:ring-2 focus:ring-[#a98a60]/15 sm:min-h-56" />
             </Field>
           </div>
 

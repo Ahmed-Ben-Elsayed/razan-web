@@ -12,8 +12,10 @@ import {
 } from "@/apiServices/blogs";
 import { getFaqSectionContent } from "@/apiServices/faqs";
 import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
+import { getPayload } from "payload";
+import config from "@payload-config";
 
-const blogPageSize = 6;
+const defaultBlogPageSize = 6;
 
 export async function generateMetadata() {
   return getPageMetadata("blog");
@@ -21,6 +23,12 @@ export async function generateMetadata() {
 
 export default async function BlogRoutePage({ searchParams }) {
   const locale = await getLocale();
+  const payload = await getPayload({ config });
+  const settings = await payload.findGlobal({ slug: "blog-page", depth: 2 }).catch(() => ({}));
+  const hero = settings.hero || {};
+  const blogPageSize = Math.max(1, Math.min(24, Number(settings.articles?.postLimit) || defaultBlogPageSize));
+  const pageText = (key) => hero?.[`${key}Bilingual`]?.[locale] || "";
+  const text = (group,key) => group?.[`${key}Bilingual`]?.[locale] || "";
   const params = await searchParams;
   const pageT = await getTranslations("BlogPage");
   const blogT = await getTranslations("Blog");
@@ -52,9 +60,9 @@ export default async function BlogRoutePage({ searchParams }) {
       getFeaturedBlogPost(locale),
     ]);
   const content = {
-    title: pageT("title"),
-    description: pageT("description"),
-    imageAlt: pageT("imageAlt"),
+    title: pageText("title") || pageT("title"),
+    description: pageText("description") || pageT("description"),
+    imageAlt: pageText("imageAlt") || pageT("imageAlt"),
     primaryCta: pageT("primaryCta"),
     secondaryCta: pageT("secondaryCta"),
     articlesTitle: pageT("articlesTitle"),
@@ -71,36 +79,18 @@ export default async function BlogRoutePage({ searchParams }) {
     readMore: blogT("readMore"),
     authorLabel: blogT("authorLabel"),
   };
+  const blocks = {
+    hero: <Hero sectionId="blog-intro" image={hero.image?.url || "/about/about.svg"} imageWidth={1296} imageHeight={454} imageAlt={content.imageAlt} title={content.title} description={content.description} primaryCta={content.primaryCta} secondaryCta={content.secondaryCta} secondaryHref="#blog-articles" />,
+    articles: <BlogPageContent key={`${search}:${categoryId}:${page}`} locale={locale} content={content} articles={articles} featuredArticle={featuredArticle} totalPages={totalPages} totalDocs={totalDocs} page={actualPage} search={search} activeCategory={categoryId} />,
+    faq: <FAQ locale={locale} content={{...faqContent,title:text(settings.faq,"title")||faqContent.title,description:text(settings.faq,"description")||faqContent.description}} />,
+    customers: <Customers content={{...settings.customers,title:text(settings.customers,"title"),description:text(settings.customers,"description")}} />,
+  };
+  const fallback = ["hero","articles","faq","customers"];
+  const order = Array.isArray(settings.sections) && settings.sections.length ? [...new Map(settings.sections.filter(x=>x.enabled!==false&&blocks[x.sectionKey]).sort((a,b)=>(a.order||999)-(b.order||999)).map(x=>[x.sectionKey,x])).values()].map(x=>x.sectionKey) : fallback;
   return (
     <main className="flex-1">
       <PageStructuredData locale={locale} pageKey="blog" />
-      <Hero
-        sectionId="blog-intro"
-        image="/about/about.svg"
-        imageWidth={1296}
-        imageHeight={454}
-        imageAlt={content.imageAlt}
-        title={content.title}
-        description={content.description}
-        primaryCta={content.primaryCta}
-        secondaryCta={content.secondaryCta}
-        secondaryHref="#blog-articles"
-      />
-      <BlogPageContent
-        key={`${search}:${categoryId}:${page}`}
-        locale={locale}
-        content={content}
-        articles={articles}
-        featuredArticle={featuredArticle}
-        totalPages={totalPages}
-        totalDocs={totalDocs}
-        page={actualPage}
-        search={search}
-        activeCategory={categoryId}
-      />
-      <FAQ locale={locale} content={faqContent} />
-      <Customers />
-      <RecruitmentBanner />
+      {order.map(key=><span key={key} className="contents">{blocks[key]}</span>)}
     </main>
   );
 }
