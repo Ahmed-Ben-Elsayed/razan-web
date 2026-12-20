@@ -12,6 +12,7 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { getFaqSectionContent } from "@/apiServices/faqs";
 
 export async function generateMetadata() { return getPageMetadata("about"); }
 
@@ -23,7 +24,7 @@ export default async function AboutPage() {
   const aboutT = await getTranslations("AboutPage");
   const featuresT = await getTranslations("Features");
   const commentsT = await getTranslations("Comments");
-  const faqT = await getTranslations("FAQ");
+  const faqContentFromApi = await getFaqSectionContent(locale);
   const featureTranslations = {
     title: text(settings.features, "title") || featuresT("title"),
     description: text(settings.features, "description") || featuresT("description"),
@@ -37,7 +38,7 @@ export default async function AboutPage() {
     experienceDescription: text(settings.features?.experience, "description") || featuresT("experienceDescription"),
   };
   const commentsContent = { title: text(settings.comments,"title") || commentsT("title"), description: text(settings.comments,"description") || commentsT("description"), author: commentsT("author"), role: commentsT("role"), quote: commentsT("quote"), paginationLabel: commentsT("paginationLabel"), previous: commentsT("previous"), next: commentsT("next"), page: commentsT("page") };
-  const faqContent = { title: text(settings.faq,"title") || faqT("title"), description: text(settings.faq,"description") || faqT("description"), items: faqT.raw("items"), ctaTitle: faqT("ctaTitle"), ctaDescription: faqT("ctaDescription"), ctaButton: faqT("ctaButton") };
+  const faqContent = { ...faqContentFromApi, title: text(settings.faq,"title") || faqContentFromApi.title, description: text(settings.faq,"description") || faqContentFromApi.description };
   const office = settings.office || {};
   const imageUrls = (items) => (Array.isArray(items) ? items.map((item) => item?.image?.url).filter(Boolean) : []);
   const blocks = {

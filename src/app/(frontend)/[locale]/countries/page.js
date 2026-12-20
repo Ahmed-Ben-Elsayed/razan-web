@@ -10,6 +10,7 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { getFaqSectionContent } from "@/apiServices/faqs";
 
 export async function generateMetadata() {
   return getPageMetadata("countries");
@@ -22,7 +23,7 @@ export default async function CountriesPage({ params, searchParams }) {
   const text = (group, key) => group?.[`${key}Bilingual`]?.[locale] || group?.[`${key}${locale === "ar" ? "Ar" : "En"}`] || "";
   const introT = await getTranslations("CountriesIntro");
   const countriesT = await getTranslations("Countries");
-  const faqT = await getTranslations("FAQ");
+  const faqContentFromApi = await getFaqSectionContent(locale);
 
   const commentsT = await getTranslations("Comments");
   const commentsContent = {
@@ -36,14 +37,7 @@ export default async function CountriesPage({ params, searchParams }) {
     next: commentsT("next"),
     page: commentsT("page"),
   };
-  const faqContent = {
-    title: faqT("title"),
-    description: faqT("description"),
-    items: faqT.raw("items"),
-    ctaTitle: faqT("ctaTitle"),
-    ctaDescription: faqT("ctaDescription"),
-    ctaButton: faqT("ctaButton"),
-  };
+  const faqContent = faqContentFromApi;
   const countriesContent = {
     title: text(settings.countries || {}, "title") || introT("title"),
     description: text(settings.countries || {}, "description") || introT("description"),

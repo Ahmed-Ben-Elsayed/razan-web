@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Hero } from "../../../../../components/shared/Hero";
-import { RecruitmentBanner } from "../../../../../components/shared/RecruitmentBanner";
 import { BlogPageContent } from "../../../../../components/layout/BlogPage/BlogPageContent";
 import { Customers } from "../../../../../components/layout/Customers/Customers";
 import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
