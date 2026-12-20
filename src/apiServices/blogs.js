@@ -1,6 +1,7 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 import { createSlug } from "../utils/createSlug.js";
+import { mapPageSeo } from "@/apiServices/seo";
 
 const getText = (value) => (typeof value === "string" ? value : "");
 
@@ -129,6 +130,7 @@ const mapPost = (post, locale) => {
     categoryLabel,
     categorySlug,
     isFeature: post.isFeature === true,
+    seo: mapPageSeo(post.seo, locale),
     content: richText,
     sections: getHeadings(richText),
   };

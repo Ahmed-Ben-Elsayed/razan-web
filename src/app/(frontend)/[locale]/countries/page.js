@@ -7,6 +7,7 @@ import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { CountriesData } from "../../../../../components/layout/Countries/CountriesData";
 import { getPageMetadata } from "@/i18n/metadata";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("countries");
@@ -60,6 +61,7 @@ export default async function CountriesPage({ params, searchParams }) {
 
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="countries" />
       <Hero
         sectionId="countries-intro"
         image="/services/services-workers.svg"

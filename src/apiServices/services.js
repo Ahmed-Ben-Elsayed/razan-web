@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { mapPageSeo } from "@/apiServices/seo";
 
 const getMediaUrl = (media) =>
   media && typeof media === "object" && typeof media.url === "string"
@@ -24,6 +25,7 @@ const mapService = (service, locale) => {
     layout: service.layout || "four-image",
     includeCandidates: service.includeCandidates === true,
     showCountries: service.showCountries === true,
+    seo: mapPageSeo(service.seo, locale),
     gallery: (Array.isArray(service.gallery) ? service.gallery : [])
       .map((item) => ({
         url: getMediaUrl(item.image),

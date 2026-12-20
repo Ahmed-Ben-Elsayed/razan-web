@@ -8,17 +8,29 @@ const getKeywordList = (keywords) =>
     .map((keyword) => keyword.trim())
     .filter(Boolean);
 
-function getSharedMetadata(seo, locale, siteName, title, description) {
-  const image = seo.socialImage;
-  const imageMetadata = image
-    ? [
-        {
-          url: image.url,
-          ...(image.width ? { width: image.width } : {}),
-          ...(image.height ? { height: image.height } : {}),
-          ...(image.alt ? { alt: image.alt } : {}),
-        },
-      ]
+function getSharedMetadata(
+  seo,
+  locale,
+  siteName,
+  title,
+  description,
+  pageSeo = {},
+) {
+  const imageUrl =
+    pageSeo.socialImageUrl || seo.socialImageUrl || seo.socialImage?.url;
+  const imageMetadata = imageUrl
+    ? [{
+        url: imageUrl,
+        ...((pageSeo.socialImageWidth || seo.socialImage?.width)
+          ? { width: pageSeo.socialImageWidth || seo.socialImage.width }
+          : {}),
+        ...((pageSeo.socialImageHeight || seo.socialImage?.height)
+          ? { height: pageSeo.socialImageHeight || seo.socialImage.height }
+          : {}),
+        ...((pageSeo.socialImageAlt || seo.socialImage?.alt)
+          ? { alt: pageSeo.socialImageAlt || seo.socialImage.alt }
+          : {}),
+      }]
     : undefined;
   const verification = {
     ...(seo.googleSiteVerification
@@ -29,16 +41,20 @@ function getSharedMetadata(seo, locale, siteName, title, description) {
       : {}),
   };
 
-  return {
+  const indexable =
+    typeof pageSeo.indexable === "boolean"
+      ? pageSeo.indexable
+      : seo.allowIndexing;
+  const metadata = {
     metadataBase: new URL(getSiteOrigin()),
-    ...(getKeywordList(seo.keywords).length
-      ? { keywords: getKeywordList(seo.keywords) }
+    ...(getKeywordList(pageSeo.keywords || seo.keywords).length
+      ? { keywords: getKeywordList(pageSeo.keywords || seo.keywords) }
       : {}),
     robots: {
-      index: seo.allowIndexing,
+      index: indexable,
       follow: seo.allowFollowing,
       googleBot: {
-        index: seo.allowIndexing,
+        index: indexable,
         follow: seo.allowFollowing,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -54,13 +70,18 @@ function getSharedMetadata(seo, locale, siteName, title, description) {
       ...(imageMetadata ? { images: imageMetadata } : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: imageUrl ? "summary_large_image" : "summary",
       title,
       description,
-      ...(image ? { images: [image.url] } : {}),
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
     ...(Object.keys(verification).length ? { verification } : {}),
   };
+  const canonicalUrl =
+    pageSeo.canonicalUrl ||
+    (pageSeo.pageKey === "home" ? seo.canonicalUrl : "");
+  if (canonicalUrl) metadata.alternates = { canonical: canonicalUrl };
+  return metadata;
 }
 
 export async function getSiteMetadata() {
@@ -91,20 +112,39 @@ export async function getPageMetadata(page, overrides = {}) {
     getSeoSettings({ locale }),
   ]);
   const siteName = seo.siteName || siteT("title");
+  const pageKey = overrides.pageKey || page;
+  const configuredPageSeo =
+    seo.pageSeo.find((entry) => entry.pageKey === pageKey) || {};
+  const pageSeo = {
+    ...configuredPageSeo,
+    ...Object.fromEntries(
+      Object.entries(overrides.pageSeo || {}).filter(
+        ([, value]) => value !== "" && value !== undefined && value !== null,
+      ),
+    ),
+  };
   const title =
+    pageSeo.title ||
     overrides.title ||
+    (pageKey === "home" ? seo.defaultTitle : "") ||
     pageT?.("title") ||
     seo.defaultTitle ||
     siteName;
   const description =
-    overrides.description ||
+    pageSeo.description ||
     pageT?.("description") ||
+    overrides.description ||
     seo.defaultDescription ||
     siteT("description");
 
-  return {
-    ...getSharedMetadata(seo, locale, siteName, title, description),
+  const metadata = {
+    ...getSharedMetadata(seo, locale, siteName, title, description, {
+      ...pageSeo,
+      pageKey,
+    }),
     title,
     description,
   };
+
+  return metadata;
 }

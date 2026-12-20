@@ -5,6 +5,7 @@ import { Customers } from "../../../../../components/layout/Customers/Customers"
 import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { getPageMetadata } from "@/i18n/metadata";
 import { getFaqs } from "@/apiServices/faqs";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("faq");
@@ -68,6 +69,7 @@ export default async function FAQRoutePage({ searchParams }) {
 
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="faq" />
       <Hero
         sectionId="faq-intro"
         image="/about/about.svg"

@@ -6,6 +6,7 @@ import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { getPageMetadata } from "@/i18n/metadata";
 import { GetAllCustomers } from "@/apiServices/customers";
 import { getFaqSectionContent } from "@/apiServices/faqs";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("customerService");
@@ -31,6 +32,7 @@ export default async function CustomerServicePage() {
   };
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="customerService" />
       <Hero
         sectionId="customer-service-intro"
         image="/about/about.svg"

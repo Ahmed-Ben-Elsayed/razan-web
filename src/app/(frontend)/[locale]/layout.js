@@ -8,7 +8,11 @@ import { Navbar } from "../../../../components/layout/Navbar/Navbar";
 import { Footer } from "../../../../components/layout/Footer/Footer";
 import { FloatingContact } from "../../../../components/layout/FloatingContact";
 import NextTopLoader from "nextjs-toploader";
+import Script from "next/script";
 import { getSiteMetadata } from "@/i18n/metadata";
+import { getSeoSettings } from "@/apiServices/seo";
+
+const escapeScriptEndTag = (code) => code.replace(/<\/script/gi, "<\\/script");
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -30,6 +34,19 @@ export default async function LocaleLayout({ children, params }) {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const messages = await getMessages();
+  const seo = await getSeoSettings({ locale });
+  let schemaMarkup = null;
+
+  if (seo.schemaMarkup) {
+    try {
+      schemaMarkup = JSON.stringify(JSON.parse(seo.schemaMarkup)).replace(
+        /</g,
+        "\\u003c",
+      );
+    } catch (error) {
+      throw new Error("SEO schema markup must contain valid JSON.", { cause: error });
+    }
+  }
 
   return (
     <html
@@ -40,6 +57,30 @@ export default async function LocaleLayout({ children, params }) {
     >
       <body className="flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider messages={messages}>
+          {schemaMarkup ? (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: schemaMarkup }}
+            />
+          ) : null}
+          {seo.headCode ? (
+            <Script
+              id="seo-head-code"
+              strategy="beforeInteractive"
+              dangerouslySetInnerHTML={{
+                __html: escapeScriptEndTag(seo.headCode),
+              }}
+            />
+          ) : null}
+          {seo.bodyCode ? (
+            <Script
+              id="seo-body-code"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: escapeScriptEndTag(seo.bodyCode),
+              }}
+            />
+          ) : null}
           <NextTopLoader color="#705234" />
           <Navbar />
           {children}

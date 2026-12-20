@@ -8,6 +8,7 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { GetContactData } from "@/apiServices/contact";
 import { getFaqs } from "@/apiServices/faqs";
 import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("feedback");
@@ -90,6 +91,7 @@ export default async function FeedbackPage() {
 
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="feedback" />
       <Hero
         sectionId="feedback-intro"
         image="/about/about.svg"

@@ -45,7 +45,13 @@ const photos = [
   },
 ];
 
-export function HeroGallery({ label }) {
+export function HeroGallery({ label, images = [] }) {
+  const galleryPhotos = photos.slice(0, 5).map((photo, index) => ({
+    ...photo,
+    ...(images[index]?.url ? { src: images[index].url } : {}),
+    alt: images[index]?.alt || `${label} ${index + 1}`,
+  }));
+
   return (
     <div
       role="region"
@@ -60,7 +66,7 @@ export function HeroGallery({ label }) {
           viewport={{ once: true, amount: 0.35 }}
           className="flex h-full w-full items-end justify-between gap-[1.5vw]"
         >
-          {photos.map((photo, index) => (
+          {galleryPhotos.map((photo, index) => (
             <motion.div
               key={photo.src}
               variants={photoMotion}
@@ -68,11 +74,12 @@ export function HeroGallery({ label }) {
             >
               <Image
                 src={photo.src}
-                alt={`${label} ${index + 1}`}
+                alt={photo.alt}
                 fill
+                unoptimized={photo.src.startsWith("http")}
                 sizes="(min-width: 768px) 18vw, (min-width: 640px) 30vw, 38vw"
                 className={photo.fit}
-                priority={index < 3}
+                priority={index === 0}
               />
             </motion.div>
           ))}

@@ -42,7 +42,7 @@ export const GetCountries = async ({
         ...(navbarOnly ? [{ showInNavbar: { equals: true } }] : []),
       ],
     },
-    limit: homeOnly ? 8 : 1000,
+    limit: 1000,
     pagination: false,
     sort: "nameAr",
   });

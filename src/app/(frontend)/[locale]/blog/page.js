@@ -11,6 +11,7 @@ import {
   getFeaturedBlogPost,
 } from "@/apiServices/blogs";
 import { getFaqSectionContent } from "@/apiServices/faqs";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 const blogPageSize = 6;
 
@@ -72,6 +73,7 @@ export default async function BlogRoutePage({ searchParams }) {
   };
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="blog" />
       <Hero
         sectionId="blog-intro"
         image="/about/about.svg"

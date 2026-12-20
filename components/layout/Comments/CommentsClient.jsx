@@ -188,7 +188,7 @@ export function CommentsClient({ locale, content, comments }) {
             href="/review"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#73583e] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#5f4833] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73583e]"
           >
-            {t("addReview")}
+            {content.addReview || t("addReview")}
             <MessageSquarePlus size={17} aria-hidden="true" />
           </Link>
         </div>

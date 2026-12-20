@@ -19,10 +19,20 @@ const solutionIcons = {
   "business-staffing": BriefcaseBusiness,
 };
 
-export async function Solutions() {
+const safeText = (value) => (typeof value === "string" ? value : "");
+
+export async function Solutions({ content = {} } = {}) {
   const t = await getTranslations("Solutions");
   const locale = await getLocale();
   const solutions = await GetSolutions({ locale });
+  const safeContent = content && typeof content === "object" ? content : {};
+  const contentText = {
+    title: safeText(safeContent.title),
+    description: safeText(safeContent.description),
+    primaryCta: safeText(safeContent.primaryCta),
+    secondaryCta: safeText(safeContent.secondaryCta),
+    cardCta: safeText(safeContent.cardCta),
+  };
 
   return (
     <section
@@ -68,7 +78,7 @@ export async function Solutions() {
                   href={`/services/${solution.slug}`}
                   className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#73583e] hover:text-[#4b3828] sm:text-xs"
                 >
-                  {t("learnMore")}
+                  {contentText.cardCta || t("learnMore")}
                   <span aria-hidden="true" className="rtl:rotate-180  font-normal mt-0.5 text-[15px]">‹</span>
                 </Link>
               </div>
@@ -81,24 +91,24 @@ export async function Solutions() {
         <ScrollReveal className="text-start order-1 lg:order-2">
         <div dir={locale === "ar" ? "rtl" : "ltr"}>
           <h2 id="solutions-title" className="text-2xl font-bold text-[#171411] sm:text-3xl">
-            {t("title")}
+            {contentText.title || t("title")}
           </h2>
           <p className="mt-4 text-sm w-[80%] leading-7 text-[#687386] sm:text-base">
-            {t("description")}
+            {contentText.description || t("description")}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-start gap-4">
             <Link
               href="/contact"
               className="inline-flex min-h-10 items-center gap-2 rounded-md bg-[#73583e] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#5f4833]"
             >
-              {t("primaryCta")}
+              {contentText.primaryCta || t("primaryCta")}
               <span aria-hidden="true" className="rtl:rotate-180  font-normal mt-0.5 text-[19px]">‹</span>
             </Link>
             <Link
-              href="#about"
+              href="/about"
               className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#73583e] hover:text-[#4b3828]"
             >
-              {t("secondaryCta")}
+              {contentText.secondaryCta || t("secondaryCta")}
               <span aria-hidden="true" className="rtl:rotate-180  font-normal mt-0.5 text-[18px]">‹</span>
             </Link>
           </div>

@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Hero } from "../../../../../components/shared/Hero";
 import { ReviewForm } from "../../../../../components/layout/Comments/ReviewForm";
 import { getPageMetadata } from "@/i18n/metadata";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("review");
@@ -26,6 +27,7 @@ export default async function ReviewPage() {
 
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="review" />
       <Hero
         sectionId="review-intro"
         image="/about/about.svg"

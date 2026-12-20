@@ -31,13 +31,13 @@ const getLastModified = (value) => {
 export default async function sitemap() {
   const origin = getSiteOrigin();
   const payload = await getPayload({ config });
-  const [services, posts, categories, footer] = await Promise.all([
+  const [services, posts, categories, footer, seoSettings] = await Promise.all([
     payload.find({
       collection: "services",
       depth: 0,
       limit: 0,
       pagination: false,
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, seo: true },
       sort: "order",
       where: { isPublished: { equals: true } },
     }),
@@ -51,6 +51,7 @@ export default async function sitemap() {
         slugEn: true,
         titleEn: true,
         updatedAt: true,
+        seo: true,
       },
     }),
     payload.find({
@@ -65,7 +66,19 @@ export default async function sitemap() {
       depth: 0,
       locale: "all",
     }),
+    payload.findGlobal({
+      slug: "seo",
+      depth: 0,
+      locale: "all",
+    }),
   ]);
+  const excludedPages = new Set(
+    (Array.isArray(seoSettings.pageSeo) ? seoSettings.pageSeo : [])
+      .filter((page) => page.indexable === "noindex" || page.indexable === false)
+      .map((page) => page.pageKey),
+  );
+  const globalIndexable = seoSettings.indexable !== false;
+  if (!globalIndexable) return [];
   const urls = [];
   const getUrl = (locale, path) =>
     new URL(`/${locale}${path}`, `${origin}/`).toString();
@@ -85,6 +98,13 @@ export default async function sitemap() {
   };
 
   for (const route of staticRoutes) {
+    const pageKey =
+      route.path === ""
+        ? "home"
+        : route.path === "/customer-service"
+          ? "customerService"
+          : route.path.slice(1);
+    if (excludedPages.has(pageKey)) continue;
     addLocalizedPath(route.path, {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
@@ -103,13 +123,19 @@ export default async function sitemap() {
   };
 
   for (const [path, availableLocales] of Object.entries(legalLocales)) {
-    if (availableLocales.length) {
+    const pageKey = path === "/terms" ? "terms" : "privacyPolicy";
+    if (availableLocales.length && !excludedPages.has(pageKey)) {
       addLocalizedPath(path, { changeFrequency: "yearly", priority: 0.2 }, availableLocales);
     }
   }
 
   for (const service of services.docs) {
-    if (!service.slug) continue;
+    if (
+      !service.slug ||
+      excludedPages.has("serviceDetails") ||
+      service.seo?.indexable === "noindex" ||
+      service.seo?.indexable === false
+    ) continue;
 
     const lastModified = getLastModified(service.updatedAt);
     addLocalizedPath(`/services/${encodeURIComponent(service.slug)}`, {
@@ -124,6 +150,13 @@ export default async function sitemap() {
   );
 
   for (const post of posts.docs) {
+    if (
+      excludedPages.has("blogArticle") ||
+      post.seo?.indexable === "noindex" ||
+      post.seo?.indexable === false
+    ) {
+      continue;
+    }
     const categoryId =
       post.category && typeof post.category === "object"
         ? post.category.id

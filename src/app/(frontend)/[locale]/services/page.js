@@ -8,6 +8,7 @@ import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { Hero } from "../../../../../components/shared/Hero";
 import { Services } from "../../../../../components/layout/Services/Services";
 import { getPageMetadata } from "@/i18n/metadata";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("services");
@@ -35,6 +36,7 @@ const services = async ({ params, searchParams }) => {
   };
   return (
     <>
+      <PageStructuredData locale={locale} pageKey="services" />
       <Hero />
       <StatsBanner />
       <Services page={page} />

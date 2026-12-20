@@ -16,12 +16,22 @@ export const GetSolutions = async ({ locale = "ar" } = {}) => {
   }
 
   const payload = await getPayload({ config });
-  const settings = await payload.findGlobal({
-    slug: "solutions-section",
+  const homePage = await payload.findGlobal({
+    slug: "home-page",
     depth: 2,
-    locale: "all",
   });
-  const services = Array.isArray(settings.services) ? settings.services : [];
+  const selectedServices = homePage?.solutions?.services;
+  let services = Array.isArray(selectedServices) ? selectedServices : [];
+
+  if (services.length === 0) {
+    const legacySettings = await payload.findGlobal({
+      slug: "solutions-section",
+      depth: 2,
+    });
+    services = Array.isArray(legacySettings.services)
+      ? legacySettings.services
+      : [];
+  }
 
   return services
     .filter(
@@ -36,12 +46,20 @@ export const GetSolutions = async ({ locale = "ar" } = {}) => {
       slug: service.slug,
       title:
         locale === "ar"
-          ? service.titleAr || service.titleEn || ""
-          : service.titleEn || service.titleAr || "",
+          ? (typeof service.titleAr === "string" && service.titleAr) ||
+            (typeof service.titleEn === "string" && service.titleEn) ||
+            ""
+          : (typeof service.titleEn === "string" && service.titleEn) ||
+            (typeof service.titleAr === "string" && service.titleAr) ||
+            "",
       description:
         locale === "ar"
-          ? service.descriptionAr || service.descriptionEn || ""
-          : service.descriptionEn || service.descriptionAr || "",
+          ? (typeof service.descriptionAr === "string" && service.descriptionAr) ||
+            (typeof service.descriptionEn === "string" && service.descriptionEn) ||
+            ""
+          : (typeof service.descriptionEn === "string" && service.descriptionEn) ||
+            (typeof service.descriptionAr === "string" && service.descriptionAr) ||
+            "",
       image: getServiceImage(service),
     }))
     .filter((service) => service.title && service.description && service.image);

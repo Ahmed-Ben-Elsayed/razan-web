@@ -11,6 +11,7 @@ import { Solutions } from "../../../../../components/layout/Solutions/Solutions"
 import { FAQ } from "../../../../../components/layout/FAQ/FAQ";
 import { Blog } from "../../../../../components/layout/Blog/Blog";
 import { getPageMetadata } from "@/i18n/metadata";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("about");
@@ -57,6 +58,7 @@ export default async function AboutPage() {
   };
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="about" />
       <Hero
         sectionId="about-intro"
         image="/about/about.svg"

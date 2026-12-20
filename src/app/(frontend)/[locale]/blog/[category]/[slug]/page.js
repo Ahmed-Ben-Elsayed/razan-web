@@ -7,9 +7,19 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { getBlogPost } from "@/apiServices/blogs";
 import { getFaqSectionContent } from "@/apiServices/faqs";
 import { notFound } from "next/navigation";
+import { PageStructuredData } from "../../../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata({ params }) {
-  return getPageMetadata("blogArticle");
+  const { locale, category, slug } = await params;
+  const article = await getBlogPost(locale, category, slug);
+  if (!article) return getPageMetadata(null, { pageKey: "blogArticle" });
+
+  return getPageMetadata(null, {
+    pageKey: "blogArticle",
+    pageSeo: article.seo,
+    title: article.title,
+    description: article.description,
+  });
 }
 
 export default async function BlogArticlePage({ params }) {
@@ -37,6 +47,11 @@ export default async function BlogArticlePage({ params }) {
   };
   return (
     <main className="flex-1">
+      <PageStructuredData
+        locale={locale}
+        pageKey="blogArticle"
+        pageSeo={article.seo}
+      />
       <ArticleHero article={article} content={content} locale={locale} />
       <ArticleContent article={article} content={content} locale={locale} />
       <FAQ locale={locale} content={faqContent} />

@@ -8,6 +8,7 @@ import { getPageMetadata } from "@/i18n/metadata";
 import { GetContactData } from "@/apiServices/contact";
 import { getPhoneCountries } from "../../../../../components/layout/Contact/phoneCountries";
 import { GetServices } from "@/apiServices/services";
+import { PageStructuredData } from "../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata() {
   return getPageMetadata("contact");
@@ -94,6 +95,7 @@ export default async function ContactPage({ searchParams }) {
 
   return (
     <main className="flex-1">
+      <PageStructuredData locale={locale} pageKey="contact" />
       <Hero
         sectionId="contact-intro"
         image="/about/about.svg"

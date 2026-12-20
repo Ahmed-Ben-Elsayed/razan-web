@@ -17,17 +17,20 @@ import {
   GetCandidateFilterOptions,
   GetCandidatesByService,
 } from "@/apiServices/candidates";
+import { PageStructuredData } from "../../../../../../components/shared/PageStructuredData";
 
 export async function generateMetadata({ params }) {
   const { slug, locale } = await params;
   const service = await GetServiceBySlug({ slug, locale }).catch(() => null);
   if (service) {
-    return getPageMetadata("services", {
+    return getPageMetadata(null, {
+      pageKey: "serviceDetails",
+      pageSeo: service.seo,
       title: service.title,
       description: service.description,
     });
   }
-  return getPageMetadata("services");
+  return getPageMetadata(null, { pageKey: "serviceDetails" });
 }
 
 const page = async ({ params }) => {
@@ -70,6 +73,11 @@ const page = async ({ params }) => {
   };
   return (
     <>
+      <PageStructuredData
+        locale={locale}
+        pageKey="serviceDetails"
+        pageSeo={service.seo}
+      />
       <nav aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"} className="px-4 pt-10 sm:px-6 lg:px-16" dir={locale === "ar" ? "rtl" : "ltr"}>
         <div className="mx-auto flex max-w-7xl items-center gap-2 text-md text-[#000000]">
           <Link href="/services" className="cursor-pointer hover:underline">{locale === "ar" ? "خدماتنا" : "Services"}</Link>

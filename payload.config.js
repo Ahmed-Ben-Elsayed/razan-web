@@ -7,6 +7,392 @@ import { en } from "payload/i18n/en";
 import { razanArabic } from "./payload/i18n/ar.js";
 import { createSlug } from "./src/utils/createSlug.js";
 
+const seoPageKeys = [
+  { label: { ar: "الرئيسية", en: "Home" }, value: "home" },
+  { label: { ar: "من نحن", en: "About" }, value: "about" },
+  { label: { ar: "قائمة الخدمات", en: "Services listing" }, value: "services" },
+  { label: { ar: "تفاصيل الخدمة", en: "Service details (fallback)" }, value: "serviceDetails" },
+  { label: { ar: "الدول", en: "Countries" }, value: "countries" },
+  { label: { ar: "التواصل", en: "Contact" }, value: "contact" },
+  { label: { ar: "خدمة العملاء", en: "Customer service" }, value: "customerService" },
+  { label: { ar: "الشكاوى والاقتراحات", en: "Feedback" }, value: "feedback" },
+  { label: { ar: "التعليقات", en: "Reviews" }, value: "review" },
+  { label: { ar: "الأسئلة الشائعة", en: "FAQ" }, value: "faq" },
+  { label: { ar: "قائمة المقالات", en: "Blog listing" }, value: "blog" },
+  { label: { ar: "تفاصيل المقال", en: "Article details (fallback)" }, value: "blogArticle" },
+  { label: { ar: "الشروط والأحكام", en: "Terms" }, value: "terms" },
+  { label: { ar: "سياسة الخصوصية", en: "Privacy policy" }, value: "privacyPolicy" },
+];
+
+const homeSectionOptions = [
+  ["hero", "مقدمة الرئيسية / Home hero"],
+  ["features", "مميزات الشركة / Company features"],
+  ["solutions", "الحلول / Solutions"],
+  ["stats", "الإحصائيات / Statistics"],
+  ["countries", "الدول / Countries"],
+  ["comments", "آراء العملاء / Customer reviews"],
+  ["recruitmentBanner", "بانر التوظيف / Recruitment banner"],
+  ["customers", "العملاء / Customers"],
+  ["faq", "الأسئلة الشائعة / FAQ"],
+  ["partners", "الشركاء / Partners"],
+  ["blog", "المدونة / Blog"],
+].map(([value, label]) => ({ value, label }));
+
+const homeTextPlaceholders = {
+  titleStart: {
+    ar: "مثال: شركة رازان لاستقدام العمالة",
+    en: "Example: Razan Recruitment Company",
+  },
+  titleAccent: {
+    ar: "مثال: حلول موثوقة للأفراد والمنشآت",
+    en: "Example: Trusted solutions for people and businesses",
+  },
+  title: { ar: "اكتب عنوان القسم", en: "Enter the section title" },
+  description: {
+    ar: "اكتب وصفًا مختصرًا وواضحًا للقسم.",
+    en: "Write a short, clear description of this section.",
+  },
+  primaryCta: { ar: "مثال: اطلب خدمتك الآن", en: "Example: Request a service" },
+  secondaryCta: { ar: "مثال: اعرف المزيد", en: "Example: Learn more" },
+  galleryLabel: { ar: "صور من خدمات شركة رازان", en: "Razan service photos" },
+  alt: { ar: "وصف مختصر لما يظهر في الصورة", en: "Briefly describe the image" },
+  number: { ar: "مثال: ترخيص رقم 12345", en: "Example: License No. 12345" },
+  cardCta: { ar: "مثال: اكتشف الحل", en: "Example: Explore solution" },
+  sectionLabel: { ar: "إحصائيات شركة رازان", en: "Razan company statistics" },
+  supportLabel: { ar: "مثال: دعم سريع", en: "Example: Fast support" },
+  supportSuffix: { ar: "مثال: /7", en: "Example: /7" },
+  supportDisplay: { ar: "مثال: 24/7", en: "Example: 24/7" },
+  countriesLabel: { ar: "مثال: دولة موثوقة", en: "Example: trusted countries" },
+  countriesPrefix: { ar: "مثال: +", en: "Example: +" },
+  countriesSuffix: { ar: "مثال: دولة", en: "Example: countries" },
+  countriesFormat: {
+    ar: "مثال: + {count} دولة",
+    en: "Example: + {count} countries",
+  },
+  licenseLabel: { ar: "مثال: مرخص وقانوني", en: "Example: Licensed and legal" },
+  browse: { ar: "مثال: عرض التفاصيل", en: "Example: View details" },
+  priceStartsFrom: { ar: "مثال: السعر يبدأ من", en: "Example: Starting from" },
+  currency: { ar: "مثال: ريال", en: "Example: SAR" },
+  chooseCountry: { ar: "مثال: اختر دولة لعرض تفاصيلها", en: "Example: Choose a country to view details" },
+  jobsTitle: { ar: "مثال: الوظائف المتاحة", en: "Example: Available jobs" },
+  galleryTitle: { ar: "مثال: معرض صور الدولة", en: "Example: Country photo gallery" },
+  emptyState: { ar: "مثال: لا توجد بيانات متاحة حاليًا", en: "Example: No content is available yet" },
+  addReview: { ar: "مثال: أضف تعليقك", en: "Example: Add a review" },
+  cta: { ar: "مثال: تواصل معنا الآن", en: "Example: Contact us" },
+  imageAlt: { ar: "وصف صورة فريق رازان", en: "Description of the Razan team image" },
+  contact: { ar: "مثال: اتصل بنا", en: "Example: Contact us" },
+  whatsapp: { ar: "مثال: تواصل عبر واتساب", en: "Example: Contact on WhatsApp" },
+  ctaTitle: { ar: "مثال: هل تحتاج إلى مساعدة؟", en: "Example: Need help?" },
+  ctaDescription: { ar: "اكتب وصفًا مختصرًا لدعوة التواصل.", en: "Briefly describe the contact prompt." },
+  logosLabel: { ar: "شعارات شركاء رازان", en: "Razan partner logos" },
+  browseMore: { ar: "مثال: تصفح المزيد", en: "Example: Browse more" },
+  readMore: { ar: "مثال: اقرأ المقال", en: "Example: Read article" },
+};
+
+const homeTextLabelsEn = {
+  titleStart: "First title line",
+  titleAccent: "Highlighted title line",
+  title: "Title",
+  description: "Description",
+  primaryCta: "Primary button text",
+  secondaryCta: "Secondary button text",
+  galleryLabel: "Gallery description",
+  alt: "Image description",
+  number: "License number",
+  cardCta: "Card link text",
+  sectionLabel: "Screen reader description",
+  supportLabel: "Customer support description",
+  supportSuffix: "Customer support suffix",
+  supportDisplay: "Customer support value",
+  countriesLabel: "Countries description",
+  countriesPrefix: "Countries count prefix",
+  countriesSuffix: "Countries count suffix",
+  countriesFormat: "Countries count format",
+  licenseLabel: "License description",
+  browse: "Browse link text",
+  priceStartsFrom: "Starting price label",
+  currency: "Currency",
+  chooseCountry: "Country selection message",
+  jobsTitle: "Jobs title",
+  galleryTitle: "Gallery title",
+  emptyState: "Empty state message",
+  addReview: "Add review link text",
+  cta: "Call to action text",
+  imageAlt: "Image description",
+  contact: "Contact link text",
+  whatsapp: "WhatsApp link text",
+  ctaTitle: "Contact prompt title",
+  ctaDescription: "Contact prompt description",
+  ctaButton: "Contact button text",
+  logosLabel: "Partner logos description",
+  browseMore: "Browse more link text",
+  readMore: "Read article link text",
+};
+
+const homeTextDescriptions = {
+  countriesFormat: {
+    ar: "استخدم {count} مكان رقم الدول؛ مثال: + {count} دولة.",
+    en: "Use {count} where the country count should appear; e.g. + {count} countries.",
+  },
+};
+
+const homeGroupLabelsEn = {
+  "مقدمة الصفحة": "Page introduction",
+  "قسم المميزات": "Features section",
+  "الحلول": "Solutions",
+  "الإحصائيات": "Statistics",
+  "قسم الدول": "Countries section",
+  "آراء العملاء": "Customer reviews",
+  "بانر التوظيف": "Recruitment banner",
+  "قسم العملاء": "Customers section",
+  "قسم الأسئلة الشائعة": "FAQ section",
+  "قسم الشركاء": "Partners section",
+  "قسم المدونة": "Blog section",
+  "بطاقة الترخيص": "License card",
+  "بطاقة الجودة": "Quality card",
+  "بطاقة الخبرة": "Experience card",
+};
+
+const homeFeatureCardLabels = {
+  license: "بطاقة الترخيص",
+  quality: "بطاقة الجودة",
+  experience: "بطاقة الخبرة",
+};
+
+const homeLegacyTextFields = (name, { textarea = false } = {}) => [
+  {
+    name: `${name}Ar`,
+    type: textarea ? "textarea" : "text",
+    admin: { hidden: true },
+  },
+  {
+    name: `${name}En`,
+    type: textarea ? "textarea" : "text",
+    admin: { hidden: true },
+  },
+];
+
+const localizedHomeText = (name, label, { textarea = false, rows = 3 } = {}) => {
+  const placeholders = homeTextPlaceholders[name] || {
+    ar: "اكتب النص المناسب لهذا الحقل.",
+    en: "Enter suitable text for this field.",
+  };
+  const fieldType = textarea ? "textarea" : "text";
+  const fieldAdmin = (locale) => ({
+    width: "50%",
+    placeholder: placeholders[locale],
+    ...(homeTextDescriptions[name]
+      ? { description: homeTextDescriptions[name][locale] }
+      : {}),
+    ...(textarea ? { rows } : {}),
+  });
+  const validate =
+    name === "countriesFormat"
+      ? (value) =>
+          !value ||
+          value.includes("{count}") ||
+          "Include {count} where the country total should appear."
+      : undefined;
+
+  return [
+    ...homeLegacyTextFields(name, { textarea }),
+    {
+      name: `${name}Bilingual`,
+      type: "group",
+      label: {
+        ar: label,
+        en: homeTextLabelsEn[name] || "Homepage content",
+      },
+      fields: [
+        {
+          name: "ar",
+          type: fieldType,
+          label: {
+            ar: `${label} بالعربية`,
+            en: `${homeTextLabelsEn[name] || "Homepage content"} (Arabic)`,
+          },
+          ...(validate ? { validate } : {}),
+          admin: fieldAdmin("ar"),
+        },
+        {
+          name: "en",
+          type: fieldType,
+          label: {
+            ar: `${label} بالإنجليزية`,
+            en: `${homeTextLabelsEn[name] || "Homepage content"} (English)`,
+          },
+          ...(validate ? { validate } : {}),
+          admin: fieldAdmin("en"),
+        },
+      ],
+    },
+  ];
+};
+
+const homeCopyGroup = (name, label, fields) => ({
+  name,
+  type: "group",
+  label: {
+    ar: label,
+    en: homeGroupLabelsEn[label] || "Homepage content",
+  },
+  fields,
+});
+
+const createSeoFields = () => [
+  {
+    name: "titleAr",
+    type: "text",
+    label: { ar: "عنوان SEO بالعربية", en: "SEO title (Arabic)" },
+    admin: {
+      placeholder: {
+        ar: "مثال: استقدام العمالة المنزلية في السعودية | شركة رازان",
+        en: "Example: استقدام العمالة المنزلية في السعودية | شركة رازان",
+      },
+    },
+  },
+  {
+    name: "titleEn",
+    type: "text",
+    label: { ar: "عنوان SEO بالإنجليزية", en: "SEO title (English)" },
+    admin: {
+      placeholder: {
+        ar: "Example: Domestic Worker Recruitment in Saudi Arabia | Razan",
+        en: "Example: Domestic Worker Recruitment in Saudi Arabia | Razan",
+      },
+    },
+  },
+  {
+    name: "descriptionAr",
+    type: "textarea",
+    label: { ar: "وصف SEO بالعربية", en: "SEO description (Arabic)" },
+    admin: {
+      rows: 3,
+      placeholder: {
+        ar: "اكتب وصفًا واضحًا للصفحة في جملة أو جملتين (نحو 150 حرفًا).",
+        en: "Write a clear one or two sentence summary of this page (about 150 characters).",
+      },
+    },
+  },
+  {
+    name: "descriptionEn",
+    type: "textarea",
+    label: { ar: "وصف SEO بالإنجليزية", en: "SEO description (English)" },
+    admin: {
+      rows: 3,
+      placeholder: {
+        ar: "Write a clear one or two sentence summary of this page (about 150 characters).",
+        en: "Write a clear one or two sentence summary of this page (about 150 characters).",
+      },
+    },
+  },
+  {
+    name: "keywordsAr",
+    type: "textarea",
+    label: { ar: "الكلمات المفتاحية بالعربية", en: "Keywords (Arabic)" },
+    admin: {
+      rows: 2,
+      placeholder: {
+        ar: "الاستقدام، العمالة المنزلية، خدمات رازان",
+        en: "Enter Arabic keywords separated by commas",
+      },
+    },
+  },
+  {
+    name: "keywordsEn",
+    type: "textarea",
+    label: { ar: "الكلمات المفتاحية بالإنجليزية", en: "Keywords (English)" },
+    admin: {
+      rows: 2,
+      placeholder: {
+        ar: "Enter English keywords separated by commas",
+        en: "recruitment, domestic workers, Razan services",
+      },
+    },
+  },
+  {
+    name: "canonicalUrlAr",
+    type: "text",
+    label: { ar: "الرابط الأساسي بالعربية", en: "Canonical URL (Arabic)" },
+    admin: {
+      placeholder: {
+        ar: "https://example.com/ar/about",
+        en: "https://example.com/ar/about",
+      },
+    },
+  },
+  {
+    name: "canonicalUrlEn",
+    type: "text",
+    label: { ar: "الرابط الأساسي بالإنجليزية", en: "Canonical URL (English)" },
+    admin: {
+      placeholder: {
+        ar: "https://example.com/en/about",
+        en: "https://example.com/en/about",
+      },
+    },
+  },
+  {
+    name: "ogImage",
+    type: "upload",
+    relationTo: "media",
+    label: { ar: "صورة المشاركة", en: "Social sharing image" },
+    filterOptions: { mimeType: { contains: "image/" } },
+  },
+  {
+    name: "schemaMarkupAr",
+    type: "textarea",
+    label: { ar: "Schema بالعربية (JSON)", en: "Schema (Arabic, JSON)" },
+    admin: {
+      rows: 5,
+      placeholder: {
+        ar: '{"@context":"https://schema.org","@type":"WebPage","name":"اسم الصفحة"}',
+        en: '{"@context":"https://schema.org","@type":"WebPage","name":"اسم الصفحة"}',
+      },
+    },
+    validate: (value) => {
+      if (!value) return true;
+      try {
+        JSON.parse(value);
+        return true;
+      } catch {
+        return "Enter valid JSON.";
+      }
+    },
+  },
+  {
+    name: "schemaMarkupEn",
+    type: "textarea",
+    label: { ar: "Schema بالإنجليزية (JSON)", en: "Schema (English, JSON)" },
+    admin: {
+      rows: 5,
+      placeholder: {
+        ar: '{"@context":"https://schema.org","@type":"WebPage","name":"Page name"}',
+        en: '{"@context":"https://schema.org","@type":"WebPage","name":"Page name"}',
+      },
+    },
+    validate: (value) => {
+      if (!value) return true;
+      try {
+        JSON.parse(value);
+        return true;
+      } catch {
+        return "Enter valid JSON.";
+      }
+    },
+  },
+  {
+    name: "indexable",
+    type: "select",
+    label: { ar: "فهرسة الصفحة", en: "Page indexing" },
+    options: [
+      { label: { ar: "استخدم إعداد الموقع", en: "Use site setting" }, value: "inherit" },
+      { label: { ar: "السماح بالفهرسة", en: "Allow indexing" }, value: "index" },
+      { label: { ar: "منع الفهرسة", en: "Prevent indexing" }, value: "noindex" },
+    ],
+  },
+];
+
 export default buildConfig({
   i18n: {
     fallbackLanguage: "ar",
@@ -465,6 +851,12 @@ export default buildConfig({
           type: "checkbox",
           defaultValue: false,
           label: { ar: "عرض في الفوتر", en: "Show in footer" },
+        },
+        {
+          name: "seo",
+          type: "group",
+          label: { ar: "إعدادات SEO للخدمة", en: "Service SEO settings" },
+          fields: createSeoFields(),
         },
       ],
       hooks: {
@@ -1859,11 +2251,267 @@ export default buildConfig({
           type: "richText",
           label: { ar: "المحتوى بالإنجليزية", en: "Content (English)" },
         },
+        {
+          name: "seo",
+          type: "group",
+          label: { ar: "إعدادات SEO للمقال", en: "Article SEO settings" },
+          fields: createSeoFields(),
+        },
       ],
     }
   ],
 
   globals: [
+    {
+      slug: "home-page",
+      label: { ar: "محتوى الصفحة الرئيسية", en: "Homepage content" },
+      access: {
+        read: () => true,
+        update: ({ req }) => ["admin", "editor"].includes(req.user?.role),
+      },
+      fields: [
+        {
+          name: "sections",
+          type: "array",
+          defaultValue: homeSectionOptions.map(({ value }, index) => ({
+            sectionKey: value,
+            enabled: true,
+            order: index + 1,
+          })),
+          label: { ar: "ترتيب وإظهار الأقسام", en: "Section order and visibility" },
+          admin: {
+            description: {
+              ar: "غيّر ترتيب الأرقام لإعادة ترتيب الأقسام. إلغاء التحديد يخفي القسم. عند ترك القائمة فارغة يظهر الترتيب الافتراضي كاملًا.",
+              en: "Change order numbers to reorder sections. Uncheck enabled to hide a section. An empty list keeps the default order and visibility.",
+            },
+          },
+          fields: [
+            {
+              name: "sectionKey",
+              type: "select",
+              required: true,
+              options: homeSectionOptions,
+              label: { ar: "القسم", en: "Section" },
+            },
+            {
+              name: "enabled",
+              type: "checkbox",
+              defaultValue: true,
+              label: { ar: "ظاهر في الصفحة", en: "Visible on page" },
+            },
+            {
+              name: "order",
+              type: "number",
+              min: 1,
+              label: { ar: "ترتيب العرض", en: "Display order" },
+              admin: { placeholder: { ar: "مثال: 1", en: "Example: 1" } },
+            },
+          ],
+        },
+        {
+          type: "tabs",
+          tabs: [
+            {
+              label: { ar: "المقدمة", en: "Hero" },
+              fields: [
+                homeCopyGroup("hero", "مقدمة الصفحة", [
+                  ...localizedHomeText("titleStart", "السطر الأول للعنوان"),
+                  ...localizedHomeText("titleAccent", "السطر المميز للعنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("primaryCta"),
+                  ...homeLegacyTextFields("secondaryCta"),
+                  ...homeLegacyTextFields("galleryLabel"),
+                  {
+                    name: "gallery",
+                    type: "array",
+                    label: { ar: "صور المقدمة", en: "Hero gallery images" },
+                    minRows: 0,
+                    maxRows: 5,
+                    fields: [
+                      {
+                        name: "image",
+                        type: "upload",
+                        relationTo: "media",
+                        label: { ar: "الصورة", en: "Image" },
+                      },
+                      ...localizedHomeText("alt", "وصف الصورة"),
+                    ],
+                  },
+                ]),
+              ],
+            },
+            {
+              label: { ar: "المميزات", en: "Features" },
+              fields: [
+                homeCopyGroup("features", "قسم المميزات", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("primaryCta"),
+                  ...homeLegacyTextFields("secondaryCta"),
+                  ...["license", "quality", "experience"].flatMap((key) => [
+                    homeCopyGroup(key, homeFeatureCardLabels[key], [
+                      ...localizedHomeText("title", "العنوان"),
+                      ...localizedHomeText("description", "الوصف", { textarea: true }),
+                      ...(key === "license"
+                        ? [...localizedHomeText("number", "رقم الترخيص")]
+                        : []),
+                    ]),
+                  ]),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "الحلول", en: "Solutions" },
+              fields: [
+                homeCopyGroup("solutions", "الحلول", [
+                  {
+                    name: "services",
+                    type: "relationship",
+                    relationTo: "services",
+                    hasMany: true,
+                    label: {
+                      ar: "الخدمات المعروضة كحلول",
+                      en: "Services shown as solutions",
+                    },
+                    admin: {
+                      description: {
+                        ar: "اختر الخدمات المنشورة التي ستظهر في بطاقات قسم الحلول. ترتيب الاختيار هو ترتيب العرض.",
+                        en: "Choose published services to show in the solutions cards. Selection order controls display order.",
+                      },
+                    },
+                  },
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("primaryCta"),
+                  ...homeLegacyTextFields("secondaryCta"),
+                  ...homeLegacyTextFields("cardCta"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "الإحصائيات", en: "Statistics" },
+              fields: [
+                homeCopyGroup("stats", "الإحصائيات", [
+                  ...homeLegacyTextFields("sectionLabel"),
+                  {
+                    name: "backgroundImage",
+                    type: "upload",
+                    relationTo: "media",
+                    label: { ar: "خلفية الإحصائيات", en: "Statistics background" },
+                    admin: { hidden: true },
+                  },
+                  ...localizedHomeText("supportLabel", "وصف دعم العملاء"),
+                  { name: "supportValue", type: "number", min: 0, label: { ar: "قيمة دعم العملاء القديمة", en: "Legacy support value" }, admin: { hidden: true } },
+                  ...homeLegacyTextFields("supportSuffix"),
+                  ...localizedHomeText("supportDisplay", "القيمة المعروضة"),
+                  ...localizedHomeText("countriesLabel", "وصف الدول"),
+                  ...homeLegacyTextFields("countriesPrefix"),
+                  ...homeLegacyTextFields("countriesSuffix"),
+                  ...localizedHomeText("countriesFormat", "تنسيق عدد الدول"),
+                  ...localizedHomeText("licenseLabel", "وصف الترخيص"),
+                  { name: "licenseValue", type: "number", min: 0, max: 100, label: { ar: "نسبة الترخيص", en: "License percentage" }, admin: { placeholder: { ar: "100", en: "100" } } },
+                ]),
+              ],
+            },
+            {
+              label: { ar: "الدول", en: "Countries" },
+              fields: [
+                homeCopyGroup("countries", "قسم الدول", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  { name: "itemsLimit", type: "number", min: 1, max: 24, label: { ar: "عدد الدول المعروضة", en: "Number of countries" }, admin: { hidden: true } },
+                  ...localizedHomeText("browse", "نص رابط التصفح"),
+                  ...localizedHomeText("priceStartsFrom", "نص السعر يبدأ من"),
+                  ...localizedHomeText("currency", "العملة"),
+                  ...homeLegacyTextFields("primaryCta"),
+                  ...homeLegacyTextFields("secondaryCta"),
+                  ...homeLegacyTextFields("chooseCountry"),
+                  ...homeLegacyTextFields("jobsTitle"),
+                  ...homeLegacyTextFields("galleryTitle"),
+                  ...homeLegacyTextFields("emptyState"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "آراء العملاء", en: "Customer reviews" },
+              fields: [
+                homeCopyGroup("comments", "آراء العملاء", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("addReview"),
+                  ...homeLegacyTextFields("emptyState"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "بانر التوظيف", en: "Recruitment banner" },
+              fields: [
+                homeCopyGroup("recruitmentBanner", "بانر التوظيف", [
+                  ...localizedHomeText("title", "العنوان", { textarea: true }),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...localizedHomeText("cta", "نص الزر"),
+                  ...localizedHomeText("imageAlt", "وصف الصورة"),
+                  {
+                    name: "image",
+                    type: "upload",
+                    relationTo: "media",
+                    label: { ar: "الصورة", en: "Image" },
+                  },
+                ]),
+              ],
+            },
+            {
+              label: { ar: "العملاء", en: "Customers" },
+              fields: [
+                homeCopyGroup("customers", "قسم العملاء", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("contact"),
+                  ...homeLegacyTextFields("whatsapp"),
+                  ...homeLegacyTextFields("emptyState"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "الأسئلة الشائعة", en: "FAQ" },
+              fields: [
+                homeCopyGroup("faq", "قسم الأسئلة الشائعة", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...localizedHomeText("ctaTitle", "عنوان دعوة التواصل"),
+                  ...localizedHomeText("ctaDescription", "وصف دعوة التواصل", { textarea: true }),
+                  ...localizedHomeText("ctaButton", "نص زر التواصل"),
+                  ...homeLegacyTextFields("emptyState"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "الشركاء", en: "Partners" },
+              fields: [
+                homeCopyGroup("partners", "قسم الشركاء", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("cta"),
+                  ...homeLegacyTextFields("logosLabel"),
+                ]),
+              ],
+            },
+            {
+              label: { ar: "المدونة", en: "Blog" },
+              fields: [
+                homeCopyGroup("blog", "قسم المدونة", [
+                  ...localizedHomeText("title", "العنوان"),
+                  ...localizedHomeText("description", "الوصف", { textarea: true }),
+                  ...homeLegacyTextFields("browseMore"),
+                  ...homeLegacyTextFields("readMore"),
+                  { name: "postLimit", type: "number", min: 1, max: 12, label: { ar: "عدد المقالات المعروضة", en: "Number of articles" }, admin: { placeholder: { ar: "3", en: "3" } } },
+                ]),
+              ],
+            },
+          ],
+        },
+      ],
+    },
     {
       slug: "contact",
       label: { ar: "بيانات التواصل", en: "Contact information" },
@@ -2024,16 +2672,213 @@ export default buildConfig({
           },
         },
         {
-          name: "defaultTitle",
+          name: "titleAr",
           type: "text",
-          localized: true,
-          label: { ar: "العنوان الافتراضي", en: "Default title" },
+          label: { ar: "العنوان الافتراضي بالعربية", en: "Default title (Arabic)" },
           admin: {
             placeholder: {
               ar: "مثال: شركة رازان لاستقدام العمالة",
               en: "Example: Razan Recruitment Company",
             },
           },
+        },
+        {
+          name: "titleEn",
+          type: "text",
+          label: { ar: "العنوان الافتراضي بالإنجليزية", en: "Default title (English)" },
+          admin: {
+            placeholder: {
+              ar: "Example: Razan Recruitment Company",
+              en: "Example: Razan Recruitment Company",
+            },
+          },
+        },
+        {
+          name: "descriptionAr",
+          type: "textarea",
+          label: { ar: "الوصف الافتراضي بالعربية", en: "Default description (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "اكتب وصف الموقع بالعربية.",
+              en: "Enter the default Arabic site description.",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "descriptionEn",
+          type: "textarea",
+          label: { ar: "الوصف الافتراضي بالإنجليزية", en: "Default description (English)" },
+          admin: {
+            placeholder: {
+              ar: "Enter the default English site description.",
+              en: "Enter the default English site description.",
+            },
+            rows: 4,
+          },
+        },
+        {
+          name: "keywordsAr",
+          type: "textarea",
+          label: { ar: "الكلمات المفتاحية بالعربية", en: "Keywords (Arabic)" },
+          admin: {
+            placeholder: {
+              ar: "الاستقدام، العمالة المنزلية، شركة رازان",
+              en: "Enter Arabic keywords separated by commas",
+            },
+            rows: 3,
+          },
+        },
+        {
+          name: "keywordsEn",
+          type: "textarea",
+          label: { ar: "الكلمات المفتاحية بالإنجليزية", en: "Keywords (English)" },
+          admin: {
+            placeholder: {
+              ar: "Enter English keywords separated by commas",
+              en: "recruitment, domestic workers, Razan Company",
+            },
+            rows: 3,
+          },
+        },
+        {
+          name: "canonicalUrl",
+          type: "text",
+          label: { ar: "الرابط الأساسي للصفحة الرئيسية", en: "Homepage canonical URL" },
+          admin: {
+            description: {
+              ar: "اختياري. يطبق على الصفحة الرئيسية فقط؛ اتركه فارغًا لاستخدام الرابط التلقائي.",
+              en: "Optional. Applies to the homepage only; leave blank to use its automatic URL.",
+            },
+            placeholder: {
+              ar: "https://example.com/ar",
+              en: "https://example.com/en",
+            },
+          },
+          validate: (value) => {
+            if (!value) return true;
+            try {
+              return ["http:", "https:"].includes(new URL(value).protocol) ||
+                "Enter a valid http or https URL.";
+            } catch {
+              return "Enter a valid http or https URL.";
+            }
+          },
+        },
+        {
+          name: "ogImage",
+          type: "text",
+          label: { ar: "رابط صورة المشاركة", en: "Social sharing image URL" },
+          admin: {
+            description: {
+              ar: "رابط صورة Open Graph. يقبل رابطًا كاملًا أو مسارًا يبدأ بـ /.",
+              en: "Open Graph image URL. Use an absolute URL or a path starting with /.",
+            },
+            placeholder: {
+              ar: "https://example.com/images/share.jpg",
+              en: "https://example.com/images/share.jpg",
+            },
+          },
+          validate: (value) =>
+            !value ||
+            value.startsWith("/") ||
+            /^https?:\/\//i.test(value) ||
+            "Enter an absolute http(s) URL or a path starting with /.",
+        },
+        {
+          name: "schemaMarkup",
+          type: "textarea",
+          label: { ar: "بيانات Schema بصيغة JSON", en: "Schema markup (JSON)" },
+          admin: {
+            description: {
+              ar: "أدخل JSON صالحًا مثل بيانات Organization. سيُعرض كـ JSON-LD في صفحات الموقع.",
+              en: "Enter valid JSON such as Organization data. It will be rendered as JSON-LD site-wide.",
+            },
+            placeholder: {
+              ar: "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"شركة رازان\"}",
+              en: "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Razan Company\"}",
+            },
+            rows: 8,
+          },
+          validate: (value) => {
+            if (!value) return true;
+            try {
+              JSON.parse(value);
+              return true;
+            } catch {
+              return "Enter valid JSON.";
+            }
+          },
+        },
+        {
+          name: "headCode",
+          type: "textarea",
+          label: { ar: "كود JavaScript داخل head", en: "JavaScript code in head" },
+          access: { update: ({ req }) => req.user?.role === "admin" },
+          admin: {
+            description: {
+              ar: "كود JavaScript فقط دون وسوم <script>. يُنفذ قبل تفاعل الصفحة. متاح للمدير فقط.",
+              en: "JavaScript only, without <script> tags. Runs before page interaction. Admin only.",
+            },
+            rows: 8,
+          },
+        },
+        {
+          name: "bodyCode",
+          type: "textarea",
+          label: { ar: "كود JavaScript داخل body", en: "JavaScript code in body" },
+          access: { update: ({ req }) => req.user?.role === "admin" },
+          admin: {
+            description: {
+              ar: "كود JavaScript فقط دون وسوم <script>. يُنفذ بعد تحميل الصفحة. متاح للمدير فقط.",
+              en: "JavaScript only, without <script> tags. Runs after page load. Admin only.",
+            },
+            rows: 8,
+          },
+        },
+        {
+          name: "indexable",
+          type: "checkbox",
+          defaultValue: true,
+          label: { ar: "السماح بفهرسة الموقع", en: "Allow search indexing" },
+          admin: {
+            description: {
+              ar: "عند الإيقاف، يُطلب من محركات البحث عدم فهرسة صفحات الموقع.",
+              en: "When disabled, search engines are asked not to index the site.",
+            },
+          },
+        },
+        {
+          name: "pageSeo",
+          type: "array",
+          label: { ar: "SEO صفحات الموقع", en: "Website page SEO" },
+          labels: {
+            singular: { ar: "صفحة", en: "Page" },
+            plural: { ar: "إعدادات الصفحات", en: "Page settings" },
+          },
+          admin: {
+            description: {
+              ar: "أضف إعدادات مستقلة لكل صفحة. اترك الحقول فارغة لاستخدام القيم الافتراضية.",
+              en: "Set independent metadata per page. Leave fields blank to use defaults.",
+            },
+          },
+          fields: [
+            {
+              name: "pageKey",
+              type: "select",
+              required: true,
+              options: seoPageKeys,
+              label: { ar: "الصفحة", en: "Page" },
+            },
+            ...createSeoFields(),
+          ],
+        },
+        {
+          name: "defaultTitle",
+          type: "text",
+          localized: true,
+          label: { ar: "العنوان الافتراضي", en: "Default title" },
+          admin: { hidden: true },
         },
         {
           name: "titleTemplate",
@@ -2058,42 +2903,21 @@ export default buildConfig({
           type: "textarea",
           localized: true,
           label: { ar: "الوصف الافتراضي", en: "Default description" },
-          admin: {
-            placeholder: {
-              ar: "اكتب وصفًا مختصرًا للموقع يظهر عند عدم وجود وصف خاص بالصفحة.",
-              en: "Write a short site description used when a page has no specific description.",
-            },
-            rows: 4,
-          },
+          admin: { hidden: true },
         },
         {
           name: "keywords",
           type: "textarea",
           localized: true,
           label: { ar: "الكلمات المفتاحية", en: "Keywords" },
-          admin: {
-            description: {
-              ar: "افصل بين الكلمات المفتاحية بفواصل.",
-              en: "Separate keywords with commas.",
-            },
-            placeholder: {
-              ar: "مثال: الاستقدام، العمالة المنزلية، شركة رازان",
-              en: "Example: recruitment, domestic workers, Razan Company",
-            },
-            rows: 3,
-          },
+          admin: { hidden: true },
         },
         {
           name: "socialImage",
           type: "upload",
           relationTo: "media",
           label: { ar: "صورة المشاركة الافتراضية", en: "Default social image" },
-          admin: {
-            description: {
-              ar: "تظهر عند مشاركة صفحات الموقع. يفضل استخدام صورة بنسبة 1200×630.",
-              en: "Used when sharing site pages. A 1200×630 image is recommended.",
-            },
-          },
+          admin: { hidden: true },
           filterOptions: {
             mimeType: { contains: "image/" },
           },
@@ -2103,12 +2927,7 @@ export default buildConfig({
           type: "checkbox",
           defaultValue: true,
           label: { ar: "السماح بفهرسة الموقع", en: "Allow search indexing" },
-          admin: {
-            description: {
-              ar: "عند إيقافه، يمنع فهرسة صفحات الموقع من محركات البحث.",
-              en: "When disabled, search engines are instructed not to index the site.",
-            },
-          },
+          admin: { hidden: true },
         },
         {
           name: "allowFollowing",
@@ -2264,6 +3083,7 @@ export default buildConfig({
     {
       slug: "solutions-section",
       label: { ar: "اختيارات قسم الحلول", en: "Solutions section selections" },
+      admin: { hidden: true },
       access: {
         read: () => true,
         update: ({ req }) => ["admin", "editor"].includes(req.user?.role),

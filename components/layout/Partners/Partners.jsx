@@ -6,7 +6,7 @@ import { ScrollReveal } from "../../shared/ScrollMotion";
 import { getPartners } from "@/apiServices/parteners";
 
 
-export async function Partners() {
+export async function Partners({ content = {} } = {}) {
   const locale = await getLocale();
   const t = await getTranslations("Partners");
    const logos =  await getPartners()
@@ -67,10 +67,10 @@ export async function Partners() {
           <header className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-start ">
               <h2 className="text-2xl font-bold leading-[1.5] text-[#171411] sm:text-3xl">
-                {t("title")}
+                {content.title || t("title")}
               </h2>
               <p className="mt-2 text-xs leading-6 text-[#687386] sm:text-sm">
-                {t("description")}
+                {content.description || t("description")}
               </p>
             </div>
             <Link
@@ -99,7 +99,7 @@ export async function Partners() {
                   </clipPath>
                 </defs>
               </svg>
-              {t("cta")}
+              {content.cta || t("cta")}
             </Link>
           </header>
         </ScrollReveal>
@@ -108,7 +108,7 @@ export async function Partners() {
           className="partners-marquee-viewport overflow-hidden"
           dir="ltr"
           role="list"
-          aria-label={t("logosLabel")}
+          aria-label={content.logosLabel || t("logosLabel")}
         >
           <div className="partners-marquee-track partners-marquee-left flex w-max">
             <div className="flex shrink-0 gap-3 mt-3 pe-3">

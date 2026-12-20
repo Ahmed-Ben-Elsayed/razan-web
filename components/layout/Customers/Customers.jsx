@@ -4,7 +4,7 @@ import { ScrollReveal } from "../../shared/ScrollMotion";
 import { GetCustomers } from "@/apiServices/customers";
 import { CustomersPagination } from "./CustomersPagination";
 
-export async function Customers({ homeOnly = true }) {
+export async function Customers({ homeOnly = true, content = {} }) {
   const locale = await getLocale();
   const t = await getTranslations("Customers");
   const isRtl = locale === "ar";
@@ -23,10 +23,10 @@ export async function Customers({ homeOnly = true }) {
               id="customers-title"
               className="text-2xl font-bold leading-[1.5] text-[#171411] sm:text-3xl"
             >
-              {t("title")}
+              {content.title || t("title")}
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-xs leading-6 text-[#687386] sm:text-sm">
-              {t("description")}
+              {content.description || t("description")}
             </p>
           </header>
         </ScrollReveal>
@@ -35,8 +35,8 @@ export async function Customers({ homeOnly = true }) {
           <CustomersData
             homeOnly={homeOnly}
             isRtl={isRtl}
-            contactLabel={t("contact")}
-            whatsappLabel={t("whatsapp")}
+            contactLabel={content.contact || t("contact")}
+            whatsappLabel={content.whatsapp || t("whatsapp")}
           />
         </Suspense>
       </div>

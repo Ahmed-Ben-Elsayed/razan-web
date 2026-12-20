@@ -5,11 +5,14 @@ import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "../../shared/ScrollMotion";
 import { getBlogPosts } from "@/apiServices/blogs";
 
-export async function Blog() {
+export async function Blog({ content = {} } = {}) {
   const locale = await getLocale();
   const t = await getTranslations("Blog");
+  const postLimit = Number.isInteger(content.postLimit) && content.postLimit > 0
+    ? content.postLimit
+    : 3;
   const { articles } = await getBlogPosts(locale, {
-    limit: 3,
+    limit: postLimit,
   });
 
   return (
@@ -24,10 +27,10 @@ export async function Blog() {
         <header>
           <div className="text-start">
             <h2 id="blog-title" className="text-2xl font-bold leading-[1.5] text-[#171411] sm:text-3xl">
-              {t("title")}
+              {content.title || t("title")}
             </h2>
             <p className="mt-2 text-xs leading-6 text-[#687386] sm:text-sm">
-              {t("description")}
+              {content.description || t("description")}
             </p>
           </div>
         </header>
@@ -35,7 +38,7 @@ export async function Blog() {
             href="/blog"
             className="inline-flex shrink-0 items-center gap-1 self-end text-sm font-semibold text-[#73583e] transition-colors hover:text-[#4b3828] min-[540px]:mb-1"
           >
-            {t("browseMore")}
+            {content.browseMore || t("browseMore")}
             <ChevronLeft size={15} className="ltr:rotate-180 mt-0.5" aria-hidden="true" />
           </Link>
         </ScrollReveal>
@@ -81,7 +84,7 @@ export async function Blog() {
                     {article.date}
                   </time>
                   <Link href={`/blog/${article.categorySlug}/${article.slug}`} className="inline-flex items-center gap-1 font-semibold hover:text-[#4b3828]">
-                    {t("readMore")}
+                    {content.readMore || t("readMore")}
                     <ChevronLeft size={13} className="ltr:rotate-180 mt-0.5" aria-hidden="true" />
                   </Link>
                 </div>
