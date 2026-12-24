@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { buildConfig } from "payload";
+import { APIError, buildConfig } from "payload";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { en } from "payload/i18n/en";
 import { razanArabic } from "./payload/i18n/ar.js";
@@ -887,6 +887,24 @@ export default buildConfig({
         },
       ],
       hooks: {
+        beforeDelete: [
+          async ({ id, req }) => {
+            const { totalDocs } = await req.payload.count({
+              collection: "candidates",
+              where: { service: { equals: id } },
+              overrideAccess: true,
+              req,
+            });
+            if (totalDocs > 0) {
+              throw new APIError(
+                `الخدمة مرتبطة بـ ${totalDocs} من المرشحين. انقل المرشحين إلى خدمة أخرى قبل حذفها. / This service has ${totalDocs} linked candidates. Reassign them before deleting it.`,
+                409,
+                undefined,
+                true,
+              );
+            }
+          },
+        ],
         beforeValidate: [
           ({ data, originalDoc }) => {
             if (!data) return data;
