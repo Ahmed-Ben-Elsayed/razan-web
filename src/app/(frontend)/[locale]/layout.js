@@ -1,7 +1,7 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import { routing } from "@/i18n/routing";
 import "../../globals.css";
 import { Navbar } from "../../../../components/layout/Navbar/Navbar";
@@ -14,9 +14,12 @@ import { getSeoSettings } from "@/apiServices/seo";
 
 const escapeScriptEndTag = (code) => code.replace(/<\/script/gi, "<\\/script");
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700"],
+const plexArabic = localFont({
+  src: [
+    { path: "./fonts/IBM-Plex-Sans-Arabic-400.ttf", weight: "400" },
+    { path: "./fonts/IBM-Plex-Sans-Arabic-600.ttf", weight: "600" },
+    { path: "./fonts/IBM-Plex-Sans-Arabic-700.ttf", weight: "700" },
+  ],
   variable: "--font-ibm-plex",
   display: "swap",
 });

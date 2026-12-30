@@ -3,11 +3,12 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { withPayload } from '@payloadcms/next/withPayload'
 const nextConfig = {
   /* config options here */
+  output: "standalone",
   reactStrictMode: false,
   reactCompiler: true,
   experimental: {
     serverActions: {
-      bodySizeLimit: "4mb",
+      bodySizeLimit: "15mb",
     },
   },
   turbopack: {
